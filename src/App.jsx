@@ -5,6 +5,7 @@ import XpWindow from './components/XpWindow';
 import XpTaskbar from './components/XpTaskbar';
 import XpStartMenu from './components/XpStartMenu';
 import VistaSidebar from './components/VistaSidebar';
+import FredBotWidget from './components/FredBotWidget';
 import PrintableCV from './components/PrintableCV';
 import {
   PerfilContent,
@@ -25,7 +26,7 @@ const DESKTOP_ICONS = [
   { id: 'formacao', label: 'Formação', icon: 'education' },
   { id: 'habilidades', label: 'Habilidades', icon: 'skills' },
   { id: 'contato', label: 'Contato', icon: 'mail' },
-  { id: 'assistente', label: 'Assistente FGA', icon: 'assistant' },
+  { id: 'assistente', label: 'FRED-BOT', icon: 'assistant' },
   { id: 'print-cv', label: 'Currículo.pdf', icon: 'pdf' },
 ];
 
@@ -49,6 +50,7 @@ export default function App() {
   const [isStartOpen, setIsStartOpen] = useState(false);
   const [showBalloon, setShowBalloon] = useState(true);
   const [isLoggedOff, setIsLoggedOff] = useState(false);
+  const [isFredBotOpen, setIsFredBotOpen] = useState(false);
   const [showIntro, setShowIntro] = useState(true);
   const [isIntroFading, setIsIntroFading] = useState(false);
   const [isIntroMuted, setIsIntroMuted] = useState(true);
@@ -87,6 +89,11 @@ export default function App() {
     (id) => {
       if (id === 'print-cv') {
         handlePrintCV();
+        return;
+      }
+      if (id === 'assistente') {
+        setIsStartOpen(false);
+        setIsFredBotOpen(true);
         return;
       }
       setIsStartOpen(false);
@@ -293,6 +300,16 @@ export default function App() {
           onLogoff={() => setIsLoggedOff(true)}
           onClose={() => setIsStartOpen(false)}
         />
+
+        {/* Assistente flutuante FRED-BOT (igual ao site FREDTECH) */}
+        {!showIntro && (
+          <FredBotWidget
+            isOpen={isFredBotOpen}
+            onToggle={setIsFredBotOpen}
+            onOpenWindow={openWindow}
+            onPrintCV={handlePrintCV}
+          />
+        )}
 
         {/* Barra de Tarefas */}
         <XpTaskbar
