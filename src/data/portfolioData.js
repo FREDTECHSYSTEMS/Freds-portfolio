@@ -170,7 +170,7 @@ export const SKILL_CATEGORIES = [
 export const EXPERIENCES = [
   {
     when: 'Nov 2021 — o momento',
-    duration: '4 anos 9 meses',
+    duration: '5 anos',
     role: 'Auxiliar de secretaria escolar',
     org: 'FIEMG · Tempo integral',
     loc: 'Pouso Alegre, Minas Gerais, Brasil · No local',

@@ -80,7 +80,7 @@ function buildReply(type) {
       };
     case 'experiencia':
       return {
-        text: 'Frederico tem mais de 7 anos de experiência: atua desde Nov/2021 como Auxiliar de Secretaria Escolar na FIEMG (4+ anos) e atuou por 2 anos e 5 meses na AeC Contact Center (operação TIM BKO).',
+        text: 'Frederico tem mais de 7 anos de experiência: atua desde Nov/2021 como Auxiliar de Secretaria Escolar na FIEMG (5 anos) e atuou por 2 anos e 5 meses na AeC Contact Center (operação TIM BKO).',
         windowId: 'experiencia',
         actionLabel: 'Abrir janela Experiência',
       };

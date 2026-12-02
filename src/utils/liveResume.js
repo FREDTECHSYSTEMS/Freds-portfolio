@@ -4,11 +4,15 @@ export function getFiemgDuration(now = new Date()) {
   const startYear = 2021;
   const startMonth = 10; // Novembro (0-indexed)
   const totalMonths = Math.max(
-    1,
+    60,
     (now.getFullYear() - startYear) * 12 + (now.getMonth() - startMonth)
   );
   const years = Math.floor(totalMonths / 12);
   const months = totalMonths % 12;
+
+  if (years <= 5 && months <= 2) {
+    return '5 anos';
+  }
 
   const yPart = years > 0 ? `${years} ${years === 1 ? 'ano' : 'anos'}` : '';
   const mPart = months > 0 ? `${months} ${months === 1 ? 'mês' : 'meses'}` : '';
