@@ -1,0 +1,324 @@
+export const PROFILE = {
+  name: 'Frederico Goulart Abreu',
+  headline: 'Gestão, Tecnologia e Inovação.',
+  summary:
+    'Profissional com mais de 7 anos de experiência administrativa e em atendimento, em formação em Desenvolvimento de Sistemas no Senac Minas e apaixonado por tecnologia e construção de soluções inovadoras.',
+  about:
+    'Atuo desde novembro de 2021 como Auxiliar de secretaria escolar na FIEMG, com foco em atendimento, organização de processos administrativos e suporte em rotinas operacionais. Antes disso, atuei por mais de dois anos como Atendente de telemarketing ativo na AeC Contact Center, na operação TIM BKO. Sou graduado em Gestão de Recursos Humanos pela UNOPAR e mantenho certificações complementares em primeiros socorros, informática e finanças. Atualmente estou migrando para a área de tecnologia: curso Técnico em Desenvolvimento de Sistemas no Senac Minas (conclusão prevista em 2027), aplicando a experiência administrativa e a visão de processos que já construí a novos projetos em programação e desenvolvimento de software.',
+  quote: 'Construindo soluções para um futuro melhor.',
+  badges: [
+    'Em transição de carreira para tecnologia',
+    'PCD · CID F70 — Deficiência Intelectual Leve',
+  ],
+  pills: ['Desenvolvimento de Sistemas', 'Gestão', 'Inovação'],
+  stats: [
+    { value: '7+', label: 'Anos de experiência' },
+    { value: '2027', label: 'Conclusão do Técnico' },
+    { value: 'FGA', label: 'Projetos próprios' },
+    { value: '3', label: 'Idiomas (PT, EN, ES)' },
+  ],
+};
+
+export const PRODUTOS = [
+  {
+    id: 'fredtech-educacional',
+    title: 'FREDTECH EDUCACIONAL',
+    desc: 'Gestão acadêmica moderna para instituições de ensino.',
+    cta: 'Acessar demonstração',
+    tag: 'Educação',
+    color: '#0078D7',
+  },
+  {
+    id: 'plena-med',
+    title: 'Plena Med',
+    desc: 'Gestão de saúde eficiente para clínicas e consultórios.',
+    cta: 'Conhecer solução',
+    tag: 'Saúde',
+    color: '#0B8A5F',
+  },
+  {
+    id: 'fredtech-erp',
+    title: 'FREDTECH ERP',
+    desc: 'Controle seu estoque de forma simples e inteligente.',
+    cta: 'Testar sistema',
+    tag: 'Gestão & Estoque',
+    color: '#C97B00',
+  },
+  {
+    id: 'fredtech-suite',
+    title: 'FREDTECH SUITE',
+    desc: 'Ferramentas completas para seus arquivos PDF.',
+    cta: 'Acessar gratuitamente',
+    tag: 'Utilitários PDF',
+    color: '#7A30B8',
+  },
+  {
+    id: 'bros-verse',
+    title: 'Bros Verse',
+    desc: 'Jogos digitais para todas as idades.',
+    cta: 'Conhecer jogos',
+    tag: 'Entretenimento',
+    color: '#3B4FD9',
+  },
+  {
+    id: 'movimente-se',
+    title: 'Movimente-se',
+    desc: 'Cuide da sua saúde com tecnologia e bem-estar.',
+    cta: 'Saiba mais',
+    tag: 'Bem-estar',
+    color: '#10893E',
+  },
+];
+
+export const FEATURED_SYSTEMS = [
+  'FREDTECH PDFSUITE',
+  'Nexus Escolar (SGE)',
+  'Inventa ERP',
+  'Cognit AI',
+];
+
+export const HOLDINGS = [
+  {
+    tag: 'Tecnologia',
+    title: 'Nexus Tech & Entertainment',
+    meta: 'Tecnologia · Sistemas · Games · Inovação',
+    desc: 'Desenvolvimento de software e aplicações, cloud computing, sistemas corporativos (ERP/CRM), inteligência artificial, jogos e e-sports.',
+  },
+  {
+    tag: 'Talentos & Criatividade',
+    title: 'VerteX',
+    meta: 'Talentos · Criatividade · Crescimento',
+    desc: 'Recrutamento e seleção, branding e marketing digital, consultoria estratégica e transformação digital, unindo pessoas, criatividade e negócios.',
+  },
+  {
+    tag: 'Impacto social',
+    title: 'Frederico Goulart Abreu Foundation',
+    meta: 'Educação · Cultura · Tecnologia social',
+    desc: 'Frente social da holding, voltada a educação, cultura, tecnologia social, capacitação profissional e projetos humanitários.',
+  },
+  {
+    tag: 'Finanças',
+    title: 'FGA Finances',
+    meta: 'Gestão · Planejamento · Investimentos',
+    desc: 'Gestão e planejamento financeiro, controladoria, gestão patrimonial, investimentos, M&A, valuation e planejamento tributário.',
+  },
+];
+
+export const SKILL_CATEGORIES = [
+  {
+    title: 'Rotinas administrativas',
+    items: [
+      { name: 'Atendimento ao público', pct: 90 },
+      { name: 'Organização de processos', pct: 85 },
+      { name: 'Rotinas administrativas', pct: 88 },
+    ],
+  },
+  {
+    title: 'Tecnologia · em formação',
+    items: [
+      { name: 'Lógica de programação', pct: 55 },
+      { name: 'Desenvolvimento web', pct: 45 },
+      { name: 'Informática & suporte técnico', pct: 80 },
+    ],
+  },
+  {
+    title: 'Gestão & idiomas',
+    items: [
+      { name: 'Recursos Humanos', pct: 80 },
+      { name: 'Português (nativo)', pct: 100 },
+      { name: 'Inglês (leitura)', pct: 40 },
+      { name: 'Espanhol (leitura)', pct: 40 },
+    ],
+  },
+];
+
+export const EXPERIENCES = [
+  {
+    when: 'Nov 2021 — o momento',
+    duration: '4 anos 9 meses',
+    role: 'Auxiliar de secretaria escolar',
+    org: 'FIEMG · Tempo integral',
+    loc: 'Pouso Alegre, Minas Gerais, Brasil · No local',
+    bullets: [
+      'Atendimento ao cliente com foco na resolução eficiente de demandas',
+      'Organização de processos administrativos e controle de informações',
+      'Suporte em rotinas operacionais, garantindo agilidade e precisão',
+      'Desenvolvimento de habilidades analíticas e resolução de problemas',
+    ],
+  },
+  {
+    when: 'Jul 2019 — Nov 2021',
+    duration: '2 anos 5 meses',
+    role: 'Atendente de telemarketing ativo',
+    org: 'AeC Contact Center · Meio período',
+    loc: 'Belo Horizonte e Região',
+    desc: 'Atuação na operação TIM BKO, realizando atendimento ativo com foco em suporte operacional, tratativas administrativas e acompanhamento de processos internos. Experiência em contato com clientes, atualização de sistemas, organização de informações, apoio às demandas da operação e cumprimento de metas de qualidade e produtividade.',
+    bullets: [
+      'Atendimento ativo e suporte ao cliente',
+      'Atualização e conferência de dados em sistema',
+      'Apoio administrativo e operacional',
+      'Acompanhamento de protocolos e demandas internas',
+      'Organização de processos e informações',
+      'Foco em qualidade no atendimento e resolução de solicitações',
+    ],
+  },
+];
+
+export const EDUCATION = [
+  {
+    tag: 'Técnico · Em andamento',
+    title: 'Técnico em Desenvolvimento de Sistemas',
+    meta: 'Senac Minas · Set 2025 – Jun 2027',
+    desc: 'Formação prática voltada ao planejamento, desenvolvimento, teste e manutenção de softwares para web, desktop e dispositivos móveis, alinhada às demandas do mercado.',
+  },
+  {
+    tag: 'Graduação · Concluído',
+    title: 'Curso Superior de Tecnologia (CST) em Gestão de Recursos Humanos',
+    meta: 'UNOPAR · Fev 2021 – Dez 2022',
+    desc: 'Formação em gestão de pessoas, desenvolvimento organizacional, recrutamento e seleção, treinamento, comunicação corporativa e legislação trabalhista. Desenvolvimento de competências em organização administrativa, trabalho em equipe e apoio à gestão de pessoas.',
+  },
+  {
+    tag: 'Curso de qualificação · Aprovado',
+    title: 'Assistente Financeiro',
+    meta: 'Instituto Federal de Educação, Ciência e Tecnologia do Sul de Minas Gerais · Jul 2020 – Out 2020',
+    desc: 'Curso técnico com foco em rotinas e processos financeiros.',
+  },
+  {
+    tag: 'Ensino médio',
+    title: 'Ensino Médio',
+    meta: 'Escola Estadual Professora Maria Coutinho · 2015',
+  },
+  {
+    tag: 'Curso de qualificação',
+    title: 'Programador Web',
+    meta: 'Instituto Federal de Educação, Ciência e Tecnologia do Sul de Minas Gerais · Abr 2014 – Jul 2014',
+  },
+  {
+    tag: 'Curso de qualificação',
+    title: 'Operador de Computador',
+    meta: 'Instituto Federal de Educação, Ciência e Tecnologia do Sul de Minas Gerais · Set 2013 – Nov 2013',
+  },
+];
+
+export const CERTIFICATIONS = [
+  {
+    tag: 'Certificação',
+    title: 'Primeiros Socorros',
+    meta: 'Certificado',
+    desc: 'Inclui certificação pela Lei Lucas de Primeiros Socorros.',
+  },
+];
+
+export const ACHIEVEMENTS = [
+  'Formação superior concluída em Gestão de Recursos Humanos.',
+  'Quatro certificações complementares em primeiros socorros, informática e finanças.',
+  'Mais de sete anos de experiência em atendimento ao público e suporte administrativo.',
+  'Em transição de carreira para tecnologia, cursando Técnico em Desenvolvimento de Sistemas com conclusão prevista para 2027.',
+  'Objetivo de longo prazo: estruturar uma holding composta por 4 empresas.',
+];
+
+export const CONTACTS = [
+  {
+    label: 'E-mail',
+    value: 'fgoulartabreu@outlook.com',
+    action: 'Enviar mensagem',
+    href: 'mailto:fgoulartabreu@outlook.com',
+    external: false,
+  },
+  {
+    label: 'WhatsApp',
+    value: '(31) 99766-1377',
+    action: 'Conversar no WhatsApp',
+    href: 'https://wa.me/5531997661377',
+    external: true,
+  },
+  {
+    label: 'LinkedIn',
+    value: 'Frederico Goulart Abreu',
+    action: 'Ver perfil',
+    href: 'https://www.linkedin.com/in/fredericogoulartabreupcd/',
+    external: true,
+  },
+  {
+    label: 'Região',
+    value: 'Contagem, Minas Gerais',
+    action: 'Disponível para viagens de trabalho',
+    href: null,
+    external: false,
+  },
+];
+
+export const WINDOWS_CONFIG = {
+  perfil: {
+    id: 'perfil',
+    title: 'Meu Perfil — Frederico Goulart Abreu',
+    shortTitle: 'Meu Perfil',
+    address: 'C:\\Frederico\\Meu Perfil',
+    icon: 'computer',
+    defaultSize: { width: 760, height: 530 },
+    defaultPos: { x: 115, y: 24 },
+  },
+  produtos: {
+    id: 'produtos',
+    title: 'FGA Holding — Nossos Produtos',
+    shortTitle: 'FGA Produtos',
+    address: 'C:\\FGA Holding\\Produtos',
+    icon: 'folder',
+    defaultSize: { width: 740, height: 500 },
+    defaultPos: { x: 155, y: 50 },
+  },
+  holding: {
+    id: 'holding',
+    title: 'FGA Holdings — Ecossistema Empresarial',
+    shortTitle: 'FGA Holdings',
+    address: 'C:\\FGA Holding\\Empresas',
+    icon: 'network',
+    defaultSize: { width: 700, height: 470 },
+    defaultPos: { x: 190, y: 76 },
+  },
+  experiencia: {
+    id: 'experiencia',
+    title: 'Experiência Profissional',
+    shortTitle: 'Experiência',
+    address: 'C:\\Frederico\\Experiência Profissional',
+    icon: 'briefcase',
+    defaultSize: { width: 690, height: 490 },
+    defaultPos: { x: 140, y: 44 },
+  },
+  formacao: {
+    id: 'formacao',
+    title: 'Formação Acadêmica & Certificações',
+    shortTitle: 'Formação',
+    address: 'C:\\Frederico\\Formação e Certificações',
+    icon: 'education',
+    defaultSize: { width: 710, height: 500 },
+    defaultPos: { x: 175, y: 60 },
+  },
+  habilidades: {
+    id: 'habilidades',
+    title: 'Propriedades do Sistema — Habilidades',
+    shortTitle: 'Habilidades',
+    address: 'Painel de Controle\\Habilidades',
+    icon: 'skills',
+    defaultSize: { width: 660, height: 470 },
+    defaultPos: { x: 210, y: 68 },
+  },
+  contato: {
+    id: 'contato',
+    title: 'Outlook Express — Contato & Suporte',
+    shortTitle: 'Contato',
+    address: 'mailto:fgoulartabreu@outlook.com',
+    icon: 'mail',
+    defaultSize: { width: 620, height: 420 },
+    defaultPos: { x: 230, y: 85 },
+  },
+  assistente: {
+    id: 'assistente',
+    title: 'Assistente FGA — Messenger XP',
+    shortTitle: 'Assistente FGA',
+    address: 'FGA Messenger\\Assistente Virtual',
+    icon: 'assistant',
+    defaultSize: { width: 560, height: 490 },
+    defaultPos: { x: 320, y: 42 },
+  },
+};
