@@ -357,7 +357,7 @@ export default function App() {
           <video
             ref={introVideoRef}
             className="vista-intro-video"
-            src="/abertura-vista.mp4"
+            src="/abertura-vista.mp4?v=2"
             autoPlay
             muted={isIntroMuted}
             playsInline
