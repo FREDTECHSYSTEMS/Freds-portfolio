@@ -12,6 +12,7 @@ import {
   CONTACTS,
 } from '../data/portfolioData';
 import { XpIcon } from './XpIcons';
+import { getFiemgDuration, getTotalExperienceYears, useLiveGitHubRepos } from '../utils/liveResume';
 
 function ExplorerSidebar({ onOpenWindow, onPrintCV, currentId }) {
   return (
@@ -78,6 +79,11 @@ function ExplorerSidebar({ onOpenWindow, onPrintCV, currentId }) {
 }
 
 export function PerfilContent({ onOpenWindow, onPrintCV }) {
+  const totalYears = getTotalExperienceYears();
+  const liveStats = PROFILE.stats.map((st, i) =>
+    i === 0 ? { ...st, value: `${totalYears}+` } : st
+  );
+
   return (
     <div className="xp-explorer-layout">
       <ExplorerSidebar onOpenWindow={onOpenWindow} onPrintCV={onPrintCV} currentId="perfil" />
@@ -129,7 +135,7 @@ export function PerfilContent({ onOpenWindow, onPrintCV }) {
         </div>
 
         <div className="xp-stats-grid">
-          {PROFILE.stats.map((st) => (
+          {liveStats.map((st) => (
             <div key={st.label} className="xp-stat-card">
               <strong>{st.value}</strong>
               <span>{st.label}</span>
@@ -159,6 +165,14 @@ export function PerfilContent({ onOpenWindow, onPrintCV }) {
 }
 
 export function ProdutosContent({ onOpenWindow, onPrintCV }) {
+  const { repos, syncedAt } = useLiveGitHubRepos();
+  const knownUrls = new Set(PRODUTOS.map((p) => (p.url || '').replace(/\/$/, '').toLowerCase()));
+  const extraRepos = repos.filter(
+    (r) =>
+      !knownUrls.has((r.url || '').replace(/\/$/, '').toLowerCase()) &&
+      !knownUrls.has((r.repoUrl || '').replace(/\/$/, '').toLowerCase())
+  );
+
   return (
     <div className="xp-explorer-layout">
       <ExplorerSidebar onOpenWindow={onOpenWindow} onPrintCV={onPrintCV} currentId="produtos" />
@@ -168,7 +182,10 @@ export function ProdutosContent({ onOpenWindow, onPrintCV }) {
             <img src="/icone-fga.png" alt="FGA Holding" className="xp-fga-icon" />
             <div>
               <h2>FGA Holding — Nossos Produtos</h2>
-              <p>Soluções inovadoras para transformar ideias em realidade.</p>
+              <p>
+                Soluções inovadoras para transformar ideias em realidade
+                {syncedAt ? ' · Sincronizado ao vivo com GitHub.' : '.'}
+              </p>
             </div>
           </div>
           <div className="xp-btn-row">
@@ -214,6 +231,25 @@ export function ProdutosContent({ onOpenWindow, onPrintCV }) {
                   {prod.cta} →
                 </button>
               )}
+            </div>
+          ))}
+          {extraRepos.map((repo) => (
+            <div key={repo.id} className="xp-card">
+              <div className="xp-card-top">
+                <span className="xp-tag" style={{ backgroundColor: '#007aff' }}>
+                  {repo.language || 'GitHub Ao Vivo'}
+                </span>
+                <h3>{repo.name}</h3>
+                <p>{repo.desc}</p>
+              </div>
+              <a
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="xp-btn xp-btn-primary xp-btn-sm"
+              >
+                Abrir projeto ↗
+              </a>
             </div>
           ))}
         </div>
@@ -271,6 +307,9 @@ export function HoldingContent({ onOpenWindow, onPrintCV }) {
 }
 
 export function ExperienciaContent({ onOpenWindow, onPrintCV }) {
+  const fiemgDuration = getFiemgDuration();
+  const totalYears = getTotalExperienceYears();
+
   return (
     <div className="xp-explorer-layout">
       <ExplorerSidebar onOpenWindow={onOpenWindow} onPrintCV={onPrintCV} currentId="experiencia" />
@@ -278,14 +317,14 @@ export function ExperienciaContent({ onOpenWindow, onPrintCV }) {
         <div className="xp-section-head">
           <div>
             <h2>Experiência Profissional</h2>
-            <p>Mais de 7 anos de atuação em atendimento ao público e suporte administrativo.</p>
+            <p>Mais de {totalYears} anos de atuação em atendimento ao público e suporte administrativo (atualizado em tempo real).</p>
           </div>
         </div>
 
-        {EXPERIENCES.map((exp) => (
+        {EXPERIENCES.map((exp, idx) => (
           <fieldset key={exp.role} className="xp-fieldset xp-exp-box">
             <legend>
-              {exp.when} ({exp.duration})
+              {exp.when} ({idx === 0 ? fiemgDuration : exp.duration})
             </legend>
             <h3>{exp.role}</h3>
             <div className="xp-meta">{exp.org}</div>
