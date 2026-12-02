@@ -112,6 +112,17 @@ export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff,
 
           <a
             className="xp-start-place"
+            href="https://github.com/FREDTECHSYSTEMS?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+          >
+            <XpIcon type="folder" size={18} />
+            <span>GitHub (Projetos)</span>
+          </a>
+
+          <a
+            className="xp-start-place"
             href="https://www.linkedin.com/in/fredericogoulartabreupcd/"
             target="_blank"
             rel="noopener noreferrer"

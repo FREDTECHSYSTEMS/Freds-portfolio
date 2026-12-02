@@ -25,7 +25,7 @@ const MODELS = [
 
 function classifyQuery(query) {
   const q = query.toLowerCase();
-  if (q.includes('produto') || q.includes('scholarium') || q.includes('oraculum') || q.includes('pdflex') || q.includes('conversio') || q.includes('plena') || q.includes('bros') || q.includes('movimente') || q.includes('erp') || q.includes('suite') || q.includes('educacional')) {
+  if (q.includes('produto') || q.includes('github') || q.includes('repo') || q.includes('scholarium') || q.includes('oraculum') || q.includes('pdflex') || q.includes('conversio') || q.includes('hubtrack') || q.includes('crm') || q.includes('pizzaria') || q.includes('footsim') || q.includes('rpg')) {
     return 'produtos';
   }
   if (q.includes('holding') || q.includes('nexus') || q.includes('vertex') || q.includes('empresa') || q.includes('projeto') || q.includes('sistema')) {
@@ -56,7 +56,7 @@ function buildReply(type) {
   switch (type) {
     case 'produtos':
       return {
-        text: 'Os sistemas da FREDTECH / FGA Holding incluem: FREDTECH Scholarium (Gestão Acadêmica), FREDTECH ORACULUM® (Inteligência Artificial), CONVERSIO · PDFlex (Conversor de PDF e documentos), além de Plena Med, FREDTECH ERP, Bros Verse e Movimente-se!',
+        text: 'Os sistemas e projetos da FREDTECH incluem: FREDTECH Scholarium (Gestão Acadêmica), FREDTECH ORACULUM® (IA), CONVERSIO · PDFlex (Conversor de PDF), HubTrack CRM, Nexus 2, Pizzaria Bela Napoli, Pizzaria MVC (Python), Footsim e RPG — todos reunidos na janela FGA Produtos e no GitHub @FREDTECHSYSTEMS!',
         windowId: 'produtos',
         actionLabel: 'Abrir janela FGA Produtos',
       };

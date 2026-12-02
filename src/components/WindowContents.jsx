@@ -171,9 +171,19 @@ export function ProdutosContent({ onOpenWindow, onPrintCV }) {
               <p>Soluções inovadoras para transformar ideias em realidade.</p>
             </div>
           </div>
-          <button type="button" className="xp-btn xp-btn-primary" onClick={() => onOpenWindow('holding')}>
-            Ver FGA Holdings →
-          </button>
+          <div className="xp-btn-row">
+            <a
+              href="https://github.com/FREDTECHSYSTEMS?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="xp-btn xp-btn-primary"
+            >
+              GitHub (Mais Produtos) ↗
+            </a>
+            <button type="button" className="xp-btn" onClick={() => onOpenWindow('holding')}>
+              Ver FGA Holdings →
+            </button>
+          </div>
         </div>
 
         <div className="xp-cards-grid">
