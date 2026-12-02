@@ -192,7 +192,7 @@ export default function XpWindow({
             <XpIcon type={win.icon} size={14} />
             <span>{win.shortTitle} · Frederico Goulart Abreu</span>
           </span>
-          <span className="xp-status-right">FGA Holding · Windows Vista</span>
+          <span className="xp-status-right">FGA Holding · FREDTECH OS</span>
         </div>
       </div>
     </section>

@@ -305,7 +305,7 @@ export const WINDOWS_CONFIG = {
   },
   contato: {
     id: 'contato',
-    title: 'Windows Mail — Contato & Suporte',
+    title: 'FREDTECH Mail — Contato & Suporte',
     shortTitle: 'Contato',
     address: 'mailto:fgoulartabreu@outlook.com',
     icon: 'mail',
@@ -314,9 +314,9 @@ export const WINDOWS_CONFIG = {
   },
   assistente: {
     id: 'assistente',
-    title: 'Assistente FGA — Windows Live Messenger',
-    shortTitle: 'Assistente FGA',
-    address: 'Windows Live\\Assistente FGA',
+    title: 'FRED-BOT — Assistente FREDTECH OS',
+    shortTitle: 'FRED-BOT',
+    address: 'FREDTECH OS\\FRED-BOT',
     icon: 'assistant',
     defaultSize: { width: 560, height: 490 },
     defaultPos: { x: 320, y: 42 },

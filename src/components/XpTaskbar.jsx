@@ -38,7 +38,7 @@ export default function XpTaskbar({
   }, []);
 
   return (
-    <footer className="xp-taskbar" role="navigation" aria-label="Barra de tarefas do Windows Vista">
+    <footer className="xp-taskbar" role="navigation" aria-label="Barra de tarefas do FREDTECH OS">
       {/* Orbe Iniciar (Windows Vista Start Pearl) */}
       <div className="vista-orb-slot">
         <button
@@ -115,11 +115,11 @@ export default function XpTaskbar({
             </button>
             <div className="xp-balloon-title">
               <XpIcon type="assistant" size={16} />
-              <strong>Bem-vindo ao Portfólio Vista!</strong>
+              <strong>Bem-vindo ao FREDTECH OS!</strong>
             </div>
             <p>
-              Clique nos ícones da área de trabalho ou no botão <strong>Iniciar</strong> (Orbe Vista)
-              para explorar o portfólio de Frederico Goulart Abreu.
+              Clique nos ícones da área de trabalho ou no botão <strong>Iniciar</strong> para explorar o
+              portfólio de Frederico Goulart Abreu.
             </p>
           </div>
         )}

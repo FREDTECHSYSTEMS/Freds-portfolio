@@ -8,7 +8,7 @@ const LEFT_ITEMS = [
   { id: 'experiencia', label: 'Experiência Profissional', sub: 'FIEMG · AeC Contact Center', icon: 'briefcase' },
   { id: 'formacao', label: 'Formação & Certificações', sub: 'Senac Minas · UNOPAR', icon: 'education' },
   { id: 'habilidades', label: 'Habilidades', sub: 'Competências e idiomas', icon: 'skills' },
-  { id: 'assistente', label: 'Assistente FGA', sub: 'Windows Live Messenger', icon: 'assistant' },
+  { id: 'assistente', label: 'FRED-BOT', sub: 'Assistente IA do FREDTECH OS', icon: 'assistant' },
 ];
 
 export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff, onClose }) {
@@ -35,7 +35,7 @@ export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff,
     <div
       className="xp-start-menu"
       role="menu"
-      aria-label="Menu Iniciar do Windows Vista"
+      aria-label="Menu Iniciar do FREDTECH OS"
       onClick={(e) => e.stopPropagation()}
     >
       {/* Avatar flutuante em moldura de vidro (assinatura clássica do Windows Vista) */}
@@ -147,7 +147,7 @@ export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff,
             <img src="/icone-fga.png" alt="FGA Holding" />
             <div>
               <strong>FGA Holding</strong>
-              <span>Windows Vista</span>
+              <span>FREDTECH OS</span>
             </div>
           </div>
 

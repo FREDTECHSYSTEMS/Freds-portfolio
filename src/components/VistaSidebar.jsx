@@ -33,11 +33,11 @@ export default function VistaSidebar({
   return (
     <aside
       className="vista-sidebar"
-      aria-label="Windows Vista Sidebar"
+      aria-label="FREDTECH OS Sidebar"
       onClick={(e) => e.stopPropagation()}
     >
-      {/* Gadget 1: Relógio Analógico clássico do Windows Vista */}
-      <div className="vista-gadget vista-clock-gadget" title="Relógio Windows Vista">
+      {/* Gadget 1: Relógio Analógico do FREDTECH OS */}
+      <div className="vista-gadget vista-clock-gadget" title="Relógio FREDTECH OS">
         <div className="vista-analog-face">
           {[...Array(12)].map((_, idx) => (
             <span

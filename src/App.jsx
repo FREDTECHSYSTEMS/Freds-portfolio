@@ -216,7 +216,7 @@ export default function App() {
           <div className="vista-logon-brand">
             <XpWindowsFlag size={26} />
             <div className="xp-logon-xp">
-              Windows <span>Vista</span>
+              FREDTECH <span>OS</span>
             </div>
             <span className="vista-logon-edition">Portfólio Interativo</span>
           </div>
@@ -335,7 +335,7 @@ export default function App() {
         <div
           className={`vista-intro-overlay ${isIntroFading ? 'is-fading' : ''}`}
           role="dialog"
-          aria-label="Abertura do Portfólio Windows Vista"
+          aria-label="Abertura do FREDTECH OS"
         >
           <video
             ref={introVideoRef}
