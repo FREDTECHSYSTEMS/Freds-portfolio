@@ -25,7 +25,7 @@ const MODELS = [
 
 function classifyQuery(query) {
   const q = query.toLowerCase();
-  if (q.includes('produto') || q.includes('plena') || q.includes('bros') || q.includes('movimente') || q.includes('erp') || q.includes('suite') || q.includes('educacional')) {
+  if (q.includes('produto') || q.includes('scholarium') || q.includes('oraculum') || q.includes('pdflex') || q.includes('conversio') || q.includes('plena') || q.includes('bros') || q.includes('movimente') || q.includes('erp') || q.includes('suite') || q.includes('educacional')) {
     return 'produtos';
   }
   if (q.includes('holding') || q.includes('nexus') || q.includes('vertex') || q.includes('empresa') || q.includes('projeto') || q.includes('sistema')) {
@@ -56,7 +56,7 @@ function buildReply(type) {
   switch (type) {
     case 'produtos':
       return {
-        text: 'A FREDTECH / FGA Holding reúne soluções digitais inovadoras: FREDTECH EDUCACIONAL, Plena Med, FREDTECH ERP, FREDTECH SUITE, Bros Verse e Movimente-se, além dos sistemas FREDTECH PDFSUITE, Nexus Escolar (SGE), Inventa ERP e Cognit AI.',
+        text: 'Os sistemas da FREDTECH / FGA Holding incluem: FREDTECH Scholarium (Gestão Acadêmica), FREDTECH ORACULUM® (Inteligência Artificial), CONVERSIO · PDFlex (Conversor de PDF e documentos), além de Plena Med, FREDTECH ERP, Bros Verse e Movimente-se!',
         windowId: 'produtos',
         actionLabel: 'Abrir janela FGA Produtos',
       };

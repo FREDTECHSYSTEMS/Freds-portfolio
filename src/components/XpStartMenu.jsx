@@ -3,7 +3,7 @@ import { XpIcon } from './XpIcons';
 
 const LEFT_ITEMS = [
   { id: 'perfil', label: 'Meu Perfil', sub: 'Sobre mim e destaques', icon: 'computer' },
-  { id: 'produtos', label: 'FGA Produtos', sub: 'FREDTECH, Plena Med, Bros Verse...', icon: 'folder' },
+  { id: 'produtos', label: 'FGA Produtos', sub: 'Scholarium, ORACULUM®, PDFlex...', icon: 'folder' },
   { id: 'holding', label: 'FGA Holdings', sub: '4 empresas do ecossistema', icon: 'network' },
   { id: 'experiencia', label: 'Experiência Profissional', sub: 'FIEMG · AeC Contact Center', icon: 'briefcase' },
   { id: 'formacao', label: 'Formação & Certificações', sub: 'Senac Minas · UNOPAR', icon: 'education' },

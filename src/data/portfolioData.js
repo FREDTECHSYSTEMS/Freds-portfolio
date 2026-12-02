@@ -21,12 +21,31 @@ export const PROFILE = {
 
 export const PRODUTOS = [
   {
-    id: 'fredtech-educacional',
-    title: 'FREDTECH EDUCACIONAL',
-    desc: 'Gestão acadêmica moderna para instituições de ensino.',
-    cta: 'Acessar demonstração',
+    id: 'fredtech-scholarium',
+    title: 'FREDTECH Scholarium',
+    desc: 'Sistema de Gestão Acadêmica moderno para instituições de ensino.',
+    cta: 'Acessar sistema',
     tag: 'Educação',
     color: '#0078D7',
+    url: 'https://fredtechscholarium.vercel.app/',
+  },
+  {
+    id: 'fredtech-oraculum',
+    title: 'FREDTECH ORACULUM®',
+    desc: 'Plataforma e assistente de Inteligência Artificial da FREDTECH.',
+    cta: 'Abrir IA',
+    tag: 'Inteligência Artificial',
+    color: '#0B8A8F',
+    url: 'https://ia-chi-ten.vercel.app/',
+  },
+  {
+    id: 'fredtech-pdflex',
+    title: 'CONVERSIO · PDFlex',
+    desc: 'Conversor completo de PDF, imagens e documentos online.',
+    cta: 'Acessar gratuitamente',
+    tag: 'Utilitários PDF',
+    color: '#7A30B8',
+    url: 'https://pdflexfredtech.vercel.app/',
   },
   {
     id: 'plena-med',
@@ -43,14 +62,6 @@ export const PRODUTOS = [
     cta: 'Testar sistema',
     tag: 'Gestão & Estoque',
     color: '#C97B00',
-  },
-  {
-    id: 'fredtech-suite',
-    title: 'FREDTECH SUITE',
-    desc: 'Ferramentas completas para seus arquivos PDF.',
-    cta: 'Acessar gratuitamente',
-    tag: 'Utilitários PDF',
-    color: '#7A30B8',
   },
   {
     id: 'bros-verse',
@@ -71,10 +82,10 @@ export const PRODUTOS = [
 ];
 
 export const FEATURED_SYSTEMS = [
-  'FREDTECH PDFSUITE',
-  'Nexus Escolar (SGE)',
-  'Inventa ERP',
-  'Cognit AI',
+  { name: 'FREDTECH Scholarium', url: 'https://fredtechscholarium.vercel.app/' },
+  { name: 'FREDTECH ORACULUM®', url: 'https://ia-chi-ten.vercel.app/' },
+  { name: 'CONVERSIO · PDFlex', url: 'https://pdflexfredtech.vercel.app/' },
+  { name: 'Portal FREDTECH', url: 'https://site-fredtechsystems.vercel.app/' },
 ];
 
 export const HOLDINGS = [

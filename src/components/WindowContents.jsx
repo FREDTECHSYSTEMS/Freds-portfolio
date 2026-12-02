@@ -186,24 +186,42 @@ export function ProdutosContent({ onOpenWindow, onPrintCV }) {
                 <h3>{prod.title}</h3>
                 <p>{prod.desc}</p>
               </div>
-              <button
-                type="button"
-                className="xp-btn xp-btn-sm"
-                onClick={() => onOpenWindow('holding')}
-              >
-                {prod.cta} →
-              </button>
+              {prod.url ? (
+                <a
+                  href={prod.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="xp-btn xp-btn-primary xp-btn-sm"
+                >
+                  {prod.cta} ↗
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="xp-btn xp-btn-sm"
+                  onClick={() => onOpenWindow('holding')}
+                >
+                  {prod.cta} →
+                </button>
+              )}
             </div>
           ))}
         </div>
 
         <fieldset className="xp-fieldset">
-          <legend>Projetos &amp; Sistemas em Destaque</legend>
+          <legend>Sistemas Online em Destaque</legend>
           <div className="xp-pills-row">
             {FEATURED_SYSTEMS.map((sys) => (
-              <span key={sys} className="xp-sys-tag">
-                🚀 {sys}
-              </span>
+              <a
+                key={sys.name}
+                href={sys.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="xp-sys-tag"
+                style={{ textDecoration: 'none' }}
+              >
+                🚀 {sys.name} ↗
+              </a>
             ))}
           </div>
         </fieldset>
