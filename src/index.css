@@ -1,5 +1,5 @@
 /* =========================================================
-   WINDOWS VISTA (AERO GLASS) — PORTFÓLIO FREDERICO GOULART ABREU
+   FREDTECH OS (macOS EDITION) — PORTFÓLIO FREDERICO GOULART ABREU
    ========================================================= */
 
 *,
@@ -16,15 +16,15 @@ body,
   width: 100%;
   height: 100%;
   overflow: hidden;
-  font-family: 'Segoe UI', Inter, Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 12px;
-  color: #162230;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif;
+  font-size: 12.5px;
+  color: #1d1d1f;
   user-select: none;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: #0066cc;
+  color: #007aff;
 }
 
 button,
@@ -34,7 +34,7 @@ input {
 }
 
 /* =========================================================
-   DESKTOP & FREDTECH AERO WALLPAPER
+   DESKTOP & FREDTECH WALLPAPER
    ========================================================= */
 
 .xp-desktop {
@@ -62,7 +62,313 @@ input {
 }
 
 /* =========================================================
-   DESKTOP ICONS (VISTA GLASS SELECTION)
+   macOS TOP MENU BAR
+   ========================================================= */
+
+.mac-menubar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  z-index: 10100;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(14, 24, 40, 0.44);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 12.5px;
+  user-select: none;
+}
+
+.mac-menubar-left,
+.mac-menubar-right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.mac-apple-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 22px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mac-apple-btn:hover,
+.mac-apple-btn.is-open {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.mac-apple-logo {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.mac-app-name {
+  font-weight: 700;
+  padding: 2px 10px 2px 6px;
+  letter-spacing: -0.1px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.mac-top-item {
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  padding: 2px 9px;
+  height: 22px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mac-top-item:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.mac-status-btn {
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #ffffff;
+  padding: 0 7px;
+  height: 22px;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mac-status-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.mac-status-static {
+  padding: 0 6px;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.mac-clock {
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+  text-transform: capitalize;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* macOS Apple Menu Dropdown */
+.mac-apple-menu {
+  position: fixed;
+  top: 32px;
+  left: 10px;
+  width: 268px;
+  z-index: 10200;
+  padding: 6px;
+  border-radius: 12px;
+  background: rgba(24, 34, 52, 0.84);
+  backdrop-filter: blur(28px) saturate(1.8);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.52);
+  color: #ffffff;
+  animation: macMenuIn 0.14s ease-out;
+}
+
+@keyframes macMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mac-menu-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  margin-bottom: 6px;
+}
+
+.mac-menu-profile img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+}
+
+.mac-menu-profile strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.mac-menu-profile span {
+  font-size: 10.5px;
+  color: rgba(215, 236, 255, 0.78);
+}
+
+.mac-menu-search {
+  padding: 2px 4px 6px;
+}
+
+.mac-menu-search input {
+  width: 100%;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 12px;
+  outline: none;
+}
+
+.mac-menu-search input::placeholder {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.mac-menu-search input:focus {
+  border-color: #38bdf8;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.mac-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.mac-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 6px 9px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #f3f7ff;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mac-menu-row:hover {
+  background: #007aff;
+  color: #ffffff;
+}
+
+.mac-menu-sep {
+  height: 1px;
+  margin: 5px 8px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.mac-menu-empty {
+  padding: 10px;
+  text-align: center;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* macOS Notification Banner */
+.mac-notification {
+  position: fixed;
+  top: 38px;
+  right: 18px;
+  width: 318px;
+  max-width: calc(100vw - 24px);
+  z-index: 10150;
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  border-radius: 16px;
+  background: rgba(250, 252, 255, 0.84);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 14px 36px rgba(0, 12, 32, 0.34);
+  color: #1d1d1f;
+  animation: macMenuIn 0.25s ease-out;
+}
+
+.mac-notif-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.mac-notif-icon img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.mac-notif-body strong {
+  display: block;
+  font-size: 12.5px;
+  margin-bottom: 2px;
+}
+
+.mac-notif-body p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #424245;
+}
+
+.mac-notif-close {
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  color: #424245;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mac-notif-close:hover {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+/* =========================================================
+   DESKTOP ICONS (macOS SELECTION STYLE)
    ========================================================= */
 
 .xp-desktop-icons {
@@ -73,84 +379,70 @@ input {
   flex-wrap: wrap;
   align-content: flex-start;
   gap: 8px 6px;
-  padding: 12px 10px 48px;
-  height: calc(100vh - 36px);
+  padding: 40px 12px 86px;
+  height: 100vh;
   width: fit-content;
 }
 
 .xp-desktop-icon {
-  width: 84px;
+  width: 86px;
   padding: 6px 4px;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: 10px;
   background: transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   cursor: pointer;
   color: #ffffff;
   text-align: center;
-  transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  transition: background 0.14s ease, transform 0.14s ease;
 }
 
 .xp-desktop-icon span {
   font-size: 11.5px;
+  font-weight: 500;
   line-height: 1.25;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92), 0 0 6px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 6px rgba(0, 0, 0, 0.65);
   word-break: break-word;
-  padding: 1px 4px;
-  border-radius: 3px;
+  padding: 2px 6px;
+  border-radius: 5px;
 }
 
 .xp-desktop-icon:hover {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.34) 0%,
-    rgba(166, 224, 255, 0.18) 50%,
-    rgba(110, 195, 255, 0.24) 100%
-  );
-  border-color: rgba(210, 240, 255, 0.72);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 2px 8px rgba(0, 25, 65, 0.35);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .xp-desktop-icon.is-selected {
-  background: linear-gradient(
-    180deg,
-    rgba(195, 232, 255, 0.45) 0%,
-    rgba(102, 184, 255, 0.36) 50%,
-    rgba(72, 165, 248, 0.42) 100%
-  );
-  border: 1px solid rgba(190, 232, 255, 0.92);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 10px rgba(70, 185, 255, 0.45);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.xp-desktop-icon.is-selected span {
+  background: #007aff;
+  text-shadow: none;
 }
 
 /* =========================================================
-   WINDOWS VISTA SIDEBAR & GADGETS
+   macOS FLOATING DESKTOP WIDGETS (RIGHT SIDE)
    ========================================================= */
 
 .vista-sidebar {
   position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 36px;
+  top: 38px;
+  right: 14px;
+  bottom: 84px;
   width: 158px;
   z-index: 2;
-  padding: 12px 10px;
+  padding: 2px 4px 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   overflow-y: auto;
   scrollbar-width: none;
-  background: linear-gradient(
-    90deg,
-    rgba(10, 28, 48, 0.26) 0%,
-    rgba(6, 18, 34, 0.42) 100%
-  );
-  border-left: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px) saturate(1.2);
-  -webkit-backdrop-filter: blur(8px) saturate(1.2);
+  background: transparent;
 }
 
 .vista-sidebar::-webkit-scrollbar {
@@ -158,13 +450,19 @@ input {
 }
 
 .vista-gadget {
-  width: 136px;
-  border-radius: 10px;
+  width: 146px;
+  border-radius: 20px;
   color: #ffffff;
 }
 
-/* Analog Clock Gadget */
+/* macOS Analog Clock Widget */
 .vista-clock-gadget {
+  padding: 12px 10px 9px;
+  background: rgba(16, 26, 42, 0.64);
+  backdrop-filter: blur(22px) saturate(1.7);
+  -webkit-backdrop-filter: blur(22px) saturate(1.7);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -173,24 +471,12 @@ input {
 
 .vista-analog-face {
   position: relative;
-  width: 112px;
-  height: 112px;
+  width: 102px;
+  height: 102px;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #3a4654 0%, #151b23 62%, #0a0e13 100%);
-  border: 4px solid rgba(225, 240, 255, 0.72);
-  box-shadow:
-    inset 0 2px 6px rgba(255, 255, 255, 0.35),
-    inset 0 -6px 12px rgba(0, 0, 0, 0.75),
-    0 6px 16px rgba(0, 0, 0, 0.55);
-}
-
-.vista-analog-face::after {
-  content: '';
-  position: absolute;
-  inset: 3px 8px 46% 8px;
-  border-radius: 50% 50% 35% 35%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.03) 100%);
-  pointer-events: none;
+  background: #1c1c1e;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 .vista-clock-tick {
@@ -198,16 +484,16 @@ input {
   top: 5px;
   left: 50%;
   width: 1.5px;
-  height: 6px;
+  height: 5px;
   margin-left: -0.75px;
-  background: rgba(255, 255, 255, 0.45);
-  transform-origin: center 47px;
+  background: rgba(255, 255, 255, 0.42);
+  transform-origin: center 44px;
 }
 
 .vista-clock-tick.is-major {
-  width: 2.5px;
-  height: 9px;
-  margin-left: -1.25px;
+  width: 2.2px;
+  height: 8px;
+  margin-left: -1.1px;
   background: #ffffff;
 }
 
@@ -220,71 +506,54 @@ input {
 }
 
 .vista-hand-hour {
-  width: 3.5px;
-  height: 27px;
-  margin-left: -1.75px;
+  width: 3px;
+  height: 25px;
+  margin-left: -1.5px;
   background: #ffffff;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
 }
 
 .vista-hand-min {
-  width: 2.5px;
-  height: 37px;
-  margin-left: -1.25px;
-  background: #d8f2ff;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+  width: 2.2px;
+  height: 35px;
+  margin-left: -1.1px;
+  background: #e5e5ea;
 }
 
 .vista-hand-sec {
   width: 1.2px;
-  height: 41px;
+  height: 39px;
   margin-left: -0.6px;
-  background: #4cd9ff;
+  background: #ff9f0a;
 }
 
 .vista-clock-pin {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ffffff, #7ecfff);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  background: #ff9f0a;
 }
 
 .vista-clock-caption {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
 }
 
-/* Weather Gadget (Aero Glass Clima) */
+/* Apple Weather Widget */
 .vista-weather-gadget {
-  padding: 9px 10px;
-  background: linear-gradient(
-    180deg,
-    rgba(120, 208, 255, 0.45) 0%,
-    rgba(24, 118, 198, 0.62) 49%,
-    rgba(12, 74, 142, 0.78) 51%,
-    rgba(28, 126, 202, 0.72) 100%
-  );
-  border: 1px solid rgba(205, 240, 255, 0.65);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    0 6px 16px rgba(0, 0, 0, 0.42);
+  padding: 12px 13px;
+  background: linear-gradient(180deg, #3294f2 0%, #1c6ed5 100%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: 0 10px 26px rgba(0, 20, 60, 0.36);
   color: #ffffff;
-  text-shadow: 0 1px 2px rgba(0, 20, 50, 0.7);
 }
 
 .vista-weather-gadget.is-night {
-  background: linear-gradient(
-    180deg,
-    rgba(72, 108, 168, 0.5) 0%,
-    rgba(18, 36, 76, 0.76) 50%,
-    rgba(9, 20, 48, 0.88) 100%
-  );
+  background: linear-gradient(180deg, #1b2848 0%, #0f172a 100%);
 }
 
 .vista-weather-top {
@@ -295,42 +564,41 @@ input {
 }
 
 .vista-weather-city {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
-  color: #e6f6ff;
+  color: #ffffff;
 }
 
 .vista-weather-icon {
   font-size: 20px;
   line-height: 1;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
 }
 
 .vista-weather-main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 2px 0 3px;
+  margin: 4px 0 4px;
 }
 
 .vista-weather-temp {
-  font-size: 25px;
-  font-weight: 600;
+  font-size: 28px;
+  font-weight: 300;
   line-height: 1;
-  letter-spacing: -0.5px;
+  letter-spacing: -1px;
 }
 
 .vista-weather-range {
   display: flex;
   flex-direction: column;
-  font-size: 10px;
-  line-height: 1.25;
-  color: #d4f0ff;
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.88);
   text-align: right;
 }
 
 .vista-weather-desc {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 500;
   color: #ffffff;
   white-space: nowrap;
@@ -339,75 +607,61 @@ input {
 }
 
 .vista-weather-meta {
-  margin-top: 3px;
-  padding-top: 3px;
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-  font-size: 9.5px;
-  color: #cbeeff;
+  margin-top: 4px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.78);
 }
 
-/* Calendar Gadget */
+/* macOS Calendar Widget */
 .vista-calendar-gadget {
-  background: linear-gradient(180deg, #ffffff 0%, #eef5fb 100%);
-  color: #1f2b38;
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
-  overflow: hidden;
-  text-align: center;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #1d1d1f;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  padding: 10px 12px 11px;
+  text-align: left;
 }
 
 .vista-cal-top {
-  padding: 4px 0;
-  background: linear-gradient(180deg, #f37b4b 0%, #d94618 50%, #be3109 51%, #d6491c 100%);
-  color: #ffffff;
+  color: #ff3b30;
   font-weight: 700;
   font-size: 11px;
-  letter-spacing: 1px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  letter-spacing: 0.6px;
 }
 
 .vista-cal-day {
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1.15;
-  padding-top: 4px;
-  color: #193554;
+  font-size: 36px;
+  font-weight: 300;
+  line-height: 1.05;
+  color: #1d1d1f;
+  margin: 2px 0;
 }
 
 .vista-cal-week {
-  font-size: 10.5px;
-  color: #4f647a;
-  padding-bottom: 7px;
+  font-size: 11px;
+  color: #6e6e73;
   text-transform: capitalize;
 }
 
-/* FRED-BOT System Gadget inside Vista Sidebar */
+/* FRED-BOT macOS Desktop Widget */
 .vista-fredbot-gadget {
-  padding: 9px 9px 10px;
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.24) 0%,
-      rgba(8, 28, 48, 0.72) 48%,
-      rgba(4, 16, 30, 0.86) 100%
-    );
-  border: 1px solid rgba(110, 235, 255, 0.48);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 8px 20px rgba(0, 0, 0, 0.48),
-    0 0 16px rgba(0, 212, 200, 0.22);
+  padding: 11px;
+  background: rgba(8, 22, 38, 0.76);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  border: 1px solid rgba(0, 212, 200, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.44), 0 0 18px rgba(0, 212, 200, 0.2);
   cursor: pointer;
   transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 
 .vista-fredbot-gadget:hover,
 .vista-fredbot-gadget.is-active {
-  border-color: rgba(0, 255, 239, 0.9);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    0 10px 24px rgba(0, 0, 0, 0.55),
-    0 0 22px rgba(0, 255, 239, 0.42);
-  transform: translateY(-1px);
+  border-color: rgba(0, 255, 239, 0.88);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52), 0 0 24px rgba(0, 255, 239, 0.38);
+  transform: translateY(-2px);
 }
 
 .vista-fredbot-gadget-bar {
@@ -415,34 +669,32 @@ input {
   align-items: center;
   gap: 5px;
   padding-bottom: 6px;
-  border-bottom: 1px solid rgba(0, 212, 200, 0.24);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .vista-fredbot-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 8px #22c55e;
+  background: #30d158;
+  box-shadow: 0 0 8px #30d158;
   flex-shrink: 0;
 }
 
 .vista-fredbot-gadget-bar strong {
   font-size: 11px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: #ffffff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
 }
 
 .vista-fredbot-badge {
   margin-left: auto;
   font-size: 9px;
   font-weight: 700;
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: 999px;
   background: rgba(0, 255, 239, 0.2);
   color: #cffafe;
-  border: 1px solid rgba(103, 232, 249, 0.45);
 }
 
 .vista-fredbot-stage {
@@ -453,17 +705,16 @@ input {
 }
 
 .vista-fredbot-mini-svg {
-  width: 104px;
-  height: 116px;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 10px rgba(0, 229, 255, 0.35));
+  width: 102px;
+  height: 114px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 10px rgba(0, 229, 255, 0.35));
 }
 
 .vista-fredbot-status {
   text-align: center;
-  font-size: 10px;
+  font-size: 10.5px;
   color: #9de8f8;
-  margin-bottom: 7px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  margin-bottom: 8px;
 }
 
 .vista-gadget-actions {
@@ -477,388 +728,197 @@ input {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 4px 7px;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
+  padding: 5px 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
 }
 
 .vista-gadget-btn:hover {
-  background: linear-gradient(180deg, rgba(135, 220, 255, 0.45) 0%, rgba(45, 160, 235, 0.32) 100%);
-  border-color: rgba(190, 240, 255, 0.85);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .vista-gadget-btn-cyan {
-  background: linear-gradient(180deg, rgba(0, 235, 225, 0.45) 0%, rgba(2, 132, 199, 0.58) 100%);
-  border-color: rgba(110, 240, 255, 0.72);
+  background: linear-gradient(135deg, #00c4b8, #007aff);
+  border-color: transparent;
 }
 
 .vista-gadget-btn-cyan:hover {
-  background: linear-gradient(180deg, rgba(0, 255, 239, 0.62) 0%, rgba(2, 150, 220, 0.72) 100%);
+  filter: brightness(1.1);
 }
 
 /* =========================================================
-   WINDOWS VISTA AERO GLASS WINDOW
+   macOS FINDER WINDOW
    ========================================================= */
 
 .xp-window {
   position: absolute;
   display: flex;
   flex-direction: column;
-  padding: 0 7px 7px 7px;
-  background:
-    linear-gradient(
-      125deg,
-      rgba(255, 255, 255, 0.38) 0%,
-      rgba(255, 255, 255, 0.08) 28%,
-      rgba(255, 255, 255, 0.24) 44%,
-      rgba(170, 224, 255, 0.12) 60%,
-      rgba(255, 255, 255, 0.18) 100%
-    ),
-    rgba(66, 134, 188, 0.46);
-  backdrop-filter: blur(14px) saturate(1.5);
-  -webkit-backdrop-filter: blur(14px) saturate(1.5);
-  border: 1px solid rgba(10, 32, 58, 0.78);
-  border-radius: 8px 8px 6px 6px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(28px) saturate(1.8);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 13px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.82),
-    inset 1px 0 0 rgba(255, 255, 255, 0.45),
-    inset -1px 0 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.38),
-    0 14px 36px rgba(0, 12, 32, 0.56),
-    0 2px 8px rgba(0, 0, 0, 0.32);
+    0 24px 64px rgba(0, 10, 28, 0.44),
+    0 4px 16px rgba(0, 0, 0, 0.22);
   min-width: 340px;
   min-height: 280px;
-  max-width: calc(100vw - 8px);
-  max-height: calc(100vh - 42px);
+  max-width: calc(100vw - 12px);
+  max-height: calc(100vh - 108px);
   overflow: hidden;
   user-select: text;
 }
 
 .xp-window.is-inactive {
-  background:
-    linear-gradient(125deg, rgba(255, 255, 255, 0.25) 0%, rgba(210, 232, 248, 0.14) 100%),
-    rgba(130, 168, 198, 0.36);
-  border-color: rgba(35, 58, 82, 0.55);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 8px 22px rgba(0, 10, 25, 0.36);
+  box-shadow: 0 12px 34px rgba(0, 10, 28, 0.26);
 }
 
 .xp-window.is-maximized {
   left: 0 !important;
-  top: 0 !important;
+  top: 28px !important;
   width: 100vw !important;
-  height: calc(100vh - 36px) !important;
+  height: calc(100vh - 104px) !important;
   max-width: 100vw;
-  max-height: calc(100vh - 36px);
-  border-radius: 0;
-  padding: 0 2px 2px 2px;
+  max-height: calc(100vh - 104px);
+  border-radius: 10px;
 }
 
-/* Titlebar (Aero Glass) */
+/* macOS Titlebar */
 .xp-titlebar {
-  height: 30px;
-  padding: 0 2px 0 4px;
+  height: 40px;
+  padding: 0 14px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  background: transparent;
-  color: #0b1926;
+  gap: 10px;
+  background: linear-gradient(180deg, #f9fafc 0%, #eef0f4 100%);
+  border-bottom: 1px solid #dcdfe6;
+  color: #1d1d1f;
   cursor: move;
   user-select: none;
   flex-shrink: 0;
 }
 
-.xp-titlebar-left {
+.xp-window.is-inactive .xp-titlebar {
+  background: #f5f6f8;
+  color: #86868b;
+}
+
+/* Iconic macOS Traffic Lights */
+.mac-traffic-lights {
   display: flex;
   align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mac-tl {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 0.5px solid rgba(0, 0, 0, 0.16);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: transparent;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.mac-traffic-lights:hover .mac-tl {
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.mac-tl-close {
+  background: #ff5f57;
+}
+
+.mac-tl-min {
+  background: #febc2e;
+}
+
+.mac-tl-max {
+  background: #28c840;
+}
+
+.xp-window.is-inactive .mac-tl {
+  background: #d2d2d7;
+}
+
+.mac-nav-inline {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 6px;
+}
+
+.mac-toolbar-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #515154;
+  font-size: 18px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0 0 2px;
+}
+
+.mac-toolbar-btn:hover {
+  background: rgba(0, 0, 0, 0.07);
+  color: #1d1d1f;
+}
+
+.xp-titlebar-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 6px;
   min-width: 0;
 }
 
 .xp-title-text {
   font-weight: 600;
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #06131f;
-  text-shadow:
-    0 0 9px rgba(255, 255, 255, 0.98),
-    0 0 4px rgba(255, 255, 255, 0.98),
-    0 0 14px rgba(255, 255, 255, 0.9);
 }
 
-.xp-window.is-inactive .xp-title-text {
-  color: #2c3e50;
-}
-
-/* Vista Joined Flush-Top Caption Buttons */
-.xp-title-controls {
-  display: flex;
-  align-items: flex-start;
-  align-self: flex-start;
-  margin-top: -1px;
-  flex-shrink: 0;
-  border-radius: 0 0 5px 5px;
-  overflow: hidden;
-  border: 1px solid rgba(12, 34, 58, 0.65);
-  border-top: none;
-  box-shadow: 0 1px 2px rgba(255, 255, 255, 0.45);
-}
-
-.xp-ctrl-btn {
-  width: 28px;
-  height: 19px;
-  border: none;
-  border-right: 1px solid rgba(12, 34, 58, 0.45);
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.58) 0%,
-    rgba(210, 234, 252, 0.35) 48%,
-    rgba(130, 178, 215, 0.38) 50%,
-    rgba(175, 218, 245, 0.42) 100%
-  );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding: 0;
-  color: #ffffff;
-  transition: background 0.14s ease, box-shadow 0.14s ease;
-}
-
-.xp-ctrl-btn:last-child {
-  border-right: none;
-}
-
-.xp-ctrl-btn:hover {
-  background: linear-gradient(
-    180deg,
-    rgba(205, 244, 255, 0.85) 0%,
-    rgba(90, 200, 255, 0.65) 48%,
-    rgba(22, 148, 232, 0.78) 50%,
-    rgba(78, 210, 255, 0.82) 100%
-  );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 0 10px rgba(72, 205, 255, 0.85);
-}
-
-.xp-ctrl-close {
-  width: 44px;
-  background: linear-gradient(
-    180deg,
-    #f2a094 0%,
-    #df6553 48%,
-    #b92b18 50%,
-    #d45240 100%
-  );
-}
-
-.xp-ctrl-close:hover {
-  background: linear-gradient(
-    180deg,
-    #ffb8ad 0%,
-    #f56651 48%,
-    #d81d08 50%,
-    #f2573f 100%
-  );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    0 0 12px rgba(255, 72, 48, 0.9);
-}
-
-.xp-glyph-min {
-  display: block;
-  width: 9px;
-  height: 2.5px;
-  background: #ffffff;
-  margin-top: 6px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
-}
-
-.xp-glyph-max {
-  display: block;
-  width: 10px;
-  height: 8px;
-  border: 1.8px solid #ffffff;
-  border-top-width: 2.8px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-}
-
-.xp-glyph-restore {
-  display: block;
-  width: 8px;
-  height: 7px;
-  border: 1.8px solid #ffffff;
-  border-top-width: 2.6px;
-  box-shadow: 2px -2px 0 0 rgba(255, 255, 255, 0.85);
-}
-
-.xp-glyph-close {
-  font-size: 16px;
-  line-height: 1;
-  font-weight: 700;
-  margin-top: -2px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
-}
-
-/* Inner Container inside Aero Frame */
-.vista-window-inner {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-  border: 1px solid rgba(16, 42, 68, 0.68);
-  border-radius: 3px;
-  overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45);
-}
-
-/* Vista Navigation & Breadcrumb Address Bar */
-.xp-addressbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 8px;
-  background: linear-gradient(180deg, #e7f2fc 0%, #d4e8f8 50%, #c6e0f5 100%);
-  border-bottom: 1px solid #9dbdd8;
-  flex-shrink: 0;
-}
-
-.vista-nav-btns {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  flex-shrink: 0;
-}
-
-.vista-nav-orb {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1px solid #1d5b9c;
-  background: linear-gradient(180deg, #8fd3ff 0%, #3194ea 49%, #1474cf 51%, #3aa3f2 100%);
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding: 0 0 2px 0;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 1px 2px rgba(0, 0, 0, 0.2);
-}
-
-.vista-nav-orb:hover {
-  filter: brightness(1.12);
-  box-shadow: inset 0 1px 1px #ffffff, 0 0 8px rgba(45, 175, 255, 0.75);
-}
-
-.xp-address-input {
-  flex: 1;
+.mac-title-actions {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
+}
+
+.mac-pill-action {
   height: 24px;
-  padding: 0 8px;
-  background: linear-gradient(180deg, #ffffff 0%, #f5f9fd 100%);
-  border: 1px solid #7fa6c9;
-  border-radius: 3px;
-  box-shadow: inset 0 1px 2px rgba(0, 40, 80, 0.08);
-  font-size: 11.5px;
-  color: #162a3e;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.vista-breadcrumbs {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.vista-crumb {
-  padding: 1px 4px;
-  border-radius: 2px;
-}
-
-.vista-crumb:hover {
-  background: #e1f1fd;
-}
-
-.vista-crumb-sep {
-  color: #5d7e9e;
-  font-size: 10px;
-}
-
-.xp-go-btn {
-  height: 24px;
-  padding: 0 10px;
-  border: 1px solid #86aac9;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #ffffff 0%, #edf5fc 100%);
-  color: #2b4a68;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid #d2d6de;
+  background: #ffffff;
+  color: #3a3a3c;
   font-size: 11px;
+  font-weight: 600;
   cursor: pointer;
-  flex-shrink: 0;
 }
 
-.xp-go-btn:hover {
-  border-color: #3c8ed6;
-  background: #f5fbff;
-}
-
-/* Iconic Windows Vista Explorer Teal-Emerald Command Bar */
-.xp-menubar {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-  background: linear-gradient(
-    180deg,
-    #f2fafb 0%,
-    #d7f0f2 48%,
-    #bde3e7 50%,
-    #d4eff0 100%
-  );
-  border-bottom: 1px solid #9cc2c8;
-  flex-shrink: 0;
-}
-
-.xp-menu-item {
-  border: 1px solid transparent;
-  border-radius: 3px;
-  background: transparent;
-  padding: 3px 9px;
-  font-size: 11.5px;
-  color: #133847;
-  cursor: pointer;
-  transition: background 0.12s ease, border-color 0.12s ease;
-}
-
-.xp-menu-item:hover {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.82) 0%,
-    rgba(195, 238, 245, 0.72) 50%,
-    rgba(155, 222, 232, 0.78) 100%
-  );
-  border-color: #6fb2be;
-  box-shadow: inset 0 1px 0 #ffffff;
+.mac-pill-action:hover {
+  background: #f0f4fa;
+  border-color: #007aff;
+  color: #007aff;
 }
 
 /* Window Body */
@@ -870,35 +930,40 @@ input {
   background: #ffffff;
 }
 
-/* Windows Vista Details Pane (Bottom Status Bar) */
+/* macOS Finder Path Bar */
 .xp-statusbar {
-  height: 28px;
-  padding: 0 12px;
+  height: 26px;
+  padding: 0 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(180deg, #f3f9fe 0%, #dceefa 55%, #cde5f7 100%);
-  border-top: 1px solid #b4d2ea;
-  font-size: 11.5px;
-  color: #1c3b57;
+  background: #f5f6f8;
+  border-top: 1px solid #e2e5ec;
+  font-size: 11px;
+  color: #6e6e73;
   flex-shrink: 0;
 }
 
-.vista-status-left {
+.vista-breadcrumbs {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-weight: 500;
+  gap: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.vista-crumb-sep {
+  color: #aeaeb2;
 }
 
 .xp-status-right {
-  border-left: 1px solid #a6c7e2;
-  padding-left: 10px;
-  color: #2f597d;
+  color: #86868b;
+  font-weight: 500;
 }
 
 /* =========================================================
-   VISTA EXPLORER NAVIGATION PANE & CONTENT
+   macOS FINDER SIDEBAR & CONTENT
    ========================================================= */
 
 .xp-explorer-layout {
@@ -909,33 +974,33 @@ input {
 }
 
 .xp-explorer-sidebar {
-  width: 186px;
+  width: 190px;
   flex-shrink: 0;
-  padding: 10px 8px;
-  background: linear-gradient(180deg, #f4f9fe 0%, #e7f2fc 100%);
-  border-right: 1px solid #c9ddf0;
+  padding: 12px 10px;
+  background: rgba(242, 244, 248, 0.92);
+  border-right: 1px solid #e2e5ec;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .xp-task-box {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .xp-task-header {
-  padding: 2px 6px;
-  color: #1b528c;
-  font-weight: 600;
-  font-size: 11.5px;
-  border-bottom: 1px solid #d2e4f4;
+  padding: 0 8px 3px;
+  color: #86868b;
+  font-weight: 700;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
 }
 
 .xp-task-body {
-  padding: 2px 0;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -944,48 +1009,46 @@ input {
 .xp-task-link {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   background: transparent;
-  border: 1px solid transparent;
-  padding: 4px 6px;
+  border: none;
+  padding: 5px 8px;
   text-align: left;
-  font-size: 11.5px;
-  color: #162e47;
+  font-size: 12px;
+  font-weight: 500;
+  color: #2c2c2e;
   text-decoration: none;
   cursor: pointer;
-  border-radius: 3px;
+  border-radius: 7px;
 }
 
 .xp-task-link:hover {
-  background: linear-gradient(180deg, #f0f9ff 0%, #d8f0ff 100%);
-  border-color: #99d0f5;
-  color: #0b3c70;
+  background: rgba(0, 0, 0, 0.06);
 }
 
 .xp-task-link.is-current {
   font-weight: 600;
-  background: linear-gradient(180deg, #e1f3ff 0%, #c6e6fd 100%);
-  border-color: #7abce8;
-  color: #0a3c70;
+  background: rgba(0, 122, 255, 0.14);
+  color: #007aff;
 }
 
 .xp-task-details {
   font-size: 11px;
-  color: #36506b;
-  padding: 4px 6px;
+  color: #636366;
+  padding: 4px 8px;
   gap: 2px;
 }
 
 .xp-explorer-main {
   flex: 1;
   min-width: 0;
-  padding: 14px 16px;
+  padding: 16px 18px;
   overflow-y: auto;
   background: #ffffff;
 }
 
 /* =========================================================
-   WINDOWS VISTA AERO CONTROLS & CONTENT STYLES
+   macOS CONTROLS & CONTENT STYLES
    ========================================================= */
 
 .xp-btn {
@@ -993,69 +1056,54 @@ input {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 5px 13px;
-  border: 1px solid #707070;
-  border-radius: 3px;
-  background: linear-gradient(
-    180deg,
-    #f2f2f2 0%,
-    #ebebeb 49%,
-    #dddddd 50%,
-    #cfcfcf 100%
-  );
-  color: #111111;
+  padding: 6px 13px;
+  border: 1px solid #d1d1d6;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1d1d1f;
   text-decoration: none;
-  font-size: 11.5px;
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
 }
 
 .xp-btn:hover {
-  border-color: #3c7fb1;
-  background: linear-gradient(
-    180deg,
-    #eaf6fd 0%,
-    #d9f0fc 49%,
-    #bee6fd 50%,
-    #a7d9f5 100%
-  );
-  box-shadow: inset 0 1px 0 #ffffff, 0 0 6px rgba(60, 165, 240, 0.45);
-}
-
-.xp-btn:active {
-  background: linear-gradient(180deg, #c2e4f6 0%, #98d1ef 100%);
+  background: #f5f5f7;
+  border-color: #b8b8bf;
 }
 
 .xp-btn-primary {
+  background: #007aff;
+  border-color: #007aff;
+  color: #ffffff;
   font-weight: 600;
-  border-color: #3c7fb1;
-  background: linear-gradient(
-    180deg,
-    #ecf7fe 0%,
-    #d6eefb 49%,
-    #bce3fa 50%,
-    #a9daf6 100%
-  );
-  box-shadow: inset 0 0 0 1px rgba(105, 195, 250, 0.65);
+  box-shadow: 0 2px 6px rgba(0, 122, 255, 0.28);
+}
+
+.xp-btn-primary:hover {
+  background: #0066d6;
+  border-color: #0066d6;
+  color: #ffffff;
 }
 
 .xp-btn-sm {
-  padding: 4px 10px;
-  font-size: 11px;
+  padding: 5px 10px;
+  font-size: 11.5px;
 }
 
 .xp-fieldset {
-  border: 1px solid #c9d9e8;
-  border-radius: 5px;
-  padding: 10px 13px;
+  border: 1px solid #e5e5ea;
+  border-radius: 11px;
+  padding: 12px 14px;
   margin: 0 0 12px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
+  background: #fbfbfd;
 }
 
 .xp-fieldset legend {
-  padding: 0 7px;
-  color: #004e98;
+  padding: 0 8px;
+  color: #007aff;
   font-weight: 600;
   font-size: 12px;
 }
@@ -1063,7 +1111,7 @@ input {
 .xp-prose {
   margin: 0;
   line-height: 1.55;
-  color: #243342;
+  color: #3a3a3c;
 }
 
 .xp-section-head {
@@ -1071,34 +1119,34 @@ input {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #d5e5f2;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ececf0;
 }
 
 .xp-section-head h2 {
   margin: 0 0 3px;
-  font-size: 16px;
-  font-weight: 600;
-  color: #003e7e;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: #1d1d1f;
 }
 
 .xp-section-head p {
   margin: 0;
-  font-size: 11.5px;
-  color: #465d75;
+  font-size: 12px;
+  color: #6e6e73;
 }
 
 /* Hero inside Meu Perfil */
 .xp-hero-banner {
   display: flex;
   gap: 16px;
-  padding: 14px;
-  margin-bottom: 12px;
-  background: linear-gradient(180deg, #f3faff 0%, #e1f2fd 100%);
-  border: 1px solid #a2cde8;
-  border-radius: 6px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  padding: 15px;
+  margin-bottom: 14px;
+  background: linear-gradient(135deg, #f5f9ff 0%, #eef4ff 100%);
+  border: 1px solid #dbe7fa;
+  border-radius: 13px;
 }
 
 .xp-hero-photo-wrap {
@@ -1114,20 +1162,20 @@ input {
   width: 116px;
   height: 116px;
   object-fit: cover;
-  border-radius: 8px;
-  border: 3px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 4px 12px rgba(0, 62, 126, 0.28), 0 0 0 1px #8ebee0;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 122, 255, 0.22);
 }
 
 .xp-quote-box {
   font-size: 10.5px;
   font-style: italic;
   text-align: center;
-  color: #14446b;
-  background: linear-gradient(180deg, #ffffff 0%, #eef7fe 100%);
-  border: 1px solid #a8cde8;
-  border-radius: 4px;
-  padding: 4px 7px;
+  color: #3a3a3c;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e1e8f5;
+  border-radius: 8px;
+  padding: 5px 8px;
 }
 
 .xp-hero-info {
@@ -1144,87 +1192,96 @@ input {
 
 .xp-badge {
   display: inline-block;
-  padding: 2px 8px;
+  padding: 3px 9px;
   font-size: 10.5px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid #97c4e5;
-  border-radius: 12px;
-  color: #0b4a82;
+  font-weight: 500;
+  background: rgba(0, 122, 255, 0.1);
+  border-radius: 999px;
+  color: #0066d6;
 }
 
 .xp-greeting {
   margin: 0;
-  font-size: 11px;
-  color: #44627e;
+  font-size: 11.5px;
+  color: #6e6e73;
 }
 
 .xp-hero-info h1 {
   margin: 2px 0;
-  font-size: 19px;
-  font-weight: 600;
-  color: #003e7e;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: #1d1d1f;
 }
 
 .xp-headline {
   margin: 0 0 6px;
-  font-size: 12.5px;
-  color: #10734a;
+  font-size: 13px;
+  font-weight: 600;
+  color: #007aff;
 }
 
 .xp-summary {
-  margin: 0 0 8px;
-  line-height: 1.45;
-  color: #22303e;
+  margin: 0 0 9px;
+  line-height: 1.48;
+  color: #3a3a3c;
 }
 
 .xp-pills-row {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 10px;
+  margin-bottom: 11px;
 }
 
 .xp-pill,
 .xp-sys-tag {
-  padding: 3px 9px;
-  background: linear-gradient(180deg, #f3faff 0%, #dcf0fd 100%);
-  border: 1px solid #96c5e8;
-  border-radius: 4px;
+  padding: 4px 10px;
+  background: #f2f4f8;
+  border: 1px solid #e2e6ee;
+  border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
-  color: #0c4880;
+  color: #1d1d1f;
+}
+
+.xp-sys-tag:hover {
+  background: #e6f0ff;
+  border-color: #007aff;
+  color: #007aff;
 }
 
 .xp-btn-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
 }
 
 .xp-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 9px;
+  margin-bottom: 14px;
 }
 
 .xp-stat-card {
-  padding: 9px 8px;
-  background: linear-gradient(180deg, #ffffff 0%, #eef6fc 100%);
-  border: 1px solid #bfd7eb;
-  border-radius: 5px;
+  padding: 10px 8px;
+  background: #f7f8fa;
+  border: 1px solid #e5e5ea;
+  border-radius: 11px;
   text-align: center;
 }
 
 .xp-stat-card strong {
   display: block;
-  font-size: 16px;
-  color: #0058a8;
+  font-size: 17px;
+  font-weight: 700;
+  color: #007aff;
 }
 
 .xp-stat-card span {
   font-size: 10.5px;
-  color: #3d556e;
+  color: #6e6e73;
 }
 
 .xp-achievements-list {
@@ -1233,28 +1290,28 @@ input {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .xp-achievements-list li {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: 9px;
   line-height: 1.45;
 }
 
 .xp-ach-num {
   flex-shrink: 0;
   width: 22px;
-  height: 18px;
+  height: 20px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, #4db4f7 0%, #1579ce 100%);
+  background: #007aff;
   color: #ffffff;
   font-weight: 700;
   font-size: 10px;
-  border-radius: 3px;
+  border-radius: 6px;
 }
 
 /* Produtos & Cards */
@@ -1268,16 +1325,16 @@ input {
   width: 38px;
   height: 38px;
   object-fit: contain;
-  border-radius: 6px;
-  border: 1px solid #b8d5ec;
+  border-radius: 10px;
+  border: 1px solid #e5e5ea;
   background: #ffffff;
-  padding: 2px;
+  padding: 3px;
 }
 
 .xp-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-  gap: 10px;
+  gap: 11px;
   margin-bottom: 14px;
 }
 
@@ -1290,141 +1347,116 @@ input {
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
-  padding: 11px;
-  background: linear-gradient(180deg, #ffffff 0%, #f4f9fd 100%);
-  border: 1px solid #c3d9eb;
-  border-radius: 5px;
-  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  padding: 12px;
+  background: #fbfbfd;
+  border: 1px solid #e5e5ea;
+  border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .xp-card:hover {
-  border-color: #4aa3e3;
-  box-shadow: 0 2px 10px rgba(32, 130, 210, 0.16);
+  border-color: #007aff;
+  box-shadow: 0 6px 18px rgba(0, 122, 255, 0.1);
+  transform: translateY(-1px);
 }
 
 .xp-card h3,
 .xp-holding-box h3,
 .xp-exp-box h3,
 .xp-edu-box h3 {
-  margin: 4px 0 4px;
-  font-size: 13px;
+  margin: 5px 0 4px;
+  font-size: 13.5px;
   font-weight: 600;
-  color: #004385;
+  color: #1d1d1f;
 }
 
 .xp-card p {
   margin: 0;
   font-size: 11.5px;
-  line-height: 1.4;
-  color: #314252;
+  line-height: 1.45;
+  color: #636366;
 }
 
 .xp-tag {
   display: inline-block;
-  padding: 2px 7px;
-  border-radius: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
   color: #ffffff;
   font-size: 10px;
   font-weight: 600;
 }
 
 .xp-meta {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
-  color: #0f7650;
+  color: #007aff;
   margin-bottom: 4px;
 }
 
 .xp-loc {
   font-size: 11px;
-  color: #54697d;
+  color: #6e6e73;
   margin-bottom: 6px;
 }
 
 .xp-bullets {
   margin: 6px 0 0;
   padding-left: 18px;
-  line-height: 1.5;
+  line-height: 1.55;
+  color: #3a3a3c;
 }
 
-/* Iconic Windows Vista Glossy Emerald Progress Bars */
+/* macOS Progress Bars */
 .xp-skills-stack {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .xp-skill-list {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
 }
 
 .xp-skill-top {
   display: flex;
   justify-content: space-between;
-  font-size: 11.5px;
-  margin-bottom: 3px;
+  font-size: 12px;
+  margin-bottom: 4px;
 }
 
 .xp-progress-track {
-  height: 15px;
-  background: linear-gradient(180deg, #e5e5e5 0%, #f5f5f5 48%, #dfdfdf 50%, #ebebeb 100%);
-  border: 1px solid #a5b4c2;
-  border-radius: 3px;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+  height: 8px;
+  background: #e5e5ea;
+  border-radius: 999px;
   overflow: hidden;
-}
-
-@keyframes vistaPulse {
-  0% {
-    background-position: -120% 0, 0 0;
-  }
-  100% {
-    background-position: 220% 0, 0 0;
-  }
 }
 
 .xp-progress-fill {
   height: 100%;
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.42) 50%,
-      rgba(255, 255, 255, 0) 100%
-    ),
-    linear-gradient(
-      180deg,
-      #9ef29e 0%,
-      #3cd83c 48%,
-      #06b025 50%,
-      #2fd246 100%
-    );
-  background-size: 55% 100%, 100% 100%;
-  background-repeat: no-repeat;
-  animation: vistaPulse 2.8s linear infinite;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #007aff 0%, #34c759 100%);
 }
 
 /* Contact */
 .xp-contact-val {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
-  color: #142638;
+  color: #1d1d1f;
   margin-bottom: 8px;
   word-break: break-word;
 }
 
 .xp-footer-brand {
   margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px solid #d4e3f0;
+  padding-top: 12px;
+  border-top: 1px solid #e5e5ea;
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 11px;
-  color: #50667a;
+  color: #6e6e73;
 }
 
 .xp-footer-logo {
@@ -1433,673 +1465,119 @@ input {
 }
 
 /* =========================================================
-   ASSISTENTE FGA (WINDOWS LIVE MESSENGER VISTA STYLE)
+   macOS FLOATING DOCK
    ========================================================= */
 
-.xp-msn-layout {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(180deg, #e7f6fc 0%, #f5fbfe 100%);
-  padding: 10px;
-  gap: 8px;
-}
-
-.xp-msn-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 10px;
-  background: linear-gradient(180deg, #ffffff 0%, #d4effa 50%, #bfe6f7 51%, #dcf4fc 100%);
-  border: 1px solid #8ec8e3;
-  border-radius: 6px;
-  box-shadow: inset 0 1px 0 #ffffff;
-}
-
-.xp-msn-avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 6px;
-  object-fit: cover;
-  border: 2.5px solid #49c42b;
-  box-shadow: 0 0 8px rgba(73, 196, 43, 0.5);
-}
-
-.xp-msn-header strong {
-  display: block;
-  color: #0b4a7a;
-  font-size: 13px;
-}
-
-.xp-msn-header p {
-  margin: 2px 0 0;
-  font-size: 11px;
-  color: #3c6582;
-}
-
-.xp-msn-quick {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.xp-msn-log {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  background: #ffffff;
-  border: 1px solid #96bdd9;
-  border-radius: 4px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.xp-msn-msg {
-  font-size: 12px;
-  line-height: 1.45;
-}
-
-.xp-msn-sender {
-  font-weight: 600;
-  font-size: 11px;
-  margin-bottom: 2px;
-}
-
-.xp-msn-msg.is-user .xp-msn-sender {
-  color: #5b6d7e;
-}
-
-.xp-msn-msg.is-bot .xp-msn-sender {
-  color: #0066b8;
-}
-
-.xp-msn-link {
-  margin-top: 4px;
-  display: inline-block;
-  border: none;
-  background: transparent;
-  padding: 0;
-  color: #0066cc;
-  text-decoration: underline;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 11.5px;
-}
-
-.xp-msn-form {
-  display: flex;
-  gap: 6px;
-}
-
-.xp-input {
-  flex: 1;
-  height: 29px;
-  padding: 0 9px;
-  background: #ffffff;
-  border: 1px solid #8cb3d1;
-  border-radius: 3px;
-  font-size: 12px;
-}
-
-.xp-input:focus {
-  outline: none;
-  border-color: #3c9be0;
-  box-shadow: 0 0 0 2px rgba(60, 155, 224, 0.22);
-}
-
-/* =========================================================
-   WINDOWS VISTA AERO TASKBAR & START ORB (PEARL)
-   ========================================================= */
-
-.xp-taskbar {
+.mac-dock-wrap {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 36px;
-  z-index: 9999;
+  bottom: 8px;
+  z-index: 10050;
   display: flex;
-  align-items: stretch;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.34) 0%,
-    rgba(30, 52, 72, 0.72) 48%,
-    rgba(6, 16, 26, 0.88) 50%,
-    rgba(16, 40, 58, 0.86) 100%
-  );
-  backdrop-filter: blur(16px) saturate(1.5);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  border-top: 1px solid rgba(255, 255, 255, 0.42);
-  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.45);
-  user-select: none;
-}
-
-.vista-orb-slot {
-  position: relative;
-  width: 52px;
-  display: flex;
-  align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-}
-
-/* Iconic Windows Vista Glossy Circular Start Orb */
-.xp-start-btn {
-  position: relative;
-  top: -3px;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1.5px solid rgba(185, 232, 255, 0.85);
-  background:
-    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.12) 44%, transparent 48%),
-    radial-gradient(circle at 50% 85%, rgba(40, 215, 255, 0.85) 0%, rgba(12, 95, 165, 0.92) 55%, #07284a 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.85),
-    inset 0 -3px 6px rgba(0, 220, 255, 0.45),
-    0 2px 8px rgba(0, 0, 0, 0.65);
-  transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.18s ease;
-}
-
-.xp-start-btn:hover {
-  filter: brightness(1.16);
-  box-shadow:
-    inset 0 2px 4px #ffffff,
-    inset 0 -4px 8px rgba(95, 245, 255, 0.85),
-    0 0 14px rgba(60, 215, 255, 0.9),
-    0 2px 8px rgba(0, 0, 0, 0.65);
-}
-
-.xp-start-btn.is-open,
-.xp-start-btn:active {
-  filter: brightness(1.06);
-  transform: scale(0.96);
-  box-shadow:
-    inset 0 2px 6px rgba(0, 20, 45, 0.6),
-    0 0 16px rgba(80, 235, 255, 0.95);
-}
-
-/* Quick Launch Icons */
-.vista-quick-launch {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 0 8px 0 2px;
-  margin-right: 4px;
-  border-right: 1px solid rgba(255, 255, 255, 0.2);
-  flex-shrink: 0;
-}
-
-.vista-ql-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 4px;
-  border: 1px solid transparent;
-  background: transparent;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding: 0;
-}
-
-.vista-ql-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-
-.xp-task-list {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 6px;
-  overflow-x: auto;
-}
-
-.xp-task-btn {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  height: 28px;
-  min-width: 112px;
-  max-width: 172px;
+  pointer-events: none;
   padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 4px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.2) 0%,
-    rgba(255, 255, 255, 0.08) 49%,
-    rgba(0, 0, 0, 0.22) 50%,
-    rgba(20, 48, 72, 0.32) 100%
-  );
-  color: #f3f9ff;
-  font-size: 11.5px;
-  cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
-.xp-task-btn span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.mac-dock {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(26px) saturate(1.9);
+  -webkit-backdrop-filter: blur(26px) saturate(1.9);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  max-width: 100%;
 }
 
-.xp-task-btn:hover {
-  background: linear-gradient(
-    180deg,
-    rgba(195, 238, 255, 0.42) 0%,
-    rgba(95, 190, 245, 0.28) 49%,
-    rgba(20, 95, 155, 0.45) 50%,
-    rgba(50, 155, 220, 0.42) 100%
-  );
-  border-color: rgba(180, 232, 255, 0.72);
-}
-
-.xp-task-btn.is-active {
-  background: linear-gradient(
-    180deg,
-    rgba(215, 245, 255, 0.5) 0%,
-    rgba(110, 200, 250, 0.34) 49%,
-    rgba(14, 72, 122, 0.62) 50%,
-    rgba(42, 145, 215, 0.56) 100%
-  );
-  border-color: rgba(195, 240, 255, 0.88);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    0 0 8px rgba(70, 195, 255, 0.45);
-  font-weight: 600;
-}
-
-/* System Tray (Vista Dark Glass) */
-.xp-tray {
+.mac-dock-item {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 12px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(12, 28, 44, 0.55) 49%,
-    rgba(4, 12, 22, 0.75) 50%,
-    rgba(14, 34, 52, 0.68) 100%
-  );
-  border-left: 1px solid rgba(255, 255, 255, 0.24);
-  color: #ffffff;
-  flex-shrink: 0;
-}
-
-.xp-tray-icon {
+  width: 46px;
+  height: 46px;
   border: none;
-  background: transparent;
-  padding: 3px;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  border-radius: 3px;
-}
-
-.xp-tray-icon:hover {
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.22);
-}
-
-.xp-clock {
-  font-size: 11.5px;
-  font-weight: 500;
-  padding-left: 3px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-}
-
-/* Vista Aero Glass Notification Balloon */
-.xp-balloon {
-  position: absolute;
-  bottom: 44px;
-  right: 10px;
-  width: 276px;
-  padding: 11px 13px;
-  background: linear-gradient(180deg, #ffffff 0%, #eaf4fc 100%);
-  color: #1a2d40;
-  border: 1px solid #6b8fae;
-  border-radius: 7px;
-  box-shadow: 0 8px 24px rgba(0, 18, 42, 0.42), inset 0 1px 0 #ffffff;
-  font-size: 11.5px;
-  line-height: 1.45;
-}
-
-.xp-balloon::after {
-  content: '';
-  position: absolute;
-  bottom: -9px;
-  right: 26px;
-  width: 0;
-  height: 0;
-  border-left: 8px solid transparent;
-  border-right: 8px solid transparent;
-  border-top: 9px solid #eaf4fc;
-  filter: drop-shadow(0 1px 0 #6b8fae);
-}
-
-.xp-balloon-title {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 4px;
-  color: #00468c;
-}
-
-.xp-balloon p {
-  margin: 0;
-}
-
-.xp-balloon-close {
-  position: absolute;
-  top: 6px;
-  right: 7px;
-  width: 18px;
-  height: 18px;
-  border: 1px solid transparent;
-  border-radius: 3px;
-  background: transparent;
-  color: #556d85;
-  font-size: 13px;
-  line-height: 1;
+  justify-content: center;
   cursor: pointer;
   padding: 0;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
 }
 
-.xp-balloon-close:hover {
-  border-color: #9ab9d4;
-  background: #ffffff;
-  color: #162a3e;
-}
-
-/* =========================================================
-   WINDOWS VISTA AERO START MENU
-   ========================================================= */
-
-.xp-start-menu {
-  position: fixed;
-  left: 0;
-  bottom: 36px;
-  width: 410px;
-  max-width: calc(100vw - 8px);
-  z-index: 10000;
-  padding: 8px;
-  border-radius: 9px 9px 0 0;
-  border: 1px solid rgba(10, 26, 44, 0.85);
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.24) 0%,
-      rgba(255, 255, 255, 0.04) 40%,
-      rgba(255, 255, 255, 0.12) 100%
-    ),
-    rgba(14, 34, 54, 0.78);
-  backdrop-filter: blur(20px) saturate(1.6);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.58),
-    0 12px 34px rgba(0, 0, 0, 0.62);
-  user-select: none;
-}
-
-/* Signature Vista Floating User Tile overlapping top-right */
-.vista-start-avatar-frame {
-  position: absolute;
-  top: -22px;
-  right: 48px;
-  width: 58px;
-  height: 58px;
-  padding: 4px;
-  border-radius: 8px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(160, 215, 250, 0.42) 50%,
-    rgba(80, 145, 200, 0.52) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+.mac-dock-item:hover {
+  transform: translateY(-9px) scale(1.22);
+  background: rgba(255, 255, 255, 0.42);
   z-index: 2;
 }
 
-.xp-start-avatar {
-  width: 100%;
-  height: 100%;
-  border-radius: 4px;
-  object-fit: cover;
-  display: block;
-}
-
-.xp-start-body {
+.mac-dock-icon {
   display: flex;
-  gap: 8px;
-}
-
-/* White Left Pane + Instant Search */
-.xp-start-left {
-  flex: 1.3;
-  background: #ffffff;
-  border: 1px solid rgba(16, 36, 58, 0.55);
-  border-radius: 5px;
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
-  box-shadow: inset 0 1px 0 #ffffff;
-}
-
-.vista-start-items {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.vista-start-empty {
-  padding: 16px 8px;
-  text-align: center;
-  font-size: 11.5px;
-  color: #66788a;
-}
-
-.xp-start-item {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 5px 7px;
-  border: 1px solid transparent;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
-  border-radius: 4px;
-  color: #162432;
-}
-
-.xp-start-item:hover {
-  background: linear-gradient(180deg, #eff8ff 0%, #d4ecfd 100%);
-  border-color: #8bc6ef;
-  box-shadow: inset 0 1px 0 #ffffff;
-}
-
-.xp-start-item-text strong {
-  display: block;
-  font-size: 11.5px;
-  font-weight: 600;
-}
-
-.xp-start-item-text span {
-  display: block;
-  font-size: 10px;
-  color: #5b6e80;
-}
-
-.vista-start-search {
-  position: relative;
-  display: flex;
-  align-items: center;
-  margin-top: 4px;
-  padding-top: 6px;
-  border-top: 1px solid #d9e5f0;
-}
-
-.vista-start-search input {
-  width: 100%;
-  height: 26px;
-  padding: 0 26px 0 8px;
-  border: 1px solid #96b4ce;
-  border-radius: 3px;
-  background: #ffffff;
-  font-size: 11.5px;
-  font-style: italic;
-  color: #1b2d3e;
-}
-
-.vista-start-search input:focus {
-  outline: none;
-  font-style: normal;
-  border-color: #3c95dc;
-  box-shadow: 0 0 0 2px rgba(60, 149, 220, 0.2);
-}
-
-.vista-search-icon {
-  position: absolute;
-  right: 7px;
-  font-size: 12px;
-  pointer-events: none;
-  opacity: 0.7;
-}
-
-/* Dark Glass Right Column */
-.xp-start-right {
-  flex: 0.92;
-  padding: 36px 4px 2px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  color: #ffffff;
-}
-
-.xp-start-username {
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 12.5px;
-  padding: 2px 8px 6px;
-  text-align: center;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
-}
-
-.xp-start-place {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 8px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: #f0f8ff;
-  font-size: 11.5px;
-  font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-  border-radius: 4px;
-  text-align: left;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-}
-
-.xp-start-place:hover {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.26) 0%,
-    rgba(120, 205, 255, 0.22) 100%
-  );
-  border-color: rgba(190, 236, 255, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-
-.xp-start-sep {
-  height: 1px;
-  margin: 5px 8px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
-}
-
-.xp-start-brand-box {
-  margin-top: auto;
-  padding: 8px 6px 6px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #e6f4ff;
-}
-
-.xp-start-brand-box img {
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.92);
-  padding: 2px;
-}
-
-.xp-start-brand-box strong {
-  display: block;
-  font-size: 11px;
-}
-
-.xp-start-brand-box span {
-  font-size: 10px;
-  color: #9de2ff;
-}
-
-.xp-start-footer {
-  display: flex;
-  justify-content: stretch;
-  padding-top: 6px;
-}
-
-.xp-power-btn {
-  width: 100%;
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border: 1px solid rgba(255, 210, 170, 0.65);
-  border-radius: 4px;
-  background: linear-gradient(
-    180deg,
-    #f7a855 0%,
-    #e07b1f 49%,
-    #c25d08 50%,
-    #dc7a1e 100%
-  );
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 11px;
-  cursor: pointer;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
-.xp-power-btn:hover {
-  filter: brightness(1.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 10px rgba(255, 165, 55, 0.7);
+.mac-dock-bot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, #0e3354, #04101e);
+  border: 1.5px solid #67e8f9;
+}
+
+.mac-dock-bot svg {
+  width: 100%;
+  height: 100%;
+}
+
+.mac-dock-tooltip {
+  position: absolute;
+  bottom: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgba(22, 30, 44, 0.88);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.mac-dock-item:hover .mac-dock-tooltip {
+  opacity: 1;
+}
+
+.mac-dock-dot {
+  position: absolute;
+  bottom: -4px;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+.mac-dock-sep {
+  width: 1px;
+  height: 36px;
+  margin: 0 4px 4px;
+  background: rgba(255, 255, 255, 0.35);
 }
 
 /* =========================================================
-   WINDOWS VISTA AURORA LOGON SCREEN
+   macOS SONOMA LOCK SCREEN
    ========================================================= */
 
 .xp-logon-screen {
@@ -2108,19 +1586,39 @@ input {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  align-items: center;
+  padding: 58px 24px 30px;
   background:
-    radial-gradient(ellipse at 20% 80%, rgba(18, 214, 178, 0.42) 0%, transparent 52%),
+    radial-gradient(ellipse at 20% 80%, rgba(18, 214, 178, 0.38) 0%, transparent 52%),
     radial-gradient(ellipse at 82% 22%, rgba(58, 198, 245, 0.48) 0%, transparent 55%),
     radial-gradient(circle at 50% 45%, #0c5f7a 0%, #073352 55%, #03192c 100%);
   color: #ffffff;
 }
 
+.mac-lock-clock {
+  text-align: center;
+}
+
+.mac-lock-date {
+  font-size: 20px;
+  font-weight: 500;
+  text-transform: capitalize;
+  opacity: 0.9;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.mac-lock-time {
+  font-size: 76px;
+  font-weight: 200;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
 .xp-logon-center {
-  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
 }
 
 .xp-logon-user {
@@ -2128,62 +1626,60 @@ input {
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding: 22px 32px;
-  border-radius: 14px;
-  border: 1px solid transparent;
+  padding: 18px 28px;
+  border-radius: 20px;
+  border: none;
   background: transparent;
   color: #ffffff;
   text-align: center;
   cursor: pointer;
-  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  transition: transform 0.18s ease;
 }
 
 .xp-logon-user:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(185, 238, 255, 0.42);
   transform: translateY(-2px);
 }
 
 .vista-logon-avatar-frame {
-  width: 124px;
-  height: 124px;
-  padding: 8px;
-  border-radius: 14px;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.65) 0%,
-    rgba(165, 228, 255, 0.25) 48%,
-    rgba(255, 255, 255, 0.42) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow:
-    inset 0 1px 1px #ffffff,
-    0 10px 28px rgba(0, 0, 0, 0.5);
+  width: 96px;
+  height: 96px;
+  padding: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 
 .vista-logon-avatar-frame img {
   width: 100%;
   height: 100%;
-  border-radius: 7px;
+  border-radius: 50%;
   object-fit: cover;
   display: block;
 }
 
 .xp-logon-user strong {
   display: block;
-  font-size: 20px;
-  font-weight: 400;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+  font-size: 18px;
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
-.xp-logon-user span {
+.mac-lock-pill {
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   font-size: 12.5px;
-  color: #b7eaff;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.xp-logon-user:hover .mac-lock-pill {
+  background: rgba(255, 255, 255, 0.34);
 }
 
 .xp-logon-bottom {
-  padding: 0 28px 28px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2195,16 +1691,22 @@ input {
   gap: 10px;
 }
 
+.mac-lock-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
 .xp-logon-xp {
-  font-size: 26px;
-  font-weight: 300;
+  font-size: 20px;
+  font-weight: 400;
   letter-spacing: -0.3px;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 .xp-logon-xp span {
-  font-weight: 600;
-  color: #a8ebff;
+  font-weight: 700;
+  color: #7ee8ff;
 }
 
 .vista-logon-edition {
@@ -2215,60 +1717,7 @@ input {
 }
 
 /* =========================================================
-   RESPONSIVE MOBILE & TABLET
-   ========================================================= */
-
-@media (max-width: 1120px) {
-  .vista-sidebar {
-    display: none;
-  }
-}
-
-@media (max-width: 768px) {
-  .xp-window {
-    left: 4px !important;
-    top: 4px !important;
-    width: calc(100vw - 8px) !important;
-    height: calc(100vh - 44px) !important;
-    padding: 0 4px 4px 4px;
-  }
-
-  .xp-explorer-sidebar,
-  .vista-quick-launch {
-    display: none;
-  }
-
-  .xp-hero-banner {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .xp-badges-row,
-  .xp-pills-row,
-  .xp-btn-row {
-    justify-content: center;
-  }
-
-  .xp-stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .xp-start-body {
-    flex-direction: column;
-  }
-
-  .vista-start-avatar-frame {
-    display: none;
-  }
-
-  .xp-start-right {
-    padding-top: 8px;
-  }
-}
-
-/* =========================================================
-   FRED-BOT ASSISTANT WIDGET (IGUAL AO SITE FREDTECH)
+   FRED-BOT ASSISTANT WIDGET (POPOVER DO SISTEMA)
    ========================================================= */
 
 .fredbot-svg {
@@ -2470,8 +1919,8 @@ input {
 }
 
 .bot-avatar-wrap.lg {
-  width: 68px;
-  height: 68px;
+  width: 64px;
+  height: 64px;
   border: 2.5px solid #cffafe;
 }
 
@@ -2485,12 +1934,12 @@ input {
   --ora-border: rgba(0, 212, 200, 0.38);
   --ora-text: #eef9ff;
   --ora-muted: #9ec5dd;
-  font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
   position: fixed;
-  right: 170px;
-  bottom: 48px;
+  right: 184px;
+  bottom: 84px;
   z-index: 10500;
-  width: min(390px, calc(100vw - 190px));
+  width: min(390px, calc(100vw - 204px));
   user-select: text;
   pointer-events: none;
 }
@@ -2504,15 +1953,14 @@ input {
   box-sizing: border-box;
 }
 
-/* No desktop (>1120px) o FRED-BOT vive na Sidebar como Widget do Sistema */
 #fredtech-assistant .vista-mobile-launcher {
   display: none;
 }
 
 @media (max-width: 1120px) {
   #fredtech-assistant {
-    right: 16px;
-    bottom: 46px;
+    right: 14px;
+    bottom: 82px;
     width: min(390px, calc(100vw - 24px));
   }
 
@@ -2539,7 +1987,6 @@ input {
   border-radius: 16px 16px 4px;
   box-shadow: 0 12px 30px #00000080, 0 0 18px #00d4c840;
   cursor: pointer;
-  animation: fredBotPop 0.28s ease-out;
 }
 
 #fredtech-assistant .launcher-bubble b {
@@ -2560,15 +2007,9 @@ input {
   line-height: 1;
 }
 
-#fredtech-assistant .launcher-bubble-close:hover {
-  background: #ffffff38;
-  color: #ffffff;
-}
-
 #fredtech-assistant .launcher {
-  margin-left: 0;
-  width: 76px;
-  height: 76px;
+  width: 72px;
+  height: 72px;
   border: 0;
   border-radius: 50%;
   background: linear-gradient(145deg, #00ffef, #0284c7);
@@ -2578,38 +2019,28 @@ input {
   cursor: pointer;
   position: relative;
   flex-shrink: 0;
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-}
-
-#fredtech-assistant .launcher:hover {
-  transform: scale(1.08);
-  box-shadow: 0 16px 38px #00ffefa6, 0 0 0 5px #00d4c847;
 }
 
 #fredtech-assistant .online {
   position: absolute;
   right: 2px;
   bottom: 2px;
-  width: 17px;
-  height: 17px;
-  background: #22c55e;
+  width: 16px;
+  height: 16px;
+  background: #30d158;
   border: 3px solid #051120;
   border-radius: 50%;
-  box-shadow: 0 0 10px #22c55ecc;
 }
 
 #fredtech-assistant .panel {
   display: none;
   overflow: hidden;
-  border-radius: 14px;
-  background: linear-gradient(180deg, rgba(5, 17, 32, 0.92) 0%, rgba(7, 22, 42, 0.96) 100%);
-  backdrop-filter: blur(18px) saturate(1.5);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
-  border: 1.5px solid rgba(135, 232, 255, 0.55);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    0 20px 55px rgba(2, 10, 22, 0.72),
-    0 0 28px rgba(0, 212, 200, 0.28);
+  border-radius: 18px;
+  background: rgba(6, 18, 34, 0.9);
+  backdrop-filter: blur(26px) saturate(1.8);
+  -webkit-backdrop-filter: blur(26px) saturate(1.8);
+  border: 1px solid rgba(135, 232, 255, 0.42);
+  box-shadow: 0 24px 64px rgba(0, 8, 22, 0.65), 0 0 28px rgba(0, 212, 200, 0.25);
   margin-bottom: 10px;
   color: var(--ora-text);
 }
@@ -2617,18 +2048,7 @@ input {
 #fredtech-assistant .panel.open {
   display: flex;
   flex-direction: column;
-  animation: fredBotPop 0.22s ease-out;
-}
-
-@keyframes fredBotPop {
-  0% {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  animation: macMenuIn 0.2s ease-out;
 }
 
 #fredtech-assistant .head {
@@ -2698,7 +2118,6 @@ input {
   place-items: center;
   font-size: 17px;
   line-height: 1;
-  transition: background 0.15s ease;
 }
 
 #fredtech-assistant .close {
@@ -2739,10 +2158,6 @@ input {
   cursor: pointer;
 }
 
-#fredtech-assistant .ora-model-select:focus {
-  border-color: #00ffef;
-}
-
 #fredtech-assistant .ora-voice-toggle {
   border: 1px solid rgba(0, 212, 200, 0.35);
   background: var(--ora-surface-2);
@@ -2753,14 +2168,12 @@ input {
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.18s ease;
 }
 
 #fredtech-assistant .ora-voice-toggle.active {
   background: #00d4c847;
   border-color: #00ffef;
   color: #ffffff;
-  box-shadow: 0 0 12px #00ffef40;
 }
 
 #fredtech-assistant .ora-quick-bar {
@@ -2779,18 +2192,11 @@ input {
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
 }
 
 #fredtech-assistant .ora-quick-chip:hover:not(:disabled) {
   background: #00d4c83d;
   border-color: #00ffef;
-  transform: translateY(-1px);
-}
-
-#fredtech-assistant .ora-quick-chip:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 #fredtech-assistant .chat {
@@ -2798,8 +2204,8 @@ input {
 }
 
 #fredtech-assistant .messages {
-  height: 280px;
-  max-height: 44vh;
+  height: 270px;
+  max-height: 42vh;
   overflow-y: auto;
   overflow-x: hidden;
   display: flex;
@@ -2830,22 +2236,10 @@ input {
   align-self: flex-start;
   color: var(--ora-text);
   word-break: break-word;
-  animation: fadeInMsg 0.2s ease-out;
 }
 
 #fredtech-assistant .msg p {
   margin: 0;
-}
-
-@keyframes fadeInMsg {
-  0% {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 #fredtech-assistant .msg.user {
@@ -2887,7 +2281,6 @@ input {
   font-size: 10.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
 }
 
 #fredtech-assistant .msg-tool-btn:hover {
@@ -2959,11 +2352,6 @@ input {
   color: #7fa8c4;
 }
 
-#fredtech-assistant .send input:focus {
-  border-color: #00ffef;
-  box-shadow: 0 0 0 2px #00d4c838;
-}
-
 #fredtech-assistant .send button {
   width: 40px;
   height: 40px;
@@ -2975,12 +2363,7 @@ input {
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: transform 0.15s ease, opacity 0.15s ease;
   flex-shrink: 0;
-}
-
-#fredtech-assistant .send button:hover:not(:disabled) {
-  transform: scale(1.07);
 }
 
 #fredtech-assistant .send button:disabled {
@@ -3025,32 +2408,17 @@ input {
   font-weight: 600;
 }
 
-#fredtech-assistant .foot-wa:hover {
-  text-decoration: underline;
-}
-
 #fredtech-assistant.is-expanded {
   width: min(520px, calc(100vw - 24px));
 }
 
 #fredtech-assistant.is-expanded .messages {
-  height: 410px;
-  max-height: 58vh;
-}
-
-@media (max-width: 480px) {
-  #fredtech-assistant {
-    right: 12px;
-    bottom: 44px;
-  }
-
-  #fredtech-assistant .messages {
-    height: 235px;
-  }
+  height: 400px;
+  max-height: 56vh;
 }
 
 /* =========================================================
-   WINDOWS VISTA FULLSCREEN INTRO VIDEO
+   FULLSCREEN INTRO VIDEO
    ========================================================= */
 
 .vista-intro-overlay {
@@ -3089,28 +2457,79 @@ input {
 
 .vista-intro-btn {
   padding: 7px 14px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.24) 0%,
-    rgba(16, 36, 56, 0.72) 50%,
-    rgba(8, 22, 36, 0.84) 100%
-  );
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(20, 30, 46, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   color: #ffffff;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 14px rgba(0, 0, 0, 0.45);
-  transition: border-color 0.15s ease, filter 0.15s ease;
 }
 
 .vista-intro-btn:hover {
-  border-color: rgba(165, 232, 255, 0.9);
-  filter: brightness(1.15);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE & TABLET
+   ========================================================= */
+
+@media (max-width: 1120px) {
+  .vista-sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .mac-top-item {
+    display: none;
+  }
+
+  .xp-window {
+    left: 6px !important;
+    top: 34px !important;
+    width: calc(100vw - 12px) !important;
+    height: calc(100vh - 110px) !important;
+  }
+
+  .xp-explorer-sidebar,
+  .mac-nav-inline {
+    display: none;
+  }
+
+  .xp-hero-banner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .xp-badges-row,
+  .xp-pills-row,
+  .xp-btn-row {
+    justify-content: center;
+  }
+
+  .xp-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mac-dock {
+    gap: 4px;
+    padding: 5px 8px;
+    overflow-x: auto;
+  }
+
+  .mac-dock-item {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  .mac-lock-time {
+    font-size: 56px;
+  }
 }
 
 /* =========================================================
@@ -3139,13 +2558,13 @@ input {
     display: block;
     padding: 20px;
     color: #111111;
-    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, Arial, Helvetica, sans-serif;
     font-size: 12px;
     line-height: 1.5;
   }
 
   .print-cv-header {
-    border-bottom: 2px solid #004e98;
+    border-bottom: 2px solid #007aff;
     padding-bottom: 10px;
     margin-bottom: 14px;
   }
@@ -3153,7 +2572,7 @@ input {
   .print-cv-header h1 {
     margin: 0 0 4px;
     font-size: 22px;
-    color: #004e98;
+    color: #007aff;
   }
 
   .print-cv-sub {
@@ -3170,7 +2589,7 @@ input {
 
   .print-cv h2 {
     font-size: 14px;
-    color: #004e98;
+    color: #007aff;
     border-bottom: 1px solid #cccccc;
     padding-bottom: 3px;
     margin: 14px 0 8px;

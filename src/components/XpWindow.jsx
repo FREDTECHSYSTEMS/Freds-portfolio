@@ -20,7 +20,7 @@ export default function XpWindow({
       if (!dragState.current) return;
       const { startX, startY, origX, origY } = dragState.current;
       const nextX = Math.max(-240, Math.min(window.innerWidth - 120, origX + (e.clientX - startX)));
-      const nextY = Math.max(0, Math.min(window.innerHeight - 72, origY + (e.clientY - startY)));
+      const nextY = Math.max(28, Math.min(window.innerHeight - 96, origY + (e.clientY - startY)));
       onMove(win.id, { x: nextX, y: nextY });
     };
 
@@ -39,14 +39,14 @@ export default function XpWindow({
   if (win.minimized) return null;
 
   const handleTitleMouseDown = (e) => {
-    if (e.target.closest('.xp-title-controls')) return;
+    if (e.target.closest('.mac-traffic-lights') || e.target.closest('button')) return;
     onFocus(win.id);
     if (win.maximized || window.innerWidth <= 768) return;
     dragState.current = {
       startX: e.clientX,
       startY: e.clientY,
       origX: win.pos.x,
-      origY: win.pos.y,
+      origY: Math.max(36, win.pos.y),
     };
   };
 
@@ -54,7 +54,7 @@ export default function XpWindow({
     ? { zIndex: win.zIndex }
     : {
         left: `${win.pos.x}px`,
-        top: `${win.pos.y}px`,
+        top: `${Math.max(38, win.pos.y)}px`,
         width: `${win.size.width}px`,
         height: `${win.size.height}px`,
         zIndex: win.zIndex,
@@ -69,44 +69,16 @@ export default function XpWindow({
       onMouseDown={() => onFocus(win.id)}
       aria-label={win.title}
     >
-      {/* Barra de título Windows Vista Aero Glass */}
+      {/* Barra de título macOS (Semáforo à esquerda + Título centralizado + Ações à direita) */}
       <div
         className="xp-titlebar"
         onPointerDown={handleTitleMouseDown}
         onDoubleClick={() => onMaximize(win.id)}
       >
-        <div className="xp-titlebar-left">
-          <XpIcon type={win.icon} size={17} />
-          <span className="xp-title-text">{win.title}</span>
-        </div>
-        <div className="xp-title-controls">
+        <div className="mac-traffic-lights">
           <button
             type="button"
-            className="xp-ctrl-btn xp-ctrl-min"
-            title="Minimizar"
-            aria-label="Minimizar"
-            onClick={(e) => {
-              e.stopPropagation();
-              onMinimize(win.id);
-            }}
-          >
-            <span className="xp-glyph-min" />
-          </button>
-          <button
-            type="button"
-            className="xp-ctrl-btn xp-ctrl-max"
-            title={win.maximized ? 'Restaurar' : 'Maximizar'}
-            aria-label={win.maximized ? 'Restaurar' : 'Maximizar'}
-            onClick={(e) => {
-              e.stopPropagation();
-              onMaximize(win.id);
-            }}
-          >
-            <span className={win.maximized ? 'xp-glyph-restore' : 'xp-glyph-max'} />
-          </button>
-          <button
-            type="button"
-            className="xp-ctrl-btn xp-ctrl-close"
+            className="mac-tl mac-tl-close"
             title="Fechar"
             aria-label="Fechar"
             onClick={(e) => {
@@ -114,86 +86,95 @@ export default function XpWindow({
               onClose(win.id);
             }}
           >
-            <span className="xp-glyph-close">×</span>
+            <span>×</span>
+          </button>
+          <button
+            type="button"
+            className="mac-tl mac-tl-min"
+            title="Minimizar"
+            aria-label="Minimizar"
+            onClick={(e) => {
+              e.stopPropagation();
+              onMinimize(win.id);
+            }}
+          >
+            <span>−</span>
+          </button>
+          <button
+            type="button"
+            className="mac-tl mac-tl-max"
+            title={win.maximized ? 'Restaurar' : 'Maximizar'}
+            aria-label={win.maximized ? 'Restaurar' : 'Maximizar'}
+            onClick={(e) => {
+              e.stopPropagation();
+              onMaximize(win.id);
+            }}
+          >
+            <span>+</span>
+          </button>
+        </div>
+
+        <div className="mac-nav-inline">
+          <button
+            type="button"
+            className="mac-toolbar-btn"
+            onClick={() => onOpenWindow('perfil')}
+            title="Voltar para Meu Perfil"
+            aria-label="Voltar"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            className="mac-toolbar-btn"
+            onClick={() => onOpenWindow('produtos')}
+            title="Ir para FGA Produtos"
+            aria-label="Avançar"
+          >
+            ›
+          </button>
+        </div>
+
+        <div className="xp-titlebar-left">
+          <XpIcon type={win.icon} size={16} />
+          <span className="xp-title-text">{win.title}</span>
+        </div>
+
+        <div className="mac-title-actions">
+          <button
+            type="button"
+            className="mac-pill-action"
+            onClick={onPrintCV}
+            title="Imprimir / Salvar Currículo em PDF"
+          >
+            PDF
+          </button>
+          <button
+            type="button"
+            className="mac-pill-action"
+            onClick={() => onOpenWindow('assistente')}
+            title="Abrir FRED-BOT IA"
+          >
+            🔍
           </button>
         </div>
       </div>
 
-      {/* Container interno branco/cristal dentro da moldura Aero Glass */}
-      <div className="vista-window-inner">
-        {/* Barra de Navegação e Breadcrumbs do Windows Vista Explorer */}
-        <div className="xp-addressbar">
-          <div className="vista-nav-btns">
-            <button
-              type="button"
-              className="vista-nav-orb"
-              onClick={() => onOpenWindow('perfil')}
-              title="Voltar para Meu Perfil"
-              aria-label="Voltar"
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              className="vista-nav-orb"
-              onClick={() => onOpenWindow('produtos')}
-              title="Avançar para Produtos FGA"
-              aria-label="Avançar"
-            >
-              ›
-            </button>
-          </div>
-          <div className="xp-address-input">
-            <XpIcon type={win.icon} size={14} />
-            <div className="vista-breadcrumbs">
-              {breadcrumbParts.map((part, idx) => (
-                <React.Fragment key={idx}>
-                  {idx > 0 && <span className="vista-crumb-sep">▸</span>}
-                  <span className="vista-crumb">{part}</span>
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
-          <button
-            type="button"
-            className="xp-go-btn"
-            onClick={() => onOpenWindow('assistente')}
-            title="Pesquisar no Assistente FGA"
-          >
-            🔍 Pesquisar
-          </button>
-        </div>
+      {/* Corpo da janela */}
+      <div className="xp-window-body">{children}</div>
 
-        {/* Barra de Comandos Verde-Água do Windows Vista Explorer */}
-        <div className="xp-menubar">
-          <button type="button" className="xp-menu-item" onClick={() => onOpenWindow('perfil')}>
-            Organizar ▾
-          </button>
-          <button type="button" className="xp-menu-item" onClick={onPrintCV}>
-            Imprimir CV
-          </button>
-          <button type="button" className="xp-menu-item" onClick={() => onOpenWindow('produtos')}>
-            Produtos FGA
-          </button>
-          <button type="button" className="xp-menu-item" onClick={() => onOpenWindow('holding')}>
-            Holdings
-          </button>
-          <button type="button" className="xp-menu-item" onClick={() => onOpenWindow('assistente')}>
-            Ajuda
-          </button>
+      {/* Barra de Caminho (Path Bar) clássica do macOS Finder */}
+      <div className="xp-statusbar">
+        <div className="vista-breadcrumbs">
+          <span className="vista-crumb">Macintosh HD</span>
+          {breadcrumbParts.map((part, idx) => (
+            <React.Fragment key={idx}>
+              <span className="vista-crumb-sep">›</span>
+              <span className="vista-crumb">{part}</span>
+            </React.Fragment>
+          ))}
         </div>
-
-        {/* Corpo da janela */}
-        <div className="xp-window-body">{children}</div>
-
-        {/* Painel de Detalhes (Details Pane) clássico do Windows Vista */}
-        <div className="xp-statusbar">
-          <span className="vista-status-left">
-            <XpIcon type={win.icon} size={14} />
-            <span>{win.shortTitle} · Frederico Goulart Abreu</span>
-          </span>
-          <span className="xp-status-right">FGA Holding · FREDTECH OS</span>
-        </div>
+        <span className="xp-status-right">FGA Holding · FREDTECH OS</span>
       </div>
     </section>
   );

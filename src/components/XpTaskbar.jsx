@@ -1,5 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { XpIcon, XpWindowsFlag } from './XpIcons';
+import { XpIcon } from './XpIcons';
+import FredBotSvg from './FredBotSvg';
+
+const DOCK_APPS = [
+  { id: 'perfil', label: 'Meu Perfil', icon: 'computer' },
+  { id: 'produtos', label: 'FGA Produtos', icon: 'folder' },
+  { id: 'holding', label: 'FGA Holdings', icon: 'network' },
+  { id: 'experiencia', label: 'Experiência', icon: 'briefcase' },
+  { id: 'formacao', label: 'Formação', icon: 'education' },
+  { id: 'habilidades', label: 'Habilidades', icon: 'skills' },
+  { id: 'contato', label: 'Contato', icon: 'mail' },
+];
 
 export default function XpTaskbar({
   openWindows,
@@ -12,138 +23,180 @@ export default function XpTaskbar({
   showBalloon,
   onDismissBalloon,
 }) {
-  const [timeStr, setTimeStr] = useState('');
-  const [dateStr, setDateStr] = useState('');
+  const [clockLabel, setClockLabel] = useState('');
 
   useEffect(() => {
     const updateClock = () => {
       const now = new Date();
-      setTimeStr(
-        now.toLocaleTimeString('pt-BR', {
-          hour: '2-digit',
-          minute: '2-digit',
-        })
-      );
-      setDateStr(
-        now.toLocaleDateString('pt-BR', {
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric',
-        })
-      );
+      const weekday = now
+        .toLocaleDateString('pt-BR', { weekday: 'short' })
+        .replace('.', '');
+      const day = now.getDate();
+      const month = now
+        .toLocaleDateString('pt-BR', { month: 'short' })
+        .replace('.', '');
+      const time = now.toLocaleTimeString('pt-BR', {
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      setClockLabel(`${weekday}. ${day} de ${month}.  ${time}`);
     };
     updateClock();
     const timer = setInterval(updateClock, 15000);
     return () => clearInterval(timer);
   }, []);
 
+  const activeWin = openWindows.find((w) => w.id === activeWindowId && !w.minimized);
+  const activeAppName = activeWin ? activeWin.shortTitle : 'Finder';
+
+  const handleDockAppClick = (id) => {
+    const isOpen = openWindows.some((w) => w.id === id);
+    if (isOpen) {
+      onTaskClick(id);
+    } else {
+      onOpenWindow(id);
+    }
+  };
+
   return (
-    <footer className="xp-taskbar" role="navigation" aria-label="Barra de tarefas do FREDTECH OS">
-      {/* Orbe Iniciar (Windows Vista Start Pearl) */}
-      <div className="vista-orb-slot">
-        <button
-          type="button"
-          className={`xp-start-btn ${isStartOpen ? 'is-open' : ''}`}
-          onClick={(e) => {
-            e.stopPropagation();
-            onToggleStart();
-          }}
-          aria-expanded={isStartOpen}
-          aria-label="Iniciar"
-          title="Iniciar"
-        >
-          <XpWindowsFlag size={20} />
-        </button>
-      </div>
+    <>
+      {/* Barra de Menus Superior do macOS */}
+      <header className="mac-menubar" role="navigation" aria-label="Barra de menus do FREDTECH OS">
+        <div className="mac-menubar-left">
+          <button
+            type="button"
+            className={`mac-apple-btn ${isStartOpen ? 'is-open' : ''}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleStart();
+            }}
+            aria-expanded={isStartOpen}
+            aria-label="Menu FREDTECH OS"
+            title="Menu FREDTECH OS"
+          >
+            <img src="/icone-fga.png" alt="FREDTECH OS" className="mac-apple-logo" />
+          </button>
 
-      {/* Quick Launch do Windows Vista */}
-      <div className="vista-quick-launch" aria-label="Inicialização Rápida">
-        <button
-          type="button"
-          className="vista-ql-btn"
-          title="Meu Perfil"
-          onClick={() => onOpenWindow('perfil')}
-        >
-          <XpIcon type="computer" size={17} />
-        </button>
-        <button
-          type="button"
-          className="vista-ql-btn"
-          title="FGA Produtos"
-          onClick={() => onOpenWindow('produtos')}
-        >
-          <XpIcon type="folder" size={17} />
-        </button>
-        <button
-          type="button"
-          className="vista-ql-btn"
-          title="Assistente FGA"
-          onClick={() => onOpenWindow('assistente')}
-        >
-          <XpIcon type="assistant" size={17} />
-        </button>
-      </div>
+          <span className="mac-app-name">{activeAppName}</span>
 
-      <div className="xp-task-list">
-        {openWindows.map((win) => {
-          const active = win.id === activeWindowId && !win.minimized;
-          return (
-            <button
-              key={win.id}
-              type="button"
-              className={`xp-task-btn ${active ? 'is-active' : ''}`}
-              onClick={() => onTaskClick(win.id)}
-              title={win.title}
-            >
-              <XpIcon type={win.icon} size={16} />
-              <span>{win.shortTitle}</span>
-            </button>
-          );
-        })}
-      </div>
+          <button type="button" className="mac-top-item" onClick={onPrintCV}>
+            Arquivo
+          </button>
+          <button type="button" className="mac-top-item" onClick={() => onOpenWindow('perfil')}>
+            Visualizar
+          </button>
+          <button type="button" className="mac-top-item" onClick={() => onOpenWindow('produtos')}>
+            Projetos
+          </button>
+          <button type="button" className="mac-top-item" onClick={() => onOpenWindow('contato')}>
+            Contato
+          </button>
+          <button type="button" className="mac-top-item" onClick={() => onOpenWindow('assistente')}>
+            Ajuda
+          </button>
+        </div>
 
-      <div className="xp-tray">
-        {showBalloon && (
-          <div className="xp-balloon" role="status">
-            <button
-              type="button"
-              className="xp-balloon-close"
-              aria-label="Fechar aviso"
-              onClick={onDismissBalloon}
-            >
-              ×
-            </button>
-            <div className="xp-balloon-title">
-              <XpIcon type="assistant" size={16} />
-              <strong>Bem-vindo ao FREDTECH OS!</strong>
-            </div>
+        <div className="mac-menubar-right">
+          <button
+            type="button"
+            className="mac-status-btn"
+            title="Abrir FRED-BOT IA"
+            onClick={() => onOpenWindow('assistente')}
+          >
+            🤖
+          </button>
+          <button
+            type="button"
+            className="mac-status-btn"
+            title="Imprimir / Baixar Currículo (PDF)"
+            onClick={onPrintCV}
+          >
+            📄
+          </button>
+          <span className="mac-status-static" title="Wi-Fi Conectado" aria-hidden="true">
+            ◔
+          </span>
+          <span className="mac-clock" title="Data e hora do sistema">
+            {clockLabel}
+          </span>
+        </div>
+      </header>
+
+      {/* Notificação flutuante estilo macOS no canto superior direito */}
+      {showBalloon && (
+        <div className="mac-notification" role="status" onClick={(e) => e.stopPropagation()}>
+          <button
+            type="button"
+            className="mac-notif-close"
+            aria-label="Fechar aviso"
+            onClick={onDismissBalloon}
+          >
+            ×
+          </button>
+          <div className="mac-notif-icon">
+            <img src="/icone-fga.png" alt="FREDTECH OS" />
+          </div>
+          <div className="mac-notif-body">
+            <strong>Bem-vindo ao FREDTECH OS!</strong>
             <p>
-              Clique nos ícones da área de trabalho ou no botão <strong>Iniciar</strong> para explorar o
-              portfólio de Frederico Goulart Abreu.
+              Use o <strong>Dock</strong> abaixo ou os ícones da mesa para explorar o portfólio de
+              Frederico Goulart Abreu.
             </p>
           </div>
-        )}
+        </div>
+      )}
 
-        <button
-          type="button"
-          className="xp-tray-icon"
-          title="Abrir Assistente FGA"
-          onClick={() => onOpenWindow('assistente')}
-        >
-          <XpIcon type="assistant" size={16} />
-        </button>
-        <button
-          type="button"
-          className="xp-tray-icon"
-          title="Imprimir / Baixar Currículo (PDF)"
-          onClick={onPrintCV}
-        >
-          <XpIcon type="pdf" size={16} />
-        </button>
-        <span className="xp-clock" title={`Relógio do sistema · ${dateStr}`}>
-          {timeStr}
-        </span>
-      </div>
-    </footer>
+      {/* Dock flutuante inferior do macOS */}
+      <footer className="mac-dock-wrap" role="navigation" aria-label="Dock do FREDTECH OS">
+        <div className="mac-dock" onClick={(e) => e.stopPropagation()}>
+          {DOCK_APPS.map((app) => {
+            const win = openWindows.find((w) => w.id === app.id);
+            const isOpen = !!win;
+            const isActive = win && win.id === activeWindowId && !win.minimized;
+            return (
+              <button
+                key={app.id}
+                type="button"
+                className={`mac-dock-item ${isActive ? 'is-active' : ''}`}
+                onClick={() => handleDockAppClick(app.id)}
+                aria-label={app.label}
+              >
+                <span className="mac-dock-tooltip">{app.label}</span>
+                <span className="mac-dock-icon">
+                  <XpIcon type={app.icon} size={36} />
+                </span>
+                {isOpen && <span className="mac-dock-dot" />}
+              </button>
+            );
+          })}
+
+          <div className="mac-dock-sep" aria-hidden="true" />
+
+          <button
+            type="button"
+            className="mac-dock-item"
+            onClick={() => onOpenWindow('assistente')}
+            aria-label="FRED-BOT IA"
+          >
+            <span className="mac-dock-tooltip">FRED-BOT IA</span>
+            <span className="mac-dock-icon mac-dock-bot">
+              <FredBotSvg head state="idle" />
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className="mac-dock-item"
+            onClick={onPrintCV}
+            aria-label="Currículo PDF"
+          >
+            <span className="mac-dock-tooltip">Currículo.pdf</span>
+            <span className="mac-dock-icon">
+              <XpIcon type="pdf" size={36} />
+            </span>
+          </button>
+        </div>
+      </footer>
+    </>
   );
 }

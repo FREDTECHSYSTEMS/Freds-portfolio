@@ -197,8 +197,24 @@ export default function App() {
   };
 
   if (isLoggedOff) {
+    const now = new Date();
+    const lockDate = now.toLocaleDateString('pt-BR', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    });
+    const lockTime = now.toLocaleTimeString('pt-BR', {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+
     return (
       <div className="xp-logon-screen">
+        <div className="mac-lock-clock">
+          <div className="mac-lock-date">{lockDate}</div>
+          <div className="mac-lock-time">{lockTime}</div>
+        </div>
+
         <div className="xp-logon-center">
           <button
             type="button"
@@ -209,12 +225,13 @@ export default function App() {
               <img src="/frederico-perfil.jpg" alt="Frederico Goulart Abreu" />
             </div>
             <strong>Frederico Goulart Abreu</strong>
-            <span>FGA Holding · Clique para entrar</span>
+            <span className="mac-lock-pill">Entrar no FREDTECH OS</span>
           </button>
         </div>
+
         <div className="xp-logon-bottom">
           <div className="vista-logon-brand">
-            <XpWindowsFlag size={26} />
+            <img src="/icone-fga.png" alt="FREDTECH OS" className="mac-lock-logo" />
             <div className="xp-logon-xp">
               FREDTECH <span>OS</span>
             </div>

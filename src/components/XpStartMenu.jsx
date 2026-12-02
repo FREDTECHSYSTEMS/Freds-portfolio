@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { XpIcon } from './XpIcons';
 
-const LEFT_ITEMS = [
-  { id: 'perfil', label: 'Meu Perfil', sub: 'Sobre mim e destaques', icon: 'computer' },
+const MENU_ITEMS = [
+  { id: 'perfil', label: 'Sobre Este Portfólio', sub: 'Meu Perfil · Frederico', icon: 'computer' },
   { id: 'produtos', label: 'FGA Produtos', sub: 'Scholarium, ORACULUM®, PDFlex...', icon: 'folder' },
   { id: 'holding', label: 'FGA Holdings', sub: '4 empresas do ecossistema', icon: 'network' },
   { id: 'experiencia', label: 'Experiência Profissional', sub: 'FIEMG · AeC Contact Center', icon: 'briefcase' },
   { id: 'formacao', label: 'Formação & Certificações', sub: 'Senac Minas · UNOPAR', icon: 'education' },
-  { id: 'habilidades', label: 'Habilidades', sub: 'Competências e idiomas', icon: 'skills' },
-  { id: 'assistente', label: 'FRED-BOT', sub: 'Assistente IA do FREDTECH OS', icon: 'assistant' },
+  { id: 'habilidades', label: 'Preferências (Habilidades)', sub: 'Competências e idiomas', icon: 'skills' },
+  { id: 'assistente', label: 'FRED-BOT IA', sub: 'Assistente do FREDTECH OS', icon: 'assistant' },
 ];
 
 export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff, onClose }) {
@@ -24,161 +24,118 @@ export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff,
 
   const query = search.trim().toLowerCase();
   const filteredItems = query
-    ? LEFT_ITEMS.filter(
+    ? MENU_ITEMS.filter(
         (item) =>
           item.label.toLowerCase().includes(query) ||
           item.sub.toLowerCase().includes(query)
       )
-    : LEFT_ITEMS;
+    : MENU_ITEMS;
 
   return (
     <div
-      className="xp-start-menu"
+      className="mac-apple-menu"
       role="menu"
-      aria-label="Menu Iniciar do FREDTECH OS"
+      aria-label="Menu do sistema FREDTECH OS"
       onClick={(e) => e.stopPropagation()}
     >
-      {/* Avatar flutuante em moldura de vidro (assinatura clássica do Windows Vista) */}
-      <div className="vista-start-avatar-frame">
-        <img
-          src="/frederico-perfil.jpg"
-          alt="Frederico Goulart Abreu"
-          className="xp-start-avatar"
+      <div className="mac-menu-profile">
+        <img src="/frederico-perfil.jpg" alt="Frederico Goulart Abreu" />
+        <div>
+          <strong>Frederico Goulart Abreu</strong>
+          <span>FREDTECH OS · FGA Holding</span>
+        </div>
+      </div>
+
+      <div className="mac-menu-search">
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Buscar no Spotlight..."
+          aria-label="Buscar no Spotlight"
         />
       </div>
 
-      {/* Corpo em 2 colunas (Branco + Pesquisa à esquerda | Vidro Escuro à direita) */}
-      <div className="xp-start-body">
-        <div className="xp-start-left">
-          <div className="vista-start-items">
-            {filteredItems.length > 0 ? (
-              filteredItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="xp-start-item"
-                  onClick={() => handleOpen(item.id)}
-                >
-                  <XpIcon type={item.icon} size={28} />
-                  <div className="xp-start-item-text">
-                    <strong>{item.label}</strong>
-                    <span>{item.sub}</span>
-                  </div>
-                </button>
-              ))
-            ) : (
-              <div className="vista-start-empty">Nenhum programa encontrado.</div>
-            )}
-          </div>
-
-          {/* Barra "Iniciar Pesquisa" do Windows Vista */}
-          <div className="vista-start-search">
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Iniciar Pesquisa"
-              aria-label="Pesquisar no menu iniciar"
-            />
-            <span className="vista-search-icon" aria-hidden="true">🔍</span>
-          </div>
-        </div>
-
-        <div className="xp-start-right">
-          <div className="xp-start-username">Frederico G. Abreu</div>
-
-          <button
-            type="button"
-            className="xp-start-place"
-            onClick={() => {
-              onClose();
-              onPrintCV();
-            }}
-          >
-            <XpIcon type="pdf" size={18} />
-            <span>Currículo (PDF)</span>
-          </button>
-
-          <button
-            type="button"
-            className="xp-start-place"
-            onClick={() => handleOpen('contato')}
-          >
-            <XpIcon type="mail" size={18} />
-            <span>Suporte &amp; Contato</span>
-          </button>
-
-          <div className="xp-start-sep" />
-
-          <a
-            className="xp-start-place"
-            href="https://github.com/FREDTECHSYSTEMS?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onClose}
-          >
-            <XpIcon type="folder" size={18} />
-            <span>GitHub (Projetos)</span>
-          </a>
-
-          <a
-            className="xp-start-place"
-            href="https://www.linkedin.com/in/fredericogoulartabreupcd/"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onClose}
-          >
-            <XpIcon type="network" size={18} />
-            <span>LinkedIn</span>
-          </a>
-
-          <a
-            className="xp-start-place"
-            href="https://wa.me/5531997661377"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onClose}
-          >
-            <XpIcon type="assistant" size={18} />
-            <span>WhatsApp</span>
-          </a>
-
-          <a
-            className="xp-start-place"
-            href="mailto:fgoulartabreu@outlook.com"
-            onClick={onClose}
-          >
-            <XpIcon type="mail" size={18} />
-            <span>Enviar E-mail</span>
-          </a>
-
-          <div className="xp-start-sep" />
-
-          <div className="xp-start-brand-box">
-            <img src="/icone-fga.png" alt="FGA Holding" />
-            <div>
-              <strong>FGA Holding</strong>
-              <span>FREDTECH OS</span>
-            </div>
-          </div>
-
-          {/* Botão de energia / Fazer logoff no rodapé direito */}
-          <div className="xp-start-footer">
+      <div className="mac-menu-list">
+        {filteredItems.length > 0 ? (
+          filteredItems.map((item) => (
             <button
+              key={item.id}
               type="button"
-              className="xp-power-btn xp-logoff-btn"
-              onClick={() => {
-                onClose();
-                onLogoff();
-              }}
-              title="Bloquear / Fazer logoff"
+              className="mac-menu-row"
+              onClick={() => handleOpen(item.id)}
             >
-              <span className="xp-power-ico">⏻</span>
-              <span>Bloquear / Logoff</span>
+              <XpIcon type={item.icon} size={18} />
+              <span>{item.label}</span>
             </button>
-          </div>
-        </div>
+          ))
+        ) : (
+          <div className="mac-menu-empty">Nenhum resultado.</div>
+        )}
       </div>
+
+      <div className="mac-menu-sep" />
+
+      <div className="mac-menu-list">
+        <button
+          type="button"
+          className="mac-menu-row"
+          onClick={() => {
+            onClose();
+            onPrintCV();
+          }}
+        >
+          <XpIcon type="pdf" size={18} />
+          <span>Baixar Currículo (PDF)</span>
+        </button>
+
+        <a
+          className="mac-menu-row"
+          href="https://github.com/FREDTECHSYSTEMS?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onClose}
+        >
+          <XpIcon type="folder" size={18} />
+          <span>GitHub (Projetos) ↗</span>
+        </a>
+
+        <a
+          className="mac-menu-row"
+          href="https://www.linkedin.com/in/fredericogoulartabreupcd/"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onClose}
+        >
+          <XpIcon type="network" size={18} />
+          <span>LinkedIn ↗</span>
+        </a>
+
+        <a
+          className="mac-menu-row"
+          href="https://wa.me/5531997661377"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onClose}
+        >
+          <XpIcon type="assistant" size={18} />
+          <span>WhatsApp ↗</span>
+        </a>
+      </div>
+
+      <div className="mac-menu-sep" />
+
+      <button
+        type="button"
+        className="mac-menu-row mac-menu-lock"
+        onClick={() => {
+          onClose();
+          onLogoff();
+        }}
+      >
+        <span>🔒</span>
+        <span>Bloquear Tela...</span>
+      </button>
     </div>
   );
 }

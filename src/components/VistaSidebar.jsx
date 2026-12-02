@@ -88,7 +88,7 @@ export default function VistaSidebar({
   return (
     <aside
       className="vista-sidebar"
-      aria-label="FREDTECH OS Sidebar"
+      aria-label="Widgets do FREDTECH OS"
       onClick={(e) => e.stopPropagation()}
     >
       {/* Gadget 1: Relógio Analógico do FREDTECH OS */}
