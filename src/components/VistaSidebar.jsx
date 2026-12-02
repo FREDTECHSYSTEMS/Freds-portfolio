@@ -1,7 +1,13 @@
 import React, { useState, useEffect } from 'react';
+import FredBotSvg, { playFredBotSound } from './FredBotSvg';
 import { XpIcon } from './XpIcons';
 
-export default function VistaSidebar({ onOpenWindow, onPrintCV }) {
+export default function VistaSidebar({
+  onOpenWindow,
+  onPrintCV,
+  isFredBotOpen,
+  onToggleFredBot,
+}) {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -64,26 +70,63 @@ export default function VistaSidebar({ onOpenWindow, onPrintCV }) {
         <div className="vista-cal-week">{weekdayStr}</div>
       </div>
 
-      {/* Gadget 3: FGA Holding Quick Widget */}
-      <div className="vista-gadget vista-fga-gadget">
-        <div className="vista-fga-gadget-head">
-          <img src="/icone-fga.png" alt="FGA Holding" />
-          <div>
-            <strong>FGA Holding</strong>
-            <span>Aero Status</span>
-          </div>
+      {/* Gadget 3: FRED-BOT como Widget do Sistema Windows Vista */}
+      <div
+        className={`vista-gadget vista-fredbot-gadget ${isFredBotOpen ? 'is-active' : ''}`}
+        role="button"
+        tabIndex={0}
+        title="Clique para abrir o widget FRED-BOT IA"
+        onClick={() => {
+          playFredBotSound(620, 0.08);
+          onToggleFredBot(!isFredBotOpen);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            playFredBotSound(620, 0.08);
+            onToggleFredBot(!isFredBotOpen);
+          }
+        }}
+      >
+        <div className="vista-fredbot-gadget-bar">
+          <span className="vista-fredbot-dot" />
+          <strong>FRED-BOT</strong>
+          <span className="vista-fredbot-badge">IA</span>
         </div>
+
+        <div className="vista-fredbot-stage">
+          <FredBotSvg
+            gesture={isFredBotOpen ? 'thumbsup' : 'wave'}
+            state={isFredBotOpen ? 'happy' : 'idle'}
+            className="vista-fredbot-mini-svg"
+          />
+        </div>
+
+        <div className="vista-fredbot-status">
+          {isFredBotOpen ? 'Assistente aberto' : 'Assistente do Sistema'}
+        </div>
+
         <div className="vista-gadget-actions">
           <button
             type="button"
-            className="vista-gadget-btn"
-            onClick={() => onOpenWindow('assistente')}
+            className="vista-gadget-btn vista-gadget-btn-cyan"
+            onClick={(e) => {
+              e.stopPropagation();
+              playFredBotSound(620, 0.08);
+              onToggleFredBot(!isFredBotOpen);
+            }}
           >
-            <XpIcon type="assistant" size={14} />
-            <span>Assistente FGA</span>
+            <span>{isFredBotOpen ? 'Fechar Chat' : 'Conversar'}</span>
           </button>
-          <button type="button" className="vista-gadget-btn" onClick={onPrintCV}>
-            <XpIcon type="pdf" size={14} />
+          <button
+            type="button"
+            className="vista-gadget-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              onPrintCV();
+            }}
+          >
+            <XpIcon type="pdf" size={13} />
             <span>Currículo PDF</span>
           </button>
         </div>

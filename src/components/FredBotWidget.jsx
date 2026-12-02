@@ -480,7 +480,7 @@ export default function FredBotWidget({ isOpen, onToggle, onOpenWindow, onPrintC
         </div>
       </section>
 
-      <div className="launcher-wrap">
+      <div className="launcher-wrap vista-mobile-launcher">
         {showBubble && !isOpen && (
           <div
             className="launcher-bubble"

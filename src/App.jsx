@@ -244,7 +244,12 @@ export default function App() {
         </div>
 
         {/* Barra Lateral de Gadgets do Windows Vista */}
-        <VistaSidebar onOpenWindow={openWindow} onPrintCV={handlePrintCV} />
+        <VistaSidebar
+          onOpenWindow={openWindow}
+          onPrintCV={handlePrintCV}
+          isFredBotOpen={isFredBotOpen}
+          onToggleFredBot={setIsFredBotOpen}
+        />
 
         {/* Ícones da Área de Trabalho */}
         <div className="xp-desktop-icons" role="list" aria-label="Ícones da área de trabalho">
