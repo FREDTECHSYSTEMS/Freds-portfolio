@@ -1,5 +1,5 @@
 /* =========================================================
-   WINDOWS XP (LUNA BLUE) — PORTFÓLIO FREDERICO GOULART ABREU
+   WINDOWS VISTA (AERO GLASS) — PORTFÓLIO FREDERICO GOULART ABREU
    ========================================================= */
 
 *,
@@ -16,14 +16,15 @@ body,
   width: 100%;
   height: 100%;
   overflow: hidden;
-  font-family: Tahoma, 'MS Sans Serif', Verdana, 'Segoe UI', sans-serif;
+  font-family: 'Segoe UI', Inter, Tahoma, Geneva, Verdana, sans-serif;
   font-size: 12px;
-  color: #111111;
+  color: #162230;
   user-select: none;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: #003399;
+  color: #0066cc;
 }
 
 button,
@@ -33,7 +34,7 @@ input {
 }
 
 /* =========================================================
-   DESKTOP & BLISS WALLPAPER
+   DESKTOP & FREDTECH AERO WALLPAPER
    ========================================================= */
 
 .xp-desktop {
@@ -41,12 +42,12 @@ input {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background: #0b3a8f;
+  background: radial-gradient(circle at 75% 25%, #16a6c9 0%, #0a4d8c 45%, #041d3d 100%);
 }
 
 .xp-wallpaper {
   position: absolute;
-  inset: 0 0 34px 0;
+  inset: 0;
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
@@ -61,7 +62,7 @@ input {
 }
 
 /* =========================================================
-   DESKTOP ICONS
+   DESKTOP ICONS (VISTA GLASS SELECTION)
    ========================================================= */
 
 .xp-desktop-icons {
@@ -73,15 +74,15 @@ input {
   align-content: flex-start;
   gap: 8px 6px;
   padding: 12px 10px 48px;
-  height: calc(100vh - 34px);
+  height: calc(100vh - 36px);
   width: fit-content;
 }
 
 .xp-desktop-icon {
-  width: 82px;
+  width: 84px;
   padding: 6px 4px;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius: 4px;
   background: transparent;
   display: flex;
   flex-direction: column;
@@ -90,97 +91,340 @@ input {
   cursor: pointer;
   color: #ffffff;
   text-align: center;
+  transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .xp-desktop-icon span {
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.25;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.92), 0 0 4px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92), 0 0 6px rgba(0, 0, 0, 0.8);
   word-break: break-word;
-  padding: 1px 3px;
-  border-radius: 2px;
+  padding: 1px 4px;
+  border-radius: 3px;
 }
 
 .xp-desktop-icon:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.35);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(166, 224, 255, 0.18) 50%,
+    rgba(110, 195, 255, 0.24) 100%
+  );
+  border-color: rgba(210, 240, 255, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 2px 8px rgba(0, 25, 65, 0.35);
 }
 
 .xp-desktop-icon.is-selected {
-  background: rgba(11, 97, 255, 0.36);
-  border: 1px dotted rgba(255, 255, 255, 0.85);
-}
-
-.xp-desktop-icon.is-selected span {
-  background: #0b61ff;
+  background: linear-gradient(
+    180deg,
+    rgba(195, 232, 255, 0.45) 0%,
+    rgba(102, 184, 255, 0.36) 50%,
+    rgba(72, 165, 248, 0.42) 100%
+  );
+  border: 1px solid rgba(190, 232, 255, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 10px rgba(70, 185, 255, 0.45);
 }
 
 /* =========================================================
-   WINDOWS XP LUNA BLUE WINDOW
+   WINDOWS VISTA SIDEBAR & GADGETS
+   ========================================================= */
+
+.vista-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 36px;
+  width: 158px;
+  z-index: 2;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 28, 48, 0.26) 0%,
+    rgba(6, 18, 34, 0.42) 100%
+  );
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px) saturate(1.2);
+  -webkit-backdrop-filter: blur(8px) saturate(1.2);
+}
+
+.vista-gadget {
+  width: 136px;
+  border-radius: 10px;
+  color: #ffffff;
+}
+
+/* Analog Clock Gadget */
+.vista-clock-gadget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.vista-analog-face {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #3a4654 0%, #151b23 62%, #0a0e13 100%);
+  border: 4px solid rgba(225, 240, 255, 0.72);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.35),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.75),
+    0 6px 16px rgba(0, 0, 0, 0.55);
+}
+
+.vista-analog-face::after {
+  content: '';
+  position: absolute;
+  inset: 3px 8px 46% 8px;
+  border-radius: 50% 50% 35% 35%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.03) 100%);
+  pointer-events: none;
+}
+
+.vista-clock-tick {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 1.5px;
+  height: 6px;
+  margin-left: -0.75px;
+  background: rgba(255, 255, 255, 0.45);
+  transform-origin: center 47px;
+}
+
+.vista-clock-tick.is-major {
+  width: 2.5px;
+  height: 9px;
+  margin-left: -1.25px;
+  background: #ffffff;
+}
+
+.vista-clock-hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: bottom center;
+  border-radius: 3px;
+}
+
+.vista-hand-hour {
+  width: 3.5px;
+  height: 27px;
+  margin-left: -1.75px;
+  background: #ffffff;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+}
+
+.vista-hand-min {
+  width: 2.5px;
+  height: 37px;
+  margin-left: -1.25px;
+  background: #d8f2ff;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+}
+
+.vista-hand-sec {
+  width: 1.2px;
+  height: 41px;
+  margin-left: -0.6px;
+  background: #4cd9ff;
+}
+
+.vista-clock-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff, #7ecfff);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.vista-clock-caption {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* Calendar Gadget */
+.vista-calendar-gadget {
+  background: linear-gradient(180deg, #ffffff 0%, #eef5fb 100%);
+  color: #1f2b38;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+  text-align: center;
+}
+
+.vista-cal-top {
+  padding: 4px 0;
+  background: linear-gradient(180deg, #f37b4b 0%, #d94618 50%, #be3109 51%, #d6491c 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.vista-cal-day {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  padding-top: 4px;
+  color: #193554;
+}
+
+.vista-cal-week {
+  font-size: 10.5px;
+  color: #4f647a;
+  padding-bottom: 7px;
+  text-transform: capitalize;
+}
+
+/* FGA Quick Gadget */
+.vista-fga-gadget {
+  padding: 10px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(16, 44, 74, 0.62) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.vista-fga-gadget-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.vista-fga-gadget-head img {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 2px;
+  object-fit: contain;
+}
+
+.vista-fga-gadget-head strong {
+  display: block;
+  font-size: 11.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.vista-fga-gadget-head span {
+  font-size: 10px;
+  color: #9ee8ff;
+}
+
+.vista-gadget-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vista-gadget-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
+  color: #ffffff;
+  font-size: 11px;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.vista-gadget-btn:hover {
+  background: linear-gradient(180deg, rgba(135, 220, 255, 0.45) 0%, rgba(45, 160, 235, 0.32) 100%);
+  border-color: rgba(190, 240, 255, 0.85);
+}
+
+/* =========================================================
+   WINDOWS VISTA AERO GLASS WINDOW
    ========================================================= */
 
 .xp-window {
   position: absolute;
   display: flex;
   flex-direction: column;
-  background: #ece9d8;
-  border: 3px solid #0055ea;
-  border-top-width: 1px;
-  border-radius: 8px 8px 2px 2px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
-  min-width: 320px;
-  min-height: 260px;
+  padding: 0 7px 7px 7px;
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.38) 0%,
+      rgba(255, 255, 255, 0.08) 28%,
+      rgba(255, 255, 255, 0.24) 44%,
+      rgba(170, 224, 255, 0.12) 60%,
+      rgba(255, 255, 255, 0.18) 100%
+    ),
+    rgba(66, 134, 188, 0.46);
+  backdrop-filter: blur(14px) saturate(1.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  border: 1px solid rgba(10, 32, 58, 0.78);
+  border-radius: 8px 8px 6px 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset -1px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.38),
+    0 14px 36px rgba(0, 12, 32, 0.56),
+    0 2px 8px rgba(0, 0, 0, 0.32);
+  min-width: 340px;
+  min-height: 280px;
   max-width: calc(100vw - 8px);
-  max-height: calc(100vh - 40px);
+  max-height: calc(100vh - 42px);
   overflow: hidden;
   user-select: text;
 }
 
 .xp-window.is-inactive {
-  border-color: #7697dc;
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.25) 0%, rgba(210, 232, 248, 0.14) 100%),
+    rgba(130, 168, 198, 0.36);
+  border-color: rgba(35, 58, 82, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 8px 22px rgba(0, 10, 25, 0.36);
 }
 
 .xp-window.is-maximized {
   left: 0 !important;
   top: 0 !important;
   width: 100vw !important;
-  height: calc(100vh - 34px) !important;
+  height: calc(100vh - 36px) !important;
   max-width: 100vw;
-  max-height: calc(100vh - 34px);
+  max-height: calc(100vh - 36px);
   border-radius: 0;
+  padding: 0 2px 2px 2px;
 }
 
-/* Titlebar */
+/* Titlebar (Aero Glass) */
 .xp-titlebar {
   height: 30px;
-  padding: 0 6px 0 8px;
+  padding: 0 2px 0 4px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: linear-gradient(
-    180deg,
-    #3d95ff 0%,
-    #0a64f0 12%,
-    #0054e3 50%,
-    #0046c7 88%,
-    #0058ee 100%
-  );
-  color: #ffffff;
+  background: transparent;
+  color: #0b1926;
   cursor: move;
   user-select: none;
   flex-shrink: 0;
-}
-
-.xp-window.is-inactive .xp-titlebar {
-  background: linear-gradient(
-    180deg,
-    #a5bce8 0%,
-    #7a96df 14%,
-    #7893dc 88%,
-    #8fa8e5 100%
-  );
-  color: #e8eefc;
 }
 
 .xp-titlebar-left {
@@ -191,46 +435,97 @@ input {
 }
 
 .xp-title-text {
-  font-weight: 700;
-  font-size: 12.5px;
+  font-weight: 600;
+  font-size: 12px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.65);
+  color: #06131f;
+  text-shadow:
+    0 0 9px rgba(255, 255, 255, 0.98),
+    0 0 4px rgba(255, 255, 255, 0.98),
+    0 0 14px rgba(255, 255, 255, 0.9);
 }
 
+.xp-window.is-inactive .xp-title-text {
+  color: #2c3e50;
+}
+
+/* Vista Joined Flush-Top Caption Buttons */
 .xp-title-controls {
   display: flex;
-  align-items: center;
-  gap: 3px;
+  align-items: flex-start;
+  align-self: flex-start;
+  margin-top: -1px;
   flex-shrink: 0;
+  border-radius: 0 0 5px 5px;
+  overflow: hidden;
+  border: 1px solid rgba(12, 34, 58, 0.65);
+  border-top: none;
+  box-shadow: 0 1px 2px rgba(255, 255, 255, 0.45);
 }
 
 .xp-ctrl-btn {
-  width: 21px;
-  height: 21px;
-  border-radius: 3px;
-  border: 1px solid #ffffff;
-  background: linear-gradient(180deg, #5da4ff 0%, #1c65e6 52%, #0e4bc9 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  width: 28px;
+  height: 19px;
+  border: none;
+  border-right: 1px solid rgba(12, 34, 58, 0.45);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(210, 234, 252, 0.35) 48%,
+    rgba(130, 178, 215, 0.38) 50%,
+    rgba(175, 218, 245, 0.42) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   padding: 0;
   color: #ffffff;
+  transition: background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.xp-ctrl-btn:last-child {
+  border-right: none;
 }
 
 .xp-ctrl-btn:hover {
-  filter: brightness(1.12);
-}
-
-.xp-ctrl-btn:active {
-  filter: brightness(0.92);
+  background: linear-gradient(
+    180deg,
+    rgba(205, 244, 255, 0.85) 0%,
+    rgba(90, 200, 255, 0.65) 48%,
+    rgba(22, 148, 232, 0.78) 50%,
+    rgba(78, 210, 255, 0.82) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 10px rgba(72, 205, 255, 0.85);
 }
 
 .xp-ctrl-close {
-  background: linear-gradient(180deg, #f3826d 0%, #e14b31 48%, #c72812 100%);
+  width: 44px;
+  background: linear-gradient(
+    180deg,
+    #f2a094 0%,
+    #df6553 48%,
+    #b92b18 50%,
+    #d45240 100%
+  );
+}
+
+.xp-ctrl-close:hover {
+  background: linear-gradient(
+    180deg,
+    #ffb8ad 0%,
+    #f56651 48%,
+    #d81d08 50%,
+    #f2573f 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 0 12px rgba(255, 72, 48, 0.9);
 }
 
 .xp-glyph-min {
@@ -238,72 +533,88 @@ input {
   width: 9px;
   height: 2.5px;
   background: #ffffff;
-  margin-top: 8px;
+  margin-top: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
 }
 
 .xp-glyph-max {
   display: block;
   width: 10px;
-  height: 9px;
-  border: 2px solid #ffffff;
-  border-top-width: 3px;
+  height: 8px;
+  border: 1.8px solid #ffffff;
+  border-top-width: 2.8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
 .xp-glyph-restore {
   display: block;
-  width: 9px;
-  height: 8px;
-  border: 2px solid #ffffff;
-  border-top-width: 3px;
-  box-shadow: 2px -2px 0 0 rgba(255, 255, 255, 0.8);
+  width: 8px;
+  height: 7px;
+  border: 1.8px solid #ffffff;
+  border-top-width: 2.6px;
+  box-shadow: 2px -2px 0 0 rgba(255, 255, 255, 0.85);
 }
 
 .xp-glyph-close {
   font-size: 16px;
   line-height: 1;
   font-weight: 700;
-  margin-top: -1px;
+  margin-top: -2px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
 }
 
-/* Menu Bar */
-.xp-menubar {
+/* Inner Container inside Aero Frame */
+.vista-window-inner {
+  flex: 1;
+  min-height: 0;
   display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px 6px;
-  background: #ece9d8;
-  border-bottom: 1px solid #d4d0c8;
-  flex-shrink: 0;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid rgba(16, 42, 68, 0.68);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45);
 }
 
-.xp-menu-item {
-  border: 1px solid transparent;
-  background: transparent;
-  padding: 2px 7px;
-  font-size: 11px;
-  color: #111111;
-  cursor: pointer;
-}
-
-.xp-menu-item:hover {
-  background: #316ac5;
-  color: #ffffff;
-}
-
-/* Address Bar */
+/* Vista Navigation & Breadcrumb Address Bar */
 .xp-addressbar {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 8px;
-  background: #ece9d8;
-  border-bottom: 1px solid #aca899;
+  gap: 8px;
+  padding: 5px 8px;
+  background: linear-gradient(180deg, #e7f2fc 0%, #d4e8f8 50%, #c6e0f5 100%);
+  border-bottom: 1px solid #9dbdd8;
   flex-shrink: 0;
 }
 
-.xp-address-label {
-  font-size: 11px;
-  color: #555555;
+.vista-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.vista-nav-orb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid #1d5b9c;
+  background: linear-gradient(180deg, #8fd3ff 0%, #3194ea 49%, #1474cf 51%, #3aa3f2 100%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0 0 2px 0;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.vista-nav-orb:hover {
+  filter: brightness(1.12);
+  box-shadow: inset 0 1px 1px #ffffff, 0 0 8px rgba(45, 175, 255, 0.75);
 }
 
 .xp-address-input {
@@ -311,31 +622,94 @@ input {
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 22px;
-  padding: 0 6px;
-  background: #ffffff;
-  border: 1px solid #7f9db9;
-  font-size: 11px;
-  color: #111111;
+  height: 24px;
+  padding: 0 8px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9fd 100%);
+  border: 1px solid #7fa6c9;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 2px rgba(0, 40, 80, 0.08);
+  font-size: 11.5px;
+  color: #162a3e;
   overflow: hidden;
   white-space: nowrap;
+}
+
+.vista-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.xp-go-btn {
-  height: 22px;
-  padding: 0 8px;
-  border: 1px solid #6b9e4b;
+.vista-crumb {
+  padding: 1px 4px;
   border-radius: 2px;
-  background: linear-gradient(180deg, #86d663 0%, #3ea126 100%);
-  color: #ffffff;
-  font-weight: 700;
+}
+
+.vista-crumb:hover {
+  background: #e1f1fd;
+}
+
+.vista-crumb-sep {
+  color: #5d7e9e;
+  font-size: 10px;
+}
+
+.xp-go-btn {
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid #86aac9;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #ffffff 0%, #edf5fc 100%);
+  color: #2b4a68;
   font-size: 11px;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .xp-go-btn:hover {
-  filter: brightness(1.08);
+  border-color: #3c8ed6;
+  background: #f5fbff;
+}
+
+/* Iconic Windows Vista Explorer Teal-Emerald Command Bar */
+.xp-menubar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: linear-gradient(
+    180deg,
+    #f2fafb 0%,
+    #d7f0f2 48%,
+    #bde3e7 50%,
+    #d4eff0 100%
+  );
+  border-bottom: 1px solid #9cc2c8;
+  flex-shrink: 0;
+}
+
+.xp-menu-item {
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  color: #133847;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.xp-menu-item:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(195, 238, 245, 0.72) 50%,
+    rgba(155, 222, 232, 0.78) 100%
+  );
+  border-color: #6fb2be;
+  box-shadow: inset 0 1px 0 #ffffff;
 }
 
 /* Window Body */
@@ -347,27 +721,35 @@ input {
   background: #ffffff;
 }
 
-/* Status Bar */
+/* Windows Vista Details Pane (Bottom Status Bar) */
 .xp-statusbar {
-  height: 22px;
-  padding: 0 8px;
+  height: 28px;
+  padding: 0 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #ece9d8;
-  border-top: 1px solid #d4d0c8;
-  font-size: 11px;
-  color: #333333;
+  background: linear-gradient(180deg, #f3f9fe 0%, #dceefa 55%, #cde5f7 100%);
+  border-top: 1px solid #b4d2ea;
+  font-size: 11.5px;
+  color: #1c3b57;
   flex-shrink: 0;
 }
 
+.vista-status-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
 .xp-status-right {
-  border-left: 1px solid #aca899;
-  padding-left: 8px;
+  border-left: 1px solid #a6c7e2;
+  padding-left: 10px;
+  color: #2f597d;
 }
 
 /* =========================================================
-   EXPLORER LAYOUT INSIDE WINDOWS
+   VISTA EXPLORER NAVIGATION PANE & CONTENT
    ========================================================= */
 
 .xp-explorer-layout {
@@ -378,68 +760,70 @@ input {
 }
 
 .xp-explorer-sidebar {
-  width: 185px;
+  width: 186px;
   flex-shrink: 0;
   padding: 10px 8px;
-  background: linear-gradient(180deg, #7aa1e6 0%, #6375d6 100%);
+  background: linear-gradient(180deg, #f4f9fe 0%, #e7f2fc 100%);
+  border-right: 1px solid #c9ddf0;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .xp-task-box {
-  border-radius: 4px 4px 0 0;
-  overflow: hidden;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
-}
-
-.xp-task-header {
-  padding: 5px 9px;
-  background: linear-gradient(90deg, #ffffff 0%, #c6d7f7 100%);
-  color: #215dc6;
-  font-weight: 700;
-  font-size: 11px;
-}
-
-.xp-task-body {
-  background: #d6dff7;
-  border: 1px solid #ffffff;
-  border-top: none;
-  padding: 6px;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
+.xp-task-header {
+  padding: 2px 6px;
+  color: #1b528c;
+  font-weight: 600;
+  font-size: 11.5px;
+  border-bottom: 1px solid #d2e4f4;
+}
+
+.xp-task-body {
+  padding: 2px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .xp-task-link {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   background: transparent;
-  border: none;
-  padding: 2px 4px;
+  border: 1px solid transparent;
+  padding: 4px 6px;
   text-align: left;
-  font-size: 11px;
-  color: #215dc6;
+  font-size: 11.5px;
+  color: #162e47;
   text-decoration: none;
   cursor: pointer;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 .xp-task-link:hover {
-  text-decoration: underline;
-  color: #428eff;
+  background: linear-gradient(180deg, #f0f9ff 0%, #d8f0ff 100%);
+  border-color: #99d0f5;
+  color: #0b3c70;
 }
 
 .xp-task-link.is-current {
-  font-weight: 700;
-  background: rgba(255, 255, 255, 0.55);
+  font-weight: 600;
+  background: linear-gradient(180deg, #e1f3ff 0%, #c6e6fd 100%);
+  border-color: #7abce8;
+  color: #0a3c70;
 }
 
 .xp-task-details {
   font-size: 11px;
-  color: #1f335c;
+  color: #36506b;
+  padding: 4px 6px;
   gap: 2px;
 }
 
@@ -452,7 +836,7 @@ input {
 }
 
 /* =========================================================
-   CLASSIC XP CONTROLS & CONTENT STYLES
+   WINDOWS VISTA AERO CONTROLS & CONTENT STYLES
    ========================================================= */
 
 .xp-btn {
@@ -460,54 +844,77 @@ input {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 5px 12px;
-  border: 1px solid #003c74;
+  padding: 5px 13px;
+  border: 1px solid #707070;
   border-radius: 3px;
-  background: linear-gradient(180deg, #ffffff 0%, #ecebe5 86%, #d8d4c7 100%);
-  color: #000000;
+  background: linear-gradient(
+    180deg,
+    #f2f2f2 0%,
+    #ebebeb 49%,
+    #dddddd 50%,
+    #cfcfcf 100%
+  );
+  color: #111111;
   text-decoration: none;
   font-size: 11.5px;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
 }
 
 .xp-btn:hover {
-  box-shadow: inset 0 0 0 1.5px #f5b942;
+  border-color: #3c7fb1;
+  background: linear-gradient(
+    180deg,
+    #eaf6fd 0%,
+    #d9f0fc 49%,
+    #bee6fd 50%,
+    #a7d9f5 100%
+  );
+  box-shadow: inset 0 1px 0 #ffffff, 0 0 6px rgba(60, 165, 240, 0.45);
 }
 
 .xp-btn:active {
-  background: linear-gradient(180deg, #dad7cb 0%, #f0efe9 100%);
+  background: linear-gradient(180deg, #c2e4f6 0%, #98d1ef 100%);
 }
 
 .xp-btn-primary {
-  font-weight: 700;
-  box-shadow: inset 0 0 0 1.5px #68a5e8;
+  font-weight: 600;
+  border-color: #3c7fb1;
+  background: linear-gradient(
+    180deg,
+    #ecf7fe 0%,
+    #d6eefb 49%,
+    #bce3fa 50%,
+    #a9daf6 100%
+  );
+  box-shadow: inset 0 0 0 1px rgba(105, 195, 250, 0.65);
 }
 
 .xp-btn-sm {
-  padding: 4px 9px;
+  padding: 4px 10px;
   font-size: 11px;
 }
 
 .xp-fieldset {
-  border: 1px solid #d0d0bf;
-  border-radius: 4px;
-  padding: 10px 12px;
+  border: 1px solid #c9d9e8;
+  border-radius: 5px;
+  padding: 10px 13px;
   margin: 0 0 12px;
-  background: #fcfcfa;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
 }
 
 .xp-fieldset legend {
-  padding: 0 6px;
-  color: #0046d5;
-  font-weight: 700;
-  font-size: 11.5px;
+  padding: 0 7px;
+  color: #004e98;
+  font-weight: 600;
+  font-size: 12px;
 }
 
 .xp-prose {
   margin: 0;
   line-height: 1.55;
-  color: #222222;
+  color: #243342;
 }
 
 .xp-section-head {
@@ -517,30 +924,32 @@ input {
   gap: 12px;
   margin-bottom: 12px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #d4d0c8;
+  border-bottom: 1px solid #d5e5f2;
 }
 
 .xp-section-head h2 {
   margin: 0 0 3px;
-  font-size: 15px;
-  color: #003399;
+  font-size: 16px;
+  font-weight: 600;
+  color: #003e7e;
 }
 
 .xp-section-head p {
   margin: 0;
   font-size: 11.5px;
-  color: #444444;
+  color: #465d75;
 }
 
 /* Hero inside Meu Perfil */
 .xp-hero-banner {
   display: flex;
   gap: 16px;
-  padding: 12px;
+  padding: 14px;
   margin-bottom: 12px;
-  background: linear-gradient(180deg, #f3f7ff 0%, #e5effd 100%);
-  border: 1px solid #9db9e8;
-  border-radius: 4px;
+  background: linear-gradient(180deg, #f3faff 0%, #e1f2fd 100%);
+  border: 1px solid #a2cde8;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .xp-hero-photo-wrap {
@@ -556,20 +965,20 @@ input {
   width: 116px;
   height: 116px;
   object-fit: cover;
-  border-radius: 6px;
-  border: 3px solid #ffffff;
-  box-shadow: 0 2px 6px rgba(0, 48, 135, 0.35);
+  border-radius: 8px;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px rgba(0, 62, 126, 0.28), 0 0 0 1px #8ebee0;
 }
 
 .xp-quote-box {
   font-size: 10.5px;
   font-style: italic;
   text-align: center;
-  color: #1f3c75;
-  background: #ffffe1;
-  border: 1px solid #c9c383;
-  border-radius: 3px;
-  padding: 4px 6px;
+  color: #14446b;
+  background: linear-gradient(180deg, #ffffff 0%, #eef7fe 100%);
+  border: 1px solid #a8cde8;
+  border-radius: 4px;
+  padding: 4px 7px;
 }
 
 .xp-hero-info {
@@ -586,36 +995,37 @@ input {
 
 .xp-badge {
   display: inline-block;
-  padding: 2px 7px;
+  padding: 2px 8px;
   font-size: 10.5px;
-  background: #ffffff;
-  border: 1px solid #8eb0e0;
-  border-radius: 2px;
-  color: #0b3c91;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #97c4e5;
+  border-radius: 12px;
+  color: #0b4a82;
 }
 
 .xp-greeting {
   margin: 0;
   font-size: 11px;
-  color: #445577;
+  color: #44627e;
 }
 
 .xp-hero-info h1 {
   margin: 2px 0;
-  font-size: 18px;
-  color: #003399;
+  font-size: 19px;
+  font-weight: 600;
+  color: #003e7e;
 }
 
 .xp-headline {
   margin: 0 0 6px;
   font-size: 12.5px;
-  color: #1e6b17;
+  color: #10734a;
 }
 
 .xp-summary {
   margin: 0 0 8px;
   line-height: 1.45;
-  color: #222222;
+  color: #22303e;
 }
 
 .xp-pills-row {
@@ -627,13 +1037,13 @@ input {
 
 .xp-pill,
 .xp-sys-tag {
-  padding: 3px 8px;
-  background: #eef4ff;
-  border: 1px solid #9db9e8;
-  border-radius: 3px;
+  padding: 3px 9px;
+  background: linear-gradient(180deg, #f3faff 0%, #dcf0fd 100%);
+  border: 1px solid #96c5e8;
+  border-radius: 4px;
   font-size: 11px;
-  font-weight: 700;
-  color: #0c3d91;
+  font-weight: 600;
+  color: #0c4880;
 }
 
 .xp-btn-row {
@@ -650,22 +1060,22 @@ input {
 }
 
 .xp-stat-card {
-  padding: 8px;
-  background: #f5f4ee;
-  border: 1px solid #c5c2b6;
-  border-radius: 3px;
+  padding: 9px 8px;
+  background: linear-gradient(180deg, #ffffff 0%, #eef6fc 100%);
+  border: 1px solid #bfd7eb;
+  border-radius: 5px;
   text-align: center;
 }
 
 .xp-stat-card strong {
   display: block;
   font-size: 16px;
-  color: #0046d5;
+  color: #0058a8;
 }
 
 .xp-stat-card span {
   font-size: 10.5px;
-  color: #333333;
+  color: #3d556e;
 }
 
 .xp-achievements-list {
@@ -681,7 +1091,7 @@ input {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .xp-ach-num {
@@ -691,11 +1101,11 @@ input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #0054e3;
+  background: linear-gradient(180deg, #4db4f7 0%, #1579ce 100%);
   color: #ffffff;
   font-weight: 700;
   font-size: 10px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 /* Produtos & Cards */
@@ -706,11 +1116,11 @@ input {
 }
 
 .xp-fga-icon {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   object-fit: contain;
-  border-radius: 4px;
-  border: 1px solid #c4d3eb;
+  border-radius: 6px;
+  border: 1px solid #b8d5ec;
   background: #ffffff;
   padding: 2px;
 }
@@ -731,15 +1141,16 @@ input {
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px;
-  background: #f9f9f5;
-  border: 1px solid #c4c0b0;
-  border-radius: 4px;
+  padding: 11px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f9fd 100%);
+  border: 1px solid #c3d9eb;
+  border-radius: 5px;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .xp-card:hover {
-  border-color: #316ac5;
-  background: #f2f7ff;
+  border-color: #4aa3e3;
+  box-shadow: 0 2px 10px rgba(32, 130, 210, 0.16);
 }
 
 .xp-card h3,
@@ -748,35 +1159,36 @@ input {
 .xp-edu-box h3 {
   margin: 4px 0 4px;
   font-size: 13px;
-  color: #003399;
+  font-weight: 600;
+  color: #004385;
 }
 
 .xp-card p {
   margin: 0;
   font-size: 11.5px;
   line-height: 1.4;
-  color: #333333;
+  color: #314252;
 }
 
 .xp-tag {
   display: inline-block;
-  padding: 2px 6px;
-  border-radius: 2px;
+  padding: 2px 7px;
+  border-radius: 3px;
   color: #ffffff;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .xp-meta {
   font-size: 11px;
-  font-weight: 700;
-  color: #2f5b24;
+  font-weight: 600;
+  color: #0f7650;
   margin-bottom: 4px;
 }
 
 .xp-loc {
   font-size: 11px;
-  color: #555555;
+  color: #54697d;
   margin-bottom: 6px;
 }
 
@@ -786,7 +1198,7 @@ input {
   line-height: 1.5;
 }
 
-/* XP Progress Bars */
+/* Iconic Windows Vista Glossy Emerald Progress Bars */
 .xp-skills-stack {
   display: flex;
   flex-direction: column;
@@ -796,7 +1208,7 @@ input {
 .xp-skill-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .xp-skill-top {
@@ -807,31 +1219,50 @@ input {
 }
 
 .xp-progress-track {
-  height: 14px;
-  padding: 2px;
-  background: #ffffff;
-  border: 1px solid #7f9db9;
-  border-radius: 2px;
-  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.12);
+  height: 15px;
+  background: linear-gradient(180deg, #e5e5e5 0%, #f5f5f5 48%, #dfdfdf 50%, #ebebeb 100%);
+  border: 1px solid #a5b4c2;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+@keyframes vistaPulse {
+  0% {
+    background-position: -120% 0, 0 0;
+  }
+  100% {
+    background-position: 220% 0, 0 0;
+  }
 }
 
 .xp-progress-fill {
   height: 100%;
-  background: repeating-linear-gradient(
-    90deg,
-    #35d435 0px,
-    #25b525 8px,
-    #ffffff 8px,
-    #ffffff 10px
-  );
-  border-radius: 1px;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.42) 50%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      #9ef29e 0%,
+      #3cd83c 48%,
+      #06b025 50%,
+      #2fd246 100%
+    );
+  background-size: 55% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  animation: vistaPulse 2.8s linear infinite;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 /* Contact */
 .xp-contact-val {
   font-size: 13px;
-  font-weight: 700;
-  color: #111111;
+  font-weight: 600;
+  color: #142638;
   margin-bottom: 8px;
   word-break: break-word;
 }
@@ -839,12 +1270,12 @@ input {
 .xp-footer-brand {
   margin-top: 14px;
   padding-top: 10px;
-  border-top: 1px solid #d4d0c8;
+  border-top: 1px solid #d4e3f0;
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 11px;
-  color: #555555;
+  color: #50667a;
 }
 
 .xp-footer-logo {
@@ -853,7 +1284,7 @@ input {
 }
 
 /* =========================================================
-   ASSISTENTE FGA (MSN MESSENGER XP STYLE)
+   ASSISTENTE FGA (WINDOWS LIVE MESSENGER VISTA STYLE)
    ========================================================= */
 
 .xp-msn-layout {
@@ -861,7 +1292,7 @@ input {
   flex-direction: column;
   width: 100%;
   height: 100%;
-  background: #eef3fb;
+  background: linear-gradient(180deg, #e7f6fc 0%, #f5fbfe 100%);
   padding: 10px;
   gap: 8px;
 }
@@ -870,30 +1301,32 @@ input {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px;
-  background: linear-gradient(180deg, #ffffff 0%, #d9e6fa 100%);
-  border: 1px solid #9eb8e2;
-  border-radius: 4px;
+  padding: 9px 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #d4effa 50%, #bfe6f7 51%, #dcf4fc 100%);
+  border: 1px solid #8ec8e3;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 #ffffff;
 }
 
 .xp-msn-avatar {
   width: 48px;
   height: 48px;
-  border-radius: 4px;
+  border-radius: 6px;
   object-fit: cover;
-  border: 2px solid #59a821;
+  border: 2.5px solid #49c42b;
+  box-shadow: 0 0 8px rgba(73, 196, 43, 0.5);
 }
 
 .xp-msn-header strong {
   display: block;
-  color: #0b3c91;
-  font-size: 12.5px;
+  color: #0b4a7a;
+  font-size: 13px;
 }
 
 .xp-msn-header p {
   margin: 2px 0 0;
   font-size: 11px;
-  color: #445577;
+  color: #3c6582;
 }
 
 .xp-msn-quick {
@@ -907,7 +1340,8 @@ input {
   min-height: 0;
   overflow-y: auto;
   background: #ffffff;
-  border: 1px solid #7f9db9;
+  border: 1px solid #96bdd9;
+  border-radius: 4px;
   padding: 10px;
   display: flex;
   flex-direction: column;
@@ -920,17 +1354,17 @@ input {
 }
 
 .xp-msn-sender {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 11px;
   margin-bottom: 2px;
 }
 
 .xp-msn-msg.is-user .xp-msn-sender {
-  color: #666666;
+  color: #5b6d7e;
 }
 
 .xp-msn-msg.is-bot .xp-msn-sender {
-  color: #0046d5;
+  color: #0066b8;
 }
 
 .xp-msn-link {
@@ -939,9 +1373,9 @@ input {
   border: none;
   background: transparent;
   padding: 0;
-  color: #0046d5;
+  color: #0066cc;
   text-decoration: underline;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   font-size: 11.5px;
 }
@@ -953,15 +1387,22 @@ input {
 
 .xp-input {
   flex: 1;
-  height: 28px;
-  padding: 0 8px;
+  height: 29px;
+  padding: 0 9px;
   background: #ffffff;
-  border: 1px solid #7f9db9;
+  border: 1px solid #8cb3d1;
+  border-radius: 3px;
   font-size: 12px;
 }
 
+.xp-input:focus {
+  outline: none;
+  border-color: #3c9be0;
+  box-shadow: 0 0 0 2px rgba(60, 155, 224, 0.22);
+}
+
 /* =========================================================
-   TASKBAR (LUNA BLUE) & START BUTTON (GREEN)
+   WINDOWS VISTA AERO TASKBAR & START ORB (PEARL)
    ========================================================= */
 
 .xp-taskbar {
@@ -969,55 +1410,102 @@ input {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 34px;
+  height: 36px;
   z-index: 9999;
   display: flex;
   align-items: stretch;
   background: linear-gradient(
     180deg,
-    #3168d5 0%,
-    #4993e6 9%,
-    #2157d7 18%,
-    #2663e0 88%,
-    #1941a5 100%
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(30, 52, 72, 0.72) 48%,
+    rgba(6, 16, 26, 0.88) 50%,
+    rgba(16, 40, 58, 0.86) 100%
   );
-  border-top: 1px solid #5ca6f8;
+  backdrop-filter: blur(16px) saturate(1.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.45);
   user-select: none;
 }
 
-.xp-start-btn {
+.vista-orb-slot {
+  position: relative;
+  width: 52px;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 18px 0 11px;
-  border: none;
-  border-radius: 0 14px 14px 0;
-  background: linear-gradient(
-    180deg,
-    #74cc68 0%,
-    #47a83c 14%,
-    #36922d 50%,
-    #287e20 88%,
-    #1f6418 100%
-  );
-  color: #ffffff;
-  font-weight: 700;
-  font-style: italic;
-  font-size: 14px;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.72);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 2px 0 5px rgba(0, 0, 0, 0.35);
-  cursor: pointer;
+  justify-content: center;
   flex-shrink: 0;
 }
 
+/* Iconic Windows Vista Glossy Circular Start Orb */
+.xp-start-btn {
+  position: relative;
+  top: -3px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(185, 232, 255, 0.85);
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.12) 44%, transparent 48%),
+    radial-gradient(circle at 50% 85%, rgba(40, 215, 255, 0.85) 0%, rgba(12, 95, 165, 0.92) 55%, #07284a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 6px rgba(0, 220, 255, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.65);
+  transition: transform 0.14s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
 .xp-start-btn:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.16);
+  box-shadow:
+    inset 0 2px 4px #ffffff,
+    inset 0 -4px 8px rgba(95, 245, 255, 0.85),
+    0 0 14px rgba(60, 215, 255, 0.9),
+    0 2px 8px rgba(0, 0, 0, 0.65);
 }
 
 .xp-start-btn.is-open,
 .xp-start-btn:active {
-  background: linear-gradient(180deg, #2b7a22 0%, #378f2e 50%, #24681c 100%);
-  box-shadow: inset 1px 2px 4px rgba(0, 0, 0, 0.45);
+  filter: brightness(1.06);
+  transform: scale(0.96);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 20, 45, 0.6),
+    0 0 16px rgba(80, 235, 255, 0.95);
+}
+
+/* Quick Launch Icons */
+.vista-quick-launch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px 0 2px;
+  margin-right: 4px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.vista-ql-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.vista-ql-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .xp-task-list {
@@ -1026,25 +1514,32 @@ input {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 8px;
+  padding: 3px 6px;
   overflow-x: auto;
 }
 
 .xp-task-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  height: 26px;
-  min-width: 108px;
-  max-width: 165px;
-  padding: 0 8px;
-  border: 1px solid #1d4ca8;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #4b8bf5 0%, #3170de 52%, #245ec9 100%);
-  color: #ffffff;
-  font-size: 11px;
+  gap: 7px;
+  height: 28px;
+  min-width: 112px;
+  max-width: 172px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.08) 49%,
+    rgba(0, 0, 0, 0.22) 50%,
+    rgba(20, 48, 72, 0.32) 100%
+  );
+  color: #f3f9ff;
+  font-size: 11.5px;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
 .xp-task-btn span {
@@ -1054,32 +1549,46 @@ input {
 }
 
 .xp-task-btn:hover {
-  filter: brightness(1.08);
+  background: linear-gradient(
+    180deg,
+    rgba(195, 238, 255, 0.42) 0%,
+    rgba(95, 190, 245, 0.28) 49%,
+    rgba(20, 95, 155, 0.45) 50%,
+    rgba(50, 155, 220, 0.42) 100%
+  );
+  border-color: rgba(180, 232, 255, 0.72);
 }
 
 .xp-task-btn.is-active {
-  background: linear-gradient(180deg, #1b4aa6 0%, #1d52b8 100%);
-  border-color: #103278;
-  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.45);
-  font-weight: 700;
+  background: linear-gradient(
+    180deg,
+    rgba(215, 245, 255, 0.5) 0%,
+    rgba(110, 200, 250, 0.34) 49%,
+    rgba(14, 72, 122, 0.62) 50%,
+    rgba(42, 145, 215, 0.56) 100%
+  );
+  border-color: rgba(195, 240, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 0 8px rgba(70, 195, 255, 0.45);
+  font-weight: 600;
 }
 
-/* System Tray */
+/* System Tray (Vista Dark Glass) */
 .xp-tray {
   position: relative;
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 0 10px;
+  padding: 0 12px;
   background: linear-gradient(
     180deg,
-    #199bf0 0%,
-    #1189e0 14%,
-    #0e7dd6 88%,
-    #0a65b8 100%
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(12, 28, 44, 0.55) 49%,
+    rgba(4, 12, 22, 0.75) 50%,
+    rgba(14, 34, 52, 0.68) 100%
   );
-  border-left: 1px solid #0e52a8;
-  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.25);
+  border-left: 1px solid rgba(255, 255, 255, 0.24);
   color: #ffffff;
   flex-shrink: 0;
 }
@@ -1087,37 +1596,38 @@ input {
 .xp-tray-icon {
   border: none;
   background: transparent;
-  padding: 2px;
+  padding: 3px;
   display: flex;
   align-items: center;
   cursor: pointer;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 .xp-tray-icon:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .xp-clock {
   font-size: 11.5px;
-  font-weight: 600;
-  padding-left: 2px;
+  font-weight: 500;
+  padding-left: 3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
-/* Classic XP Yellow Balloon Tooltip */
+/* Vista Aero Glass Notification Balloon */
 .xp-balloon {
   position: absolute;
-  bottom: 42px;
+  bottom: 44px;
   right: 10px;
-  width: 265px;
-  padding: 10px 12px;
-  background: #ffffe1;
-  color: #111111;
-  border: 1px solid #000000;
-  border-radius: 6px;
-  box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.32);
-  font-size: 11px;
-  line-height: 1.4;
+  width: 276px;
+  padding: 11px 13px;
+  background: linear-gradient(180deg, #ffffff 0%, #eaf4fc 100%);
+  color: #1a2d40;
+  border: 1px solid #6b8fae;
+  border-radius: 7px;
+  box-shadow: 0 8px 24px rgba(0, 18, 42, 0.42), inset 0 1px 0 #ffffff;
+  font-size: 11.5px;
+  line-height: 1.45;
 }
 
 .xp-balloon::after {
@@ -1129,8 +1639,8 @@ input {
   height: 0;
   border-left: 8px solid transparent;
   border-right: 8px solid transparent;
-  border-top: 9px solid #ffffe1;
-  filter: drop-shadow(0 1px 0 #000000);
+  border-top: 9px solid #eaf4fc;
+  filter: drop-shadow(0 1px 0 #6b8fae);
 }
 
 .xp-balloon-title {
@@ -1138,6 +1648,7 @@ input {
   align-items: center;
   gap: 6px;
   margin-bottom: 4px;
+  color: #00468c;
 }
 
 .xp-balloon p {
@@ -1146,158 +1657,251 @@ input {
 
 .xp-balloon-close {
   position: absolute;
-  top: 4px;
-  right: 6px;
-  width: 16px;
-  height: 16px;
-  border: 1px solid #a8a484;
-  border-radius: 2px;
-  background: #f5f3dc;
-  color: #333333;
-  font-size: 12px;
+  top: 6px;
+  right: 7px;
+  width: 18px;
+  height: 18px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: #556d85;
+  font-size: 13px;
   line-height: 1;
   cursor: pointer;
   padding: 0;
 }
 
+.xp-balloon-close:hover {
+  border-color: #9ab9d4;
+  background: #ffffff;
+  color: #162a3e;
+}
+
 /* =========================================================
-   START MENU (WINDOWS XP)
+   WINDOWS VISTA AERO START MENU
    ========================================================= */
 
 .xp-start-menu {
   position: fixed;
   left: 0;
-  bottom: 34px;
-  width: 390px;
+  bottom: 36px;
+  width: 410px;
   max-width: calc(100vw - 8px);
   z-index: 10000;
-  border-radius: 8px 8px 0 0;
-  border: 2px solid #0046c7;
-  box-shadow: 4px 4px 18px rgba(0, 0, 0, 0.48);
-  overflow: hidden;
+  padding: 8px;
+  border-radius: 9px 9px 0 0;
+  border: 1px solid rgba(10, 26, 44, 0.85);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.04) 40%,
+      rgba(255, 255, 255, 0.12) 100%
+    ),
+    rgba(14, 34, 54, 0.78);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 12px 34px rgba(0, 0, 0, 0.62);
   user-select: none;
 }
 
-.xp-start-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  background: linear-gradient(180deg, #3c92ff 0%, #1665e3 50%, #0d50c9 100%);
-  border-bottom: 2px solid #e59700;
+/* Signature Vista Floating User Tile overlapping top-right */
+.vista-start-avatar-frame {
+  position: absolute;
+  top: -22px;
+  right: 48px;
+  width: 58px;
+  height: 58px;
+  padding: 4px;
+  border-radius: 8px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(160, 215, 250, 0.42) 50%,
+    rgba(80, 145, 200, 0.52) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  z-index: 2;
 }
 
 .xp-start-avatar {
-  width: 44px;
-  height: 44px;
+  width: 100%;
+  height: 100%;
   border-radius: 4px;
   object-fit: cover;
-  border: 2px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
-}
-
-.xp-start-username {
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 14px;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.65);
+  display: block;
 }
 
 .xp-start-body {
   display: flex;
-  background: #ffffff;
+  gap: 8px;
 }
 
+/* White Left Pane + Instant Search */
 .xp-start-left {
-  flex: 1.25;
-  padding: 8px 6px;
+  flex: 1.3;
+  background: #ffffff;
+  border: 1px solid rgba(16, 36, 58, 0.55);
+  border-radius: 5px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.vista-start-items {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  border-right: 1px solid #9ab9e8;
+}
+
+.vista-start-empty {
+  padding: 16px 8px;
+  text-align: center;
+  font-size: 11.5px;
+  color: #66788a;
 }
 
 .xp-start-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 6px;
-  border: none;
+  gap: 9px;
+  padding: 5px 7px;
+  border: 1px solid transparent;
   background: transparent;
   text-align: left;
   cursor: pointer;
-  border-radius: 3px;
+  border-radius: 4px;
+  color: #162432;
 }
 
 .xp-start-item:hover {
-  background: #2f71cd;
-  color: #ffffff;
-}
-
-.xp-start-item:hover span {
-  color: #e2eeff;
+  background: linear-gradient(180deg, #eff8ff 0%, #d4ecfd 100%);
+  border-color: #8bc6ef;
+  box-shadow: inset 0 1px 0 #ffffff;
 }
 
 .xp-start-item-text strong {
   display: block;
   font-size: 11.5px;
+  font-weight: 600;
 }
 
 .xp-start-item-text span {
   display: block;
   font-size: 10px;
-  color: #666666;
+  color: #5b6e80;
 }
 
+.vista-start-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid #d9e5f0;
+}
+
+.vista-start-search input {
+  width: 100%;
+  height: 26px;
+  padding: 0 26px 0 8px;
+  border: 1px solid #96b4ce;
+  border-radius: 3px;
+  background: #ffffff;
+  font-size: 11.5px;
+  font-style: italic;
+  color: #1b2d3e;
+}
+
+.vista-start-search input:focus {
+  outline: none;
+  font-style: normal;
+  border-color: #3c95dc;
+  box-shadow: 0 0 0 2px rgba(60, 149, 220, 0.2);
+}
+
+.vista-search-icon {
+  position: absolute;
+  right: 7px;
+  font-size: 12px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Dark Glass Right Column */
 .xp-start-right {
-  flex: 0.95;
-  padding: 8px 6px;
-  background: #d3e5fa;
+  flex: 0.92;
+  padding: 36px 4px 2px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
+  color: #ffffff;
+}
+
+.xp-start-username {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 2px 8px 6px;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
 }
 
 .xp-start-place {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 6px;
-  border: none;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 1px solid transparent;
   background: transparent;
-  color: #0b2d69;
-  font-size: 11px;
-  font-weight: 700;
+  color: #f0f8ff;
+  font-size: 11.5px;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  border-radius: 3px;
+  border-radius: 4px;
   text-align: left;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
 }
 
 .xp-start-place:hover {
-  background: #2f71cd;
-  color: #ffffff;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(120, 205, 255, 0.22) 100%
+  );
+  border-color: rgba(190, 236, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .xp-start-sep {
   height: 1px;
-  margin: 4px 6px;
-  background: linear-gradient(90deg, transparent, #96b8e3, transparent);
+  margin: 5px 8px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
 }
 
 .xp-start-brand-box {
   margin-top: auto;
-  padding: 8px 6px 4px;
+  padding: 8px 6px 6px;
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #15397a;
+  color: #e6f4ff;
 }
 
 .xp-start-brand-box img {
   width: 26px;
   height: 26px;
   object-fit: contain;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 2px;
 }
 
 .xp-start-brand-box strong {
@@ -1307,37 +1911,46 @@ input {
 
 .xp-start-brand-box span {
   font-size: 10px;
+  color: #9de2ff;
 }
 
 .xp-start-footer {
   display: flex;
-  justify-content: flex-end;
-  padding: 7px 10px;
-  background: linear-gradient(180deg, #3c86e8 0%, #1a5bc7 100%);
-  border-top: 1px solid #68a5f5;
+  justify-content: stretch;
+  padding-top: 6px;
 }
 
 .xp-power-btn {
+  width: 100%;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 4px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 3px;
-  background: linear-gradient(180deg, #f3c13a 0%, #d48914 100%);
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 210, 170, 0.65);
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    #f7a855 0%,
+    #e07b1f 49%,
+    #c25d08 50%,
+    #dc7a1e 100%
+  );
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 11px;
   cursor: pointer;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .xp-power-btn:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 10px rgba(255, 165, 55, 0.7);
 }
 
 /* =========================================================
-   WINDOWS XP LOGON SCREEN
+   WINDOWS VISTA AURORA LOGON SCREEN
    ========================================================= */
 
 .xp-logon-screen {
@@ -1345,14 +1958,12 @@ input {
   height: 100vh;
   display: flex;
   flex-direction: column;
-  background: radial-gradient(circle at 30% 35%, #7ba0f0 0%, #5a7edc 45%, #3f63c8 100%);
+  justify-content: space-between;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(18, 214, 178, 0.42) 0%, transparent 52%),
+    radial-gradient(ellipse at 82% 22%, rgba(58, 198, 245, 0.48) 0%, transparent 55%),
+    radial-gradient(circle at 50% 45%, #0c5f7a 0%, #073352 55%, #03192c 100%);
   color: #ffffff;
-}
-
-.xp-logon-top {
-  height: 76px;
-  background: #00309c;
-  border-bottom: 2px solid #8eb1f5;
 }
 
 .xp-logon-center {
@@ -1360,122 +1971,121 @@ input {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 36px;
   padding: 24px;
-}
-
-.xp-logon-left {
-  text-align: right;
-  max-width: 300px;
-}
-
-.xp-logon-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.xp-logon-ms {
-  font-size: 14px;
-  opacity: 0.9;
-  text-align: left;
-}
-
-.xp-logon-xp {
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.xp-logon-xp span {
-  color: #ff7b1a;
-  font-style: italic;
-}
-
-.xp-logon-hint {
-  margin: 0;
-  font-size: 14px;
-  opacity: 0.92;
-}
-
-.xp-logon-divider {
-  width: 1px;
-  height: 220px;
-  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.75), transparent);
 }
 
 .xp-logon-user {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding: 12px 18px;
-  border-radius: 6px;
-  border: 2px solid transparent;
-  background: linear-gradient(90deg, rgba(0, 48, 156, 0.55), rgba(0, 48, 156, 0.15));
+  gap: 10px;
+  padding: 22px 32px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
   color: #ffffff;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
 .xp-logon-user:hover {
-  border-color: #ffd659;
-  background: linear-gradient(90deg, rgba(0, 48, 156, 0.8), rgba(0, 48, 156, 0.3));
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(185, 238, 255, 0.42);
+  transform: translateY(-2px);
 }
 
-.xp-logon-user img {
-  width: 58px;
-  height: 58px;
-  border-radius: 6px;
+.vista-logon-avatar-frame {
+  width: 124px;
+  height: 124px;
+  padding: 8px;
+  border-radius: 14px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(165, 228, 255, 0.25) 48%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 1px 1px #ffffff,
+    0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+.vista-logon-avatar-frame img {
+  width: 100%;
+  height: 100%;
+  border-radius: 7px;
   object-fit: cover;
-  border: 2px solid #ffffff;
+  display: block;
 }
 
 .xp-logon-user strong {
   display: block;
-  font-size: 16px;
+  font-size: 20px;
+  font-weight: 400;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
 .xp-logon-user span {
-  font-size: 12px;
-  color: #dbe8ff;
+  font-size: 12.5px;
+  color: #b7eaff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
 }
 
 .xp-logon-bottom {
-  height: 68px;
-  padding: 0 28px;
-  background: #00309c;
-  border-top: 2px solid #e59700;
+  padding: 0 28px 28px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+}
+
+.vista-logon-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.xp-logon-xp {
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: -0.3px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.xp-logon-xp span {
+  font-weight: 600;
+  color: #a8ebff;
+}
+
+.vista-logon-edition {
   font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  padding-left: 10px;
 }
 
 /* =========================================================
-   RESPONSIVE MOBILE
+   RESPONSIVE MOBILE & TABLET
    ========================================================= */
 
+@media (max-width: 1120px) {
+  .vista-sidebar {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
-  .xp-wallpaper-brand {
-    top: 14%;
-    gap: 10px;
-    padding: 10px 14px;
-  }
-
-  .xp-wallpaper-logo {
-    width: 42px;
-    height: 42px;
-  }
-
   .xp-window {
     left: 4px !important;
     top: 4px !important;
     width: calc(100vw - 8px) !important;
-    height: calc(100vh - 42px) !important;
+    height: calc(100vh - 44px) !important;
+    padding: 0 4px 4px 4px;
   }
 
-  .xp-explorer-sidebar {
+  .xp-explorer-sidebar,
+  .vista-quick-launch {
     display: none;
   }
 
@@ -1499,15 +2109,77 @@ input {
     flex-direction: column;
   }
 
-  .xp-logon-center {
-    flex-direction: column;
-    text-align: center;
+  .vista-start-avatar-frame {
+    display: none;
   }
 
-  .xp-logon-divider {
-    width: 220px;
-    height: 1px;
+  .xp-start-right {
+    padding-top: 8px;
   }
+}
+
+/* =========================================================
+   WINDOWS VISTA FULLSCREEN INTRO VIDEO
+   ========================================================= */
+
+.vista-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.65s ease;
+}
+
+.vista-intro-overlay.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vista-intro-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vista-intro-controls {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 20001;
+}
+
+.vista-intro-btn {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(16, 36, 56, 0.72) 50%,
+    rgba(8, 22, 36, 0.84) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.15s ease, filter 0.15s ease;
+}
+
+.vista-intro-btn:hover {
+  border-color: rgba(165, 232, 255, 0.9);
+  filter: brightness(1.15);
 }
 
 /* =========================================================
@@ -1527,7 +2199,8 @@ input {
     background: #ffffff;
   }
 
-  .xp-desktop {
+  .xp-desktop,
+  .vista-intro-overlay {
     display: none !important;
   }
 
@@ -1535,13 +2208,13 @@ input {
     display: block;
     padding: 20px;
     color: #111111;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
     font-size: 12px;
     line-height: 1.5;
   }
 
   .print-cv-header {
-    border-bottom: 2px solid #003399;
+    border-bottom: 2px solid #004e98;
     padding-bottom: 10px;
     margin-bottom: 14px;
   }
@@ -1549,7 +2222,7 @@ input {
   .print-cv-header h1 {
     margin: 0 0 4px;
     font-size: 22px;
-    color: #003399;
+    color: #004e98;
   }
 
   .print-cv-sub {
@@ -1566,7 +2239,7 @@ input {
 
   .print-cv h2 {
     font-size: 14px;
-    color: #003399;
+    color: #004e98;
     border-bottom: 1px solid #cccccc;
     padding-bottom: 3px;
     margin: 14px 0 8px;

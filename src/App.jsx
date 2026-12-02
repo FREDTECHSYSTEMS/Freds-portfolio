@@ -1,9 +1,10 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { WINDOWS_CONFIG } from './data/portfolioData';
 import { XpIcon, XpWindowsFlag } from './components/XpIcons';
 import XpWindow from './components/XpWindow';
 import XpTaskbar from './components/XpTaskbar';
 import XpStartMenu from './components/XpStartMenu';
+import VistaSidebar from './components/VistaSidebar';
 import PrintableCV from './components/PrintableCV';
 import {
   PerfilContent,
@@ -48,11 +49,35 @@ export default function App() {
   const [isStartOpen, setIsStartOpen] = useState(false);
   const [showBalloon, setShowBalloon] = useState(true);
   const [isLoggedOff, setIsLoggedOff] = useState(false);
+  const [showIntro, setShowIntro] = useState(true);
+  const [isIntroFading, setIsIntroFading] = useState(false);
+  const [isIntroMuted, setIsIntroMuted] = useState(true);
+  const introVideoRef = useRef(null);
+
+  const finishIntro = useCallback(() => {
+    setIsIntroFading((already) => {
+      if (already) return already;
+      setTimeout(() => setShowIntro(false), 650);
+      return true;
+    });
+  }, []);
 
   useEffect(() => {
+    if (!showIntro) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        finishIntro();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [showIntro, finishIntro]);
+
+  useEffect(() => {
+    if (showIntro) return undefined;
     const timer = setTimeout(() => setShowBalloon(false), 12000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [showIntro]);
 
   const handlePrintCV = useCallback(() => {
     window.print();
@@ -167,38 +192,27 @@ export default function App() {
   if (isLoggedOff) {
     return (
       <div className="xp-logon-screen">
-        <div className="xp-logon-top" />
         <div className="xp-logon-center">
-          <div className="xp-logon-left">
-            <div className="xp-logon-logo">
-              <XpWindowsFlag size={52} />
-              <div>
-                <div className="xp-logon-ms">Frederico</div>
-                <div className="xp-logon-xp">
-                  Portfólio <span>XP</span>
-                </div>
-              </div>
-            </div>
-            <p className="xp-logon-hint">Para começar, clique no seu nome de usuário</p>
-          </div>
-          <div className="xp-logon-divider" />
-          <div className="xp-logon-right">
-            <button
-              type="button"
-              className="xp-logon-user"
-              onClick={() => setIsLoggedOff(false)}
-            >
+          <button
+            type="button"
+            className="xp-logon-user"
+            onClick={() => setIsLoggedOff(false)}
+          >
+            <div className="vista-logon-avatar-frame">
               <img src="/frederico-perfil.jpg" alt="Frederico Goulart Abreu" />
-              <div>
-                <strong>Frederico Goulart Abreu</strong>
-                <span>FGA Holding · Entrar na área de trabalho</span>
-              </div>
-            </button>
-          </div>
+            </div>
+            <strong>Frederico Goulart Abreu</strong>
+            <span>FGA Holding · Clique para entrar</span>
+          </button>
         </div>
         <div className="xp-logon-bottom">
-          <span>Windows XP · Portfólio Interativo</span>
-          <span>Clique no usuário para voltar</span>
+          <div className="vista-logon-brand">
+            <XpWindowsFlag size={26} />
+            <div className="xp-logon-xp">
+              Windows <span>Vista</span>
+            </div>
+            <span className="vista-logon-edition">Portfólio Interativo</span>
+          </div>
         </div>
       </div>
     );
@@ -213,7 +227,7 @@ export default function App() {
           setIsStartOpen(false);
         }}
       >
-        {/* Papel de parede exclusivo FREDTECH (Windows XP / Frutiger Aero) */}
+        {/* Papel de parede exclusivo FREDTECH (Windows Vista / Frutiger Aero) */}
         <div className="xp-wallpaper" aria-hidden="true">
           <img
             src="/wallpaper-fredtech.jpg"
@@ -221,6 +235,9 @@ export default function App() {
             className="xp-wallpaper-img"
           />
         </div>
+
+        {/* Barra Lateral de Gadgets do Windows Vista */}
+        <VistaSidebar onOpenWindow={openWindow} onPrintCV={handlePrintCV} />
 
         {/* Ícones da Área de Trabalho */}
         <div className="xp-desktop-icons" role="list" aria-label="Ícones da área de trabalho">
@@ -286,10 +303,54 @@ export default function App() {
           onTaskClick={handleTaskClick}
           onOpenWindow={openWindow}
           onPrintCV={handlePrintCV}
-          showBalloon={showBalloon}
+          showBalloon={showBalloon && !showIntro}
           onDismissBalloon={() => setShowBalloon(false)}
         />
       </div>
+
+      {/* Vídeo de Abertura em tela cheia */}
+      {showIntro && (
+        <div
+          className={`vista-intro-overlay ${isIntroFading ? 'is-fading' : ''}`}
+          role="dialog"
+          aria-label="Abertura do Portfólio Windows Vista"
+        >
+          <video
+            ref={introVideoRef}
+            className="vista-intro-video"
+            src="/abertura-vista.mp4"
+            autoPlay
+            muted={isIntroMuted}
+            playsInline
+            onEnded={finishIntro}
+            onError={finishIntro}
+          />
+          <div className="vista-intro-controls">
+            <button
+              type="button"
+              className="vista-intro-btn"
+              onClick={() => {
+                setIsIntroMuted((prev) => {
+                  const next = !prev;
+                  if (introVideoRef.current) {
+                    introVideoRef.current.muted = next;
+                  }
+                  return next;
+                });
+              }}
+            >
+              {isIntroMuted ? '🔇 Ativar som' : '🔊 Silenciar'}
+            </button>
+            <button
+              type="button"
+              className="vista-intro-btn vista-intro-skip"
+              onClick={finishIntro}
+            >
+              Pular abertura →
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Currículo limpo apenas para impressão / PDF */}
       <PrintableCV />

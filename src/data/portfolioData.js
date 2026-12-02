@@ -305,7 +305,7 @@ export const WINDOWS_CONFIG = {
   },
   contato: {
     id: 'contato',
-    title: 'Outlook Express — Contato & Suporte',
+    title: 'Windows Mail — Contato & Suporte',
     shortTitle: 'Contato',
     address: 'mailto:fgoulartabreu@outlook.com',
     icon: 'mail',
@@ -314,9 +314,9 @@ export const WINDOWS_CONFIG = {
   },
   assistente: {
     id: 'assistente',
-    title: 'Assistente FGA — Messenger XP',
+    title: 'Assistente FGA — Windows Live Messenger',
     shortTitle: 'Assistente FGA',
-    address: 'FGA Messenger\\Assistente Virtual',
+    address: 'Windows Live\\Assistente FGA',
     icon: 'assistant',
     defaultSize: { width: 560, height: 490 },
     defaultPos: { x: 320, y: 42 },

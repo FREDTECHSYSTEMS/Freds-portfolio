@@ -3,10 +3,28 @@ import React from 'react';
 export function XpWindowsFlag({ size = 18 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M2.5 4.8 C5.5 3.6 8.8 3.7 11.4 4.8 L10.3 11.1 C7.7 10.1 4.6 10.1 1.5 11.2 Z" fill="#F25022" />
-      <path d="M12.9 5.3 C15.8 6.4 19.1 6.4 22.0 5.2 L20.9 11.6 C18.0 12.7 14.8 12.7 11.8 11.6 Z" fill="#7FBA00" />
-      <path d="M1.3 12.6 C4.4 11.5 7.5 11.5 10.1 12.5 L9.0 18.8 C6.4 17.8 3.3 17.8 0.3 18.9 Z" fill="#00A4EF" />
-      <path d="M11.6 13.0 C14.6 14.1 17.8 14.1 20.7 13.0 L19.6 19.3 C16.7 20.4 13.5 20.4 10.5 19.3 Z" fill="#FFB900" />
+      <defs>
+        <linearGradient id="vistaRed" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FF7A59" />
+          <stop offset="100%" stopColor="#E13514" />
+        </linearGradient>
+        <linearGradient id="vistaGreen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#A6E22E" />
+          <stop offset="100%" stopColor="#5CA904" />
+        </linearGradient>
+        <linearGradient id="vistaBlue" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#52C8FF" />
+          <stop offset="100%" stopColor="#0080DC" />
+        </linearGradient>
+        <linearGradient id="vistaYellow" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FFE14D" />
+          <stop offset="100%" stopColor="#F5A300" />
+        </linearGradient>
+      </defs>
+      <path d="M2.5 4.8 C5.5 3.6 8.8 3.7 11.4 4.8 L10.3 11.1 C7.7 10.1 4.6 10.1 1.5 11.2 Z" fill="url(#vistaRed)" />
+      <path d="M12.9 5.3 C15.8 6.4 19.1 6.4 22.0 5.2 L20.9 11.6 C18.0 12.7 14.8 12.7 11.8 11.6 Z" fill="url(#vistaGreen)" />
+      <path d="M1.3 12.6 C4.4 11.5 7.5 11.5 10.1 12.5 L9.0 18.8 C6.4 17.8 3.3 17.8 0.3 18.9 Z" fill="url(#vistaBlue)" />
+      <path d="M11.6 13.0 C14.6 14.1 17.8 14.1 20.7 13.0 L19.6 19.3 C16.7 20.4 13.5 20.4 10.5 19.3 Z" fill="url(#vistaYellow)" />
     </svg>
   );
 }

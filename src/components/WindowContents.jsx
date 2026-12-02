@@ -17,7 +17,7 @@ function ExplorerSidebar({ onOpenWindow, onPrintCV, currentId }) {
   return (
     <aside className="xp-explorer-sidebar">
       <div className="xp-task-box">
-        <div className="xp-task-header">Tarefas do Portfólio</div>
+        <div className="xp-task-header">Links Favoritos</div>
         <div className="xp-task-body">
           <button type="button" className="xp-task-link" onClick={onPrintCV}>
             <XpIcon type="pdf" size={16} />
@@ -325,7 +325,7 @@ export function HabilidadesContent({ onOpenWindow, onPrintCV }) {
         <div className="xp-section-head">
           <div>
             <h2>Competências &amp; Idiomas</h2>
-            <p>Barras de proficiência estilo Windows XP.</p>
+            <p>Barras de proficiência estilo Windows Vista Aero.</p>
           </div>
         </div>
 
@@ -404,7 +404,7 @@ export function AssistenteContent({ onOpenWindow, onPrintCV }) {
   const [messages, setMessages] = useState([
     {
       from: 'bot',
-      text: 'Olá! Eu sou o Assistente da FGA Holding (versão Windows XP). Clique em um atalho abaixo ou digite sua pergunta!',
+      text: 'Olá! Eu sou o Assistente da FGA Holding (versão Windows Vista). Clique em um atalho abaixo ou digite sua pergunta!',
     },
   ]);
   const [inputValue, setInputValue] = useState('');

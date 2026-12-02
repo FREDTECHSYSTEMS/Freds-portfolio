@@ -13,6 +13,7 @@ export default function XpTaskbar({
   onDismissBalloon,
 }) {
   const [timeStr, setTimeStr] = useState('');
+  const [dateStr, setDateStr] = useState('');
 
   useEffect(() => {
     const updateClock = () => {
@@ -23,6 +24,13 @@ export default function XpTaskbar({
           minute: '2-digit',
         })
       );
+      setDateStr(
+        now.toLocaleDateString('pt-BR', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+        })
+      );
     };
     updateClock();
     const timer = setInterval(updateClock, 15000);
@@ -30,19 +38,51 @@ export default function XpTaskbar({
   }, []);
 
   return (
-    <footer className="xp-taskbar" role="navigation" aria-label="Barra de tarefas do Windows XP">
-      <button
-        type="button"
-        className={`xp-start-btn ${isStartOpen ? 'is-open' : ''}`}
-        onClick={(e) => {
-          e.stopPropagation();
-          onToggleStart();
-        }}
-        aria-expanded={isStartOpen}
-      >
-        <XpWindowsFlag size={18} />
-        <span>Iniciar</span>
-      </button>
+    <footer className="xp-taskbar" role="navigation" aria-label="Barra de tarefas do Windows Vista">
+      {/* Orbe Iniciar (Windows Vista Start Pearl) */}
+      <div className="vista-orb-slot">
+        <button
+          type="button"
+          className={`xp-start-btn ${isStartOpen ? 'is-open' : ''}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleStart();
+          }}
+          aria-expanded={isStartOpen}
+          aria-label="Iniciar"
+          title="Iniciar"
+        >
+          <XpWindowsFlag size={20} />
+        </button>
+      </div>
+
+      {/* Quick Launch do Windows Vista */}
+      <div className="vista-quick-launch" aria-label="Inicialização Rápida">
+        <button
+          type="button"
+          className="vista-ql-btn"
+          title="Meu Perfil"
+          onClick={() => onOpenWindow('perfil')}
+        >
+          <XpIcon type="computer" size={17} />
+        </button>
+        <button
+          type="button"
+          className="vista-ql-btn"
+          title="FGA Produtos"
+          onClick={() => onOpenWindow('produtos')}
+        >
+          <XpIcon type="folder" size={17} />
+        </button>
+        <button
+          type="button"
+          className="vista-ql-btn"
+          title="Assistente FGA"
+          onClick={() => onOpenWindow('assistente')}
+        >
+          <XpIcon type="assistant" size={17} />
+        </button>
+      </div>
 
       <div className="xp-task-list">
         {openWindows.map((win) => {
@@ -75,11 +115,11 @@ export default function XpTaskbar({
             </button>
             <div className="xp-balloon-title">
               <XpIcon type="assistant" size={16} />
-              <strong>Bem-vindo ao Portfólio XP!</strong>
+              <strong>Bem-vindo ao Portfólio Vista!</strong>
             </div>
             <p>
-              Clique nos ícones da área de trabalho ou no botão <strong>Iniciar</strong> para explorar o
-              portfólio de Frederico Goulart Abreu.
+              Clique nos ícones da área de trabalho ou no botão <strong>Iniciar</strong> (Orbe Vista)
+              para explorar o portfólio de Frederico Goulart Abreu.
             </p>
           </div>
         )}
@@ -100,7 +140,7 @@ export default function XpTaskbar({
         >
           <XpIcon type="pdf" size={16} />
         </button>
-        <span className="xp-clock" title="Relógio do sistema">
+        <span className="xp-clock" title={`Relógio do sistema · ${dateStr}`}>
           {timeStr}
         </span>
       </div>

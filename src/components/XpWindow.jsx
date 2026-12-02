@@ -20,7 +20,7 @@ export default function XpWindow({
       if (!dragState.current) return;
       const { startX, startY, origX, origY } = dragState.current;
       const nextX = Math.max(-240, Math.min(window.innerWidth - 120, origX + (e.clientX - startX)));
-      const nextY = Math.max(0, Math.min(window.innerHeight - 68, origY + (e.clientY - startY)));
+      const nextY = Math.max(0, Math.min(window.innerHeight - 72, origY + (e.clientY - startY)));
       onMove(win.id, { x: nextX, y: nextY });
     };
 
@@ -60,6 +60,8 @@ export default function XpWindow({
         zIndex: win.zIndex,
       };
 
+  const breadcrumbParts = win.address.split('\\').filter(Boolean);
+
   return (
     <section
       className={`xp-window ${isActive ? 'is-active' : 'is-inactive'} ${win.maximized ? 'is-maximized' : ''}`}
@@ -67,14 +69,14 @@ export default function XpWindow({
       onMouseDown={() => onFocus(win.id)}
       aria-label={win.title}
     >
-      {/* Barra de título Luna Blue */}
+      {/* Barra de título Windows Vista Aero Glass */}
       <div
         className="xp-titlebar"
         onPointerDown={handleTitleMouseDown}
         onDoubleClick={() => onMaximize(win.id)}
       >
         <div className="xp-titlebar-left">
-          <XpIcon type={win.icon} size={18} />
+          <XpIcon type={win.icon} size={17} />
           <span className="xp-title-text">{win.title}</span>
         </div>
         <div className="xp-title-controls">
@@ -117,46 +119,81 @@ export default function XpWindow({
         </div>
       </div>
 
-      {/* Menu clássico XP */}
-      <div className="xp-menubar">
-        <button type="button" className="xp-menu-item" onClick={onPrintCV}>
-          <u>A</u>rquivo (Imprimir CV)
-        </button>
-        <button type="button" className="xp-menu-item" onClick={() => onOpenWindow('perfil')}>
-          <u>E</u>xibir
-        </button>
-        <button type="button" className="xp-menu-item" onClick={() => onOpenWindow('produtos')}>
-          <u>F</u>avoritos
-        </button>
-        <button type="button" className="xp-menu-item" onClick={() => onOpenWindow('assistente')}>
-          A<u>j</u>uda
-        </button>
-      </div>
-
-      {/* Barra de Endereço Explorer */}
-      <div className="xp-addressbar">
-        <span className="xp-address-label">Endereço</span>
-        <div className="xp-address-input">
-          <XpIcon type={win.icon} size={14} />
-          <span>{win.address}</span>
+      {/* Container interno branco/cristal dentro da moldura Aero Glass */}
+      <div className="vista-window-inner">
+        {/* Barra de Navegação e Breadcrumbs do Windows Vista Explorer */}
+        <div className="xp-addressbar">
+          <div className="vista-nav-btns">
+            <button
+              type="button"
+              className="vista-nav-orb"
+              onClick={() => onOpenWindow('perfil')}
+              title="Voltar para Meu Perfil"
+              aria-label="Voltar"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              className="vista-nav-orb"
+              onClick={() => onOpenWindow('produtos')}
+              title="Avançar para Produtos FGA"
+              aria-label="Avançar"
+            >
+              ›
+            </button>
+          </div>
+          <div className="xp-address-input">
+            <XpIcon type={win.icon} size={14} />
+            <div className="vista-breadcrumbs">
+              {breadcrumbParts.map((part, idx) => (
+                <React.Fragment key={idx}>
+                  {idx > 0 && <span className="vista-crumb-sep">▸</span>}
+                  <span className="vista-crumb">{part}</span>
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+          <button
+            type="button"
+            className="xp-go-btn"
+            onClick={() => onOpenWindow('assistente')}
+            title="Pesquisar no Assistente FGA"
+          >
+            🔍 Pesquisar
+          </button>
         </div>
-        <button
-          type="button"
-          className="xp-go-btn"
-          onClick={() => onOpenWindow('produtos')}
-          title="Ir para Produtos FGA"
-        >
-          Ir →
-        </button>
-      </div>
 
-      {/* Corpo da janela */}
-      <div className="xp-window-body">{children}</div>
+        {/* Barra de Comandos Verde-Água do Windows Vista Explorer */}
+        <div className="xp-menubar">
+          <button type="button" className="xp-menu-item" onClick={() => onOpenWindow('perfil')}>
+            Organizar ▾
+          </button>
+          <button type="button" className="xp-menu-item" onClick={onPrintCV}>
+            Imprimir CV
+          </button>
+          <button type="button" className="xp-menu-item" onClick={() => onOpenWindow('produtos')}>
+            Produtos FGA
+          </button>
+          <button type="button" className="xp-menu-item" onClick={() => onOpenWindow('holding')}>
+            Holdings
+          </button>
+          <button type="button" className="xp-menu-item" onClick={() => onOpenWindow('assistente')}>
+            Ajuda
+          </button>
+        </div>
 
-      {/* Barra de Status */}
-      <div className="xp-statusbar">
-        <span>{win.shortTitle} · Frederico Goulart Abreu</span>
-        <span className="xp-status-right">FGA Holding · Windows XP</span>
+        {/* Corpo da janela */}
+        <div className="xp-window-body">{children}</div>
+
+        {/* Painel de Detalhes (Details Pane) clássico do Windows Vista */}
+        <div className="xp-statusbar">
+          <span className="vista-status-left">
+            <XpIcon type={win.icon} size={14} />
+            <span>{win.shortTitle} · Frederico Goulart Abreu</span>
+          </span>
+          <span className="xp-status-right">FGA Holding · Windows Vista</span>
+        </div>
       </div>
     </section>
   );

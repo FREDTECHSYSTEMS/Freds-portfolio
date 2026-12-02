@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { XpIcon } from './XpIcons';
 
 const LEFT_ITEMS = [
@@ -8,54 +8,85 @@ const LEFT_ITEMS = [
   { id: 'experiencia', label: 'Experiência Profissional', sub: 'FIEMG · AeC Contact Center', icon: 'briefcase' },
   { id: 'formacao', label: 'Formação & Certificações', sub: 'Senac Minas · UNOPAR', icon: 'education' },
   { id: 'habilidades', label: 'Habilidades', sub: 'Competências e idiomas', icon: 'skills' },
-  { id: 'assistente', label: 'Assistente FGA', sub: 'Chat interativo Messenger XP', icon: 'assistant' },
+  { id: 'assistente', label: 'Assistente FGA', sub: 'Windows Live Messenger', icon: 'assistant' },
 ];
 
 export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff, onClose }) {
+  const [search, setSearch] = useState('');
+
   if (!isOpen) return null;
 
   const handleOpen = (id) => {
+    setSearch('');
     onOpenWindow(id);
     onClose();
   };
+
+  const query = search.trim().toLowerCase();
+  const filteredItems = query
+    ? LEFT_ITEMS.filter(
+        (item) =>
+          item.label.toLowerCase().includes(query) ||
+          item.sub.toLowerCase().includes(query)
+      )
+    : LEFT_ITEMS;
 
   return (
     <div
       className="xp-start-menu"
       role="menu"
-      aria-label="Menu Iniciar"
+      aria-label="Menu Iniciar do Windows Vista"
       onClick={(e) => e.stopPropagation()}
     >
-      {/* Cabeçalho azul com foto do usuário */}
-      <div className="xp-start-header">
+      {/* Avatar flutuante em moldura de vidro (assinatura clássica do Windows Vista) */}
+      <div className="vista-start-avatar-frame">
         <img
           src="/frederico-perfil.jpg"
           alt="Frederico Goulart Abreu"
           className="xp-start-avatar"
         />
-        <span className="xp-start-username">Frederico Goulart Abreu</span>
       </div>
 
-      {/* Corpo em 2 colunas clássicas do XP */}
+      {/* Corpo em 2 colunas (Branco + Pesquisa à esquerda | Vidro Escuro à direita) */}
       <div className="xp-start-body">
         <div className="xp-start-left">
-          {LEFT_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className="xp-start-item"
-              onClick={() => handleOpen(item.id)}
-            >
-              <XpIcon type={item.icon} size={28} />
-              <div className="xp-start-item-text">
-                <strong>{item.label}</strong>
-                <span>{item.sub}</span>
-              </div>
-            </button>
-          ))}
+          <div className="vista-start-items">
+            {filteredItems.length > 0 ? (
+              filteredItems.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="xp-start-item"
+                  onClick={() => handleOpen(item.id)}
+                >
+                  <XpIcon type={item.icon} size={28} />
+                  <div className="xp-start-item-text">
+                    <strong>{item.label}</strong>
+                    <span>{item.sub}</span>
+                  </div>
+                </button>
+              ))
+            ) : (
+              <div className="vista-start-empty">Nenhum programa encontrado.</div>
+            )}
+          </div>
+
+          {/* Barra "Iniciar Pesquisa" do Windows Vista */}
+          <div className="vista-start-search">
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Iniciar Pesquisa"
+              aria-label="Pesquisar no menu iniciar"
+            />
+            <span className="vista-search-icon" aria-hidden="true">🔍</span>
+          </div>
         </div>
 
         <div className="xp-start-right">
+          <div className="xp-start-username">Frederico G. Abreu</div>
+
           <button
             type="button"
             className="xp-start-place"
@@ -64,8 +95,8 @@ export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff,
               onPrintCV();
             }}
           >
-            <XpIcon type="pdf" size={20} />
-            <span>Baixar Currículo (PDF)</span>
+            <XpIcon type="pdf" size={18} />
+            <span>Currículo (PDF)</span>
           </button>
 
           <button
@@ -73,7 +104,7 @@ export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff,
             className="xp-start-place"
             onClick={() => handleOpen('contato')}
           >
-            <XpIcon type="mail" size={20} />
+            <XpIcon type="mail" size={18} />
             <span>Suporte &amp; Contato</span>
           </button>
 
@@ -86,7 +117,7 @@ export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff,
             rel="noopener noreferrer"
             onClick={onClose}
           >
-            <XpIcon type="network" size={20} />
+            <XpIcon type="network" size={18} />
             <span>LinkedIn</span>
           </a>
 
@@ -97,7 +128,7 @@ export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff,
             rel="noopener noreferrer"
             onClick={onClose}
           >
-            <XpIcon type="assistant" size={20} />
+            <XpIcon type="assistant" size={18} />
             <span>WhatsApp</span>
           </a>
 
@@ -106,7 +137,7 @@ export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff,
             href="mailto:fgoulartabreu@outlook.com"
             onClick={onClose}
           >
-            <XpIcon type="mail" size={20} />
+            <XpIcon type="mail" size={18} />
             <span>Enviar E-mail</span>
           </a>
 
@@ -116,25 +147,26 @@ export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff,
             <img src="/icone-fga.png" alt="FGA Holding" />
             <div>
               <strong>FGA Holding</strong>
-              <span>Portfólio XP</span>
+              <span>Windows Vista</span>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Rodapé com Fazer logoff */}
-      <div className="xp-start-footer">
-        <button
-          type="button"
-          className="xp-power-btn xp-logoff-btn"
-          onClick={() => {
-            onClose();
-            onLogoff();
-          }}
-        >
-          <span className="xp-power-ico">🔑</span>
-          <span>Fazer logoff</span>
-        </button>
+          {/* Botão de energia / Fazer logoff no rodapé direito */}
+          <div className="xp-start-footer">
+            <button
+              type="button"
+              className="xp-power-btn xp-logoff-btn"
+              onClick={() => {
+                onClose();
+                onLogoff();
+              }}
+              title="Bloquear / Fazer logoff"
+            >
+              <span className="xp-power-ico">⏻</span>
+              <span>Bloquear / Logoff</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );
