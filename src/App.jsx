@@ -19,15 +19,13 @@ import {
 } from './components/WindowContents';
 
 const DESKTOP_ICONS = [
-  { id: 'perfil', label: 'Meu Perfil', icon: 'computer' },
-  { id: 'produtos', label: 'FGA Produtos', icon: 'folder' },
-  { id: 'holding', label: 'FGA Holdings', icon: 'network' },
-  { id: 'experiencia', label: 'Experiência', icon: 'briefcase' },
-  { id: 'formacao', label: 'Formação', icon: 'education' },
-  { id: 'habilidades', label: 'Habilidades', icon: 'skills' },
-  { id: 'contato', label: 'Contato', icon: 'mail' },
-  { id: 'assistente', label: 'FRED-BOT', icon: 'assistant' },
-  { id: 'print-cv', label: 'Currículo.pdf', icon: 'pdf' },
+  { id: 'produtos', label: 'Projetos', icon: 'folder', bg: 'linear-gradient(180deg, #5cc4ff 0%, #1c88e8 100%)' },
+  { id: 'experiencia', label: 'Experiência', icon: 'briefcase', bg: 'linear-gradient(180deg, #ff9f40 0%, #f05a00 100%)' },
+  { id: 'perfil', label: 'Meu Perfil', icon: 'computer', bg: 'linear-gradient(180deg, #2b3a55 0%, #111827 100%)' },
+  { id: 'holding', label: 'FGA Holdings', icon: 'network', bg: 'linear-gradient(180deg, #00b8ae 0%, #0a4f7a 100%)' },
+  { id: 'linkedin', label: 'LinkedIn', icon: 'linkedin', bg: 'linear-gradient(180deg, #0a66c2 0%, #004182 100%)', href: 'https://www.linkedin.com/in/fredericogoulartabreupcd/' },
+  { id: 'github', label: 'GitHub', icon: 'github', bg: 'linear-gradient(180deg, #24292f 0%, #0d1117 100%)', href: 'https://github.com/FREDTECHSYSTEMS?tab=repositories' },
+  { id: 'contato', label: 'Vamos Conversar', icon: 'mail', bg: 'linear-gradient(180deg, #4cd964 0%, #24b040 100%)' },
 ];
 
 function createWindowState(id, zIndex) {
@@ -43,8 +41,8 @@ function createWindowState(id, zIndex) {
 }
 
 export default function App() {
-  const [windows, setWindows] = useState(() => [createWindowState('perfil', 10)]);
-  const [activeId, setActiveId] = useState('perfil');
+  const [windows, setWindows] = useState([]);
+  const [activeId, setActiveId] = useState(null);
   const [topZ, setTopZ] = useState(11);
   const [selectedIcon, setSelectedIcon] = useState(null);
   const [isStartOpen, setIsStartOpen] = useState(false);
@@ -271,16 +269,31 @@ export default function App() {
           setIsStartOpen(false);
         }}
       >
-        {/* Papel de parede exclusivo FREDTECH (Windows Vista / Frutiger Aero) */}
+        {/* Papel de parede exclusivo FREDTECH com vinheta atmosférica */}
         <div className="xp-wallpaper" aria-hidden="true">
           <img
             src="/wallpaper-fredtech.jpg"
             alt=""
             className="xp-wallpaper-img"
           />
+          <div className="fga-wallpaper-scrim" />
         </div>
 
-        {/* Barra Lateral de Gadgets do Windows Vista */}
+        {/* Hero Tipográfico Minimalista no centro da mesa (estilo referência macOS) */}
+        <main className="fga-desktop-hero" aria-label="Apresentação de Frederico Goulart Abreu">
+          <p className="fga-hero-kicker">
+            Focado em Desenvolvimento de Sistemas, Gestão e Inovação
+          </p>
+          <h1 className="fga-hero-title">
+            Construindo soluções digitais que unem clareza, usabilidade e propósito.
+          </h1>
+          <p className="fga-hero-sub">
+            Transformo processos e ideias complexas em sistemas web intuitivos, modernos e
+            prontos para gerar impacto desde a primeira interação.
+          </p>
+        </main>
+
+        {/* Widgets flutuantes na mesa */}
         <VistaSidebar
           onOpenWindow={openWindow}
           onPrintCV={handlePrintCV}
@@ -288,32 +301,49 @@ export default function App() {
           onToggleFredBot={setIsFredBotOpen}
         />
 
-        {/* Ícones da Área de Trabalho */}
+        {/* Ícones da Área de Trabalho em coluna minimalista à esquerda */}
         <div className="xp-desktop-icons" role="list" aria-label="Ícones da área de trabalho">
-          {DESKTOP_ICONS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="listitem"
-              className={`xp-desktop-icon ${selectedIcon === item.id ? 'is-selected' : ''}`}
-              onClick={(e) => {
-                e.stopPropagation();
-                setSelectedIcon(item.id);
-                setIsStartOpen(false);
-              }}
-              onDoubleClick={(e) => {
-                e.stopPropagation();
+          {DESKTOP_ICONS.map((item) => {
+            const trigger = () => {
+              if (item.href) {
+                window.open(item.href, '_blank', 'noopener,noreferrer');
+              } else {
                 openWindow(item.id);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') openWindow(item.id);
-              }}
-              title={`Clique duas vezes para abrir ${item.label}`}
-            >
-              <XpIcon type={item.icon} size={36} />
-              <span>{item.label}</span>
-            </button>
-          ))}
+              }
+            };
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="listitem"
+                className={`xp-desktop-icon ${selectedIcon === item.id ? 'is-selected' : ''}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedIcon(item.id);
+                  setIsStartOpen(false);
+                }}
+                onDoubleClick={(e) => {
+                  e.stopPropagation();
+                  trigger();
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') trigger();
+                }}
+                title={`Clique duas vezes para abrir ${item.label}`}
+              >
+                <span className="fga-squircle-icon" style={{ background: item.bg }}>
+                  {item.icon === 'linkedin' ? (
+                    <strong className="fga-icon-glyph">in</strong>
+                  ) : item.icon === 'github' ? (
+                    <strong className="fga-icon-glyph">GH</strong>
+                  ) : (
+                    <XpIcon type={item.icon} size={26} />
+                  )}
+                </span>
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Janelas abertas */}

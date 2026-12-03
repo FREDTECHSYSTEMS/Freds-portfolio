@@ -3,13 +3,11 @@ import { XpIcon } from './XpIcons';
 import FredBotSvg from './FredBotSvg';
 
 const DOCK_APPS = [
-  { id: 'perfil', label: 'Meu Perfil', icon: 'computer' },
-  { id: 'produtos', label: 'FGA Produtos', icon: 'folder' },
-  { id: 'holding', label: 'FGA Holdings', icon: 'network' },
-  { id: 'experiencia', label: 'Experiência', icon: 'briefcase' },
-  { id: 'formacao', label: 'Formação', icon: 'education' },
-  { id: 'habilidades', label: 'Habilidades', icon: 'skills' },
-  { id: 'contato', label: 'Contato', icon: 'mail' },
+  { id: 'perfil', label: 'Meu Perfil', icon: 'computer', bg: 'linear-gradient(180deg, #5cc4ff 0%, #007aff 100%)' },
+  { id: 'experiencia', label: 'Experiência', icon: 'briefcase', bg: 'linear-gradient(180deg, #ff9f40 0%, #f05a00 100%)' },
+  { id: 'contato', label: 'Vamos Conversar', icon: 'mail', bg: 'linear-gradient(180deg, #4cd964 0%, #24b040 100%)' },
+  { id: 'formacao', label: 'Formação', icon: 'education', bg: 'linear-gradient(180deg, #6366f1 0%, #3730a3 100%)' },
+  { id: 'habilidades', label: 'Habilidades', icon: 'skills', bg: 'linear-gradient(180deg, #38bdf8 0%, #0284c7 100%)' },
 ];
 
 export default function XpTaskbar({
@@ -47,7 +45,7 @@ export default function XpTaskbar({
   }, []);
 
   const activeWin = openWindows.find((w) => w.id === activeWindowId && !w.minimized);
-  const activeAppName = activeWin ? activeWin.shortTitle : 'Finder';
+  const activeAppName = activeWin ? activeWin.shortTitle : 'FGA OS · Portfólio';
 
   const handleDockAppClick = (id) => {
     const isOpen = openWindows.some((w) => w.id === id);
@@ -99,6 +97,15 @@ export default function XpTaskbar({
         <div className="mac-menubar-right">
           <button
             type="button"
+            className="mac-available-pill"
+            title="Disponível para oportunidades — Clique para entrar em contato"
+            onClick={() => onOpenWindow('contato')}
+          >
+            <span className="mac-available-dot" />
+            <span>Disponível agora</span>
+          </button>
+          <button
+            type="button"
             className="mac-status-btn"
             title="Abrir FRED-BOT IA"
             onClick={() => onOpenWindow('assistente')}
@@ -113,9 +120,6 @@ export default function XpTaskbar({
           >
             📄
           </button>
-          <span className="mac-status-static" title="Wi-Fi Conectado" aria-hidden="true">
-            ◔
-          </span>
           <span className="mac-clock" title="Data e hora do sistema">
             {clockLabel}
           </span>
@@ -162,8 +166,8 @@ export default function XpTaskbar({
                 aria-label={app.label}
               >
                 <span className="mac-dock-tooltip">{app.label}</span>
-                <span className="mac-dock-icon">
-                  <XpIcon type={app.icon} size={36} />
+                <span className="mac-dock-icon mac-dock-squircle" style={{ background: app.bg }}>
+                  <XpIcon type={app.icon} size={24} />
                 </span>
                 {isOpen && <span className="mac-dock-dot" />}
               </button>
@@ -171,6 +175,21 @@ export default function XpTaskbar({
           })}
 
           <div className="mac-dock-sep" aria-hidden="true" />
+
+          <button
+            type="button"
+            className="mac-dock-item"
+            onClick={() => handleDockAppClick('produtos')}
+            aria-label="Projetos"
+          >
+            <span className="mac-dock-tooltip">Projetos</span>
+            <span
+              className="mac-dock-icon mac-dock-squircle"
+              style={{ background: 'linear-gradient(180deg, #6ad0ff 0%, #1c88e8 100%)' }}
+            >
+              <XpIcon type="folder" size={24} />
+            </span>
+          </button>
 
           <button
             type="button"
@@ -191,8 +210,11 @@ export default function XpTaskbar({
             aria-label="Currículo PDF"
           >
             <span className="mac-dock-tooltip">Currículo.pdf</span>
-            <span className="mac-dock-icon">
-              <XpIcon type="pdf" size={36} />
+            <span
+              className="mac-dock-icon mac-dock-squircle"
+              style={{ background: 'linear-gradient(180deg, #ffffff 0%, #e5eaf2 100%)' }}
+            >
+              <XpIcon type="pdf" size={24} />
             </span>
           </button>
         </div>

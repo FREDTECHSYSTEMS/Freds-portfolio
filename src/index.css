@@ -92,6 +92,127 @@ input {
   display: block;
 }
 
+.fga-wallpaper-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(4, 10, 24, 0.34) 0%, rgba(3, 8, 18, 0.72) 100%),
+    linear-gradient(180deg, rgba(4, 10, 20, 0.32) 0%, rgba(4, 10, 20, 0.52) 100%);
+}
+
+/* =========================================================
+   MINIMALIST CENTERED macOS DESKTOP HERO
+   ========================================================= */
+
+.fga-desktop-hero {
+  position: fixed;
+  inset: 28px 180px 84px 110px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  padding: 20px;
+}
+
+.fga-hero-kicker {
+  margin: 0 0 14px;
+  font-size: clamp(13px, 1.3vw, 16px);
+  font-weight: 500;
+  color: rgba(235, 244, 255, 0.78);
+  letter-spacing: 0.01em;
+}
+
+.fga-hero-title {
+  margin: 0 0 18px;
+  max-width: 760px;
+  font-size: clamp(28px, 4.1vw, 52px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.fga-hero-sub {
+  margin: 0;
+  max-width: 560px;
+  font-size: clamp(13px, 1.25vw, 15.5px);
+  line-height: 1.55;
+  color: rgba(226, 236, 248, 0.76);
+}
+
+/* Green "Disponível agora" Pill in Top Menu Bar */
+.mac-available-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(48, 209, 88, 0.16);
+  color: #4ade80;
+  padding: 2px 10px;
+  height: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 4px;
+}
+
+.mac-available-pill:hover {
+  background: rgba(48, 209, 88, 0.28);
+}
+
+.mac-available-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #30d158;
+  box-shadow: 0 0 8px #30d158;
+}
+
+/* Squircle Desktop & Dock Icons */
+.fga-squircle-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.fga-icon-glyph {
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.04em;
+}
+
+.mac-dock-squircle {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+@media (max-width: 1120px) {
+  .fga-desktop-hero {
+    inset: 28px 20px 84px 100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .fga-desktop-hero {
+    inset: 28px 16px 84px 16px;
+  }
+
+  .mac-available-pill span:last-child {
+    display: none;
+  }
+}
+
 /* =========================================================
    macOS TOP MENU BAR
    ========================================================= */
@@ -1690,35 +1811,34 @@ input {
   pointer-events: auto;
   display: inline-flex;
   align-items: flex-end;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 8px;
+  padding: 7px 13px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(24, 28, 38, 0.58);
   backdrop-filter: blur(26px) saturate(1.9);
   -webkit-backdrop-filter: blur(26px) saturate(1.9);
-  border: 1px solid rgba(255, 255, 255, 0.36);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
   max-width: 100%;
 }
 
 .mac-dock-item {
   position: relative;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border: none;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.22);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   padding: 0;
-  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .mac-dock-item:hover {
   transform: translateY(-9px) scale(1.22);
-  background: rgba(255, 255, 255, 0.42);
   z-index: 2;
 }
 
