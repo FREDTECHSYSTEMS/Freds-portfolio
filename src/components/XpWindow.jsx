@@ -9,23 +9,32 @@ export default function XpWindow({
   onMinimize,
   onMaximize,
   onMove,
+  onResize,
   onOpenWindow,
   onPrintCV,
   children,
 }) {
   const dragState = useRef(null);
+  const resizeState = useRef(null);
 
   useEffect(() => {
     const handlePointerMove = (e) => {
-      if (!dragState.current) return;
-      const { startX, startY, origX, origY } = dragState.current;
-      const nextX = Math.max(-240, Math.min(window.innerWidth - 120, origX + (e.clientX - startX)));
-      const nextY = Math.max(28, Math.min(window.innerHeight - 96, origY + (e.clientY - startY)));
-      onMove(win.id, { x: nextX, y: nextY });
+      if (dragState.current) {
+        const { startX, startY, origX, origY } = dragState.current;
+        const nextX = Math.max(-240, Math.min(window.innerWidth - 120, origX + (e.clientX - startX)));
+        const nextY = Math.max(28, Math.min(window.innerHeight - 96, origY + (e.clientY - startY)));
+        onMove(win.id, { x: nextX, y: nextY });
+      } else if (resizeState.current && onResize) {
+        const { startX, startY, origW, origH } = resizeState.current;
+        const nextW = Math.max(380, Math.min(window.innerWidth - 24, origW + (e.clientX - startX)));
+        const nextH = Math.max(300, Math.min(window.innerHeight - 110, origH + (e.clientY - startY)));
+        onResize(win.id, { width: nextW, height: nextH });
+      }
     };
 
     const handlePointerUp = () => {
       dragState.current = null;
+      resizeState.current = null;
     };
 
     window.addEventListener('pointermove', handlePointerMove);
@@ -34,7 +43,7 @@ export default function XpWindow({
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerup', handlePointerUp);
     };
-  }, [win.id, onMove]);
+  }, [win.id, onMove, onResize]);
 
   if (win.minimized) return null;
 
@@ -166,7 +175,7 @@ export default function XpWindow({
       {/* Barra de Caminho (Path Bar) clássica do macOS Finder */}
       <div className="xp-statusbar">
         <div className="vista-breadcrumbs">
-          <span className="vista-crumb">Macintosh HD</span>
+          <span className="vista-crumb">FGA OS</span>
           {breadcrumbParts.map((part, idx) => (
             <React.Fragment key={idx}>
               <span className="vista-crumb-sep">›</span>
@@ -174,8 +183,28 @@ export default function XpWindow({
             </React.Fragment>
           ))}
         </div>
-        <span className="xp-status-right">FGA Holding · FREDTECH OS</span>
+        <span className="xp-status-right">FGA Holding · FGA OS</span>
       </div>
+
+      {/* Alça interativa de redimensionamento da janela */}
+      {!win.maximized && (
+        <div
+          className="fga-resize-handle"
+          aria-hidden="true"
+          title="Arraste para redimensionar"
+          onPointerDown={(e) => {
+            e.stopPropagation();
+            onFocus(win.id);
+            if (window.innerWidth <= 768) return;
+            resizeState.current = {
+              startX: e.clientX,
+              startY: e.clientY,
+              origW: win.size.width,
+              origH: win.size.height,
+            };
+          }}
+        />
+      )}
     </section>
   );
 }

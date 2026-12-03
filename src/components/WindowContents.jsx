@@ -90,7 +90,12 @@ export function PerfilContent({ onOpenWindow, onPrintCV }) {
       <div className="xp-explorer-main">
         <div className="xp-hero-banner">
           <div className="xp-hero-photo-wrap">
-            <img src="/frederico-perfil.jpg" alt={PROFILE.name} className="xp-hero-photo" />
+            <img
+              src="/frederico-perfil.jpg"
+              alt={PROFILE.name}
+              className="xp-hero-photo"
+              decoding="async"
+            />
             <div className="xp-quote-box">“{PROFILE.quote}”</div>
           </div>
 
@@ -117,18 +122,34 @@ export function PerfilContent({ onOpenWindow, onPrintCV }) {
 
             <div className="xp-btn-row">
               <button type="button" className="xp-btn xp-btn-primary" onClick={() => onOpenWindow('produtos')}>
-                Conheça meu portfólio →
+                Ver Projetos →
               </button>
               <button type="button" className="xp-btn" onClick={onPrintCV}>
-                Baixar Currículo ↓
+                Currículo PDF ↓
               </button>
+              <a
+                className="xp-btn"
+                href="https://www.linkedin.com/in/fredericogoulartabreupcd/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                className="xp-btn"
+                href="https://github.com/FREDTECHSYSTEMS?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
               <a
                 className="xp-btn"
                 href="https://wa.me/5531997661377"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                WhatsApp
+                WhatsApp ↗
               </a>
             </div>
           </div>
@@ -166,6 +187,9 @@ export function PerfilContent({ onOpenWindow, onPrintCV }) {
 
 export function ProdutosContent({ onOpenWindow, onPrintCV }) {
   const { repos, syncedAt } = useLiveGitHubRepos();
+  const [selectedProd, setSelectedProd] = useState(null);
+  const [filter, setFilter] = useState('Todos');
+
   const knownUrls = new Set(PRODUTOS.map((p) => (p.url || '').replace(/\/$/, '').toLowerCase()));
   const extraRepos = repos.filter(
     (r) =>
@@ -173,104 +197,266 @@ export function ProdutosContent({ onOpenWindow, onPrintCV }) {
       !knownUrls.has((r.repoUrl || '').replace(/\/$/, '').toLowerCase())
   );
 
+  const filterMatches = (prod) => {
+    if (filter === 'Todos') return true;
+    if (filter === 'Sistemas') {
+      return ['Educação', 'CRM & Gestão', 'Web App', 'Web · Food', 'Python · MVC'].includes(prod.tag);
+    }
+    if (filter === 'IA & PDF') {
+      return ['Inteligência Artificial', 'Utilitários PDF'].includes(prod.tag);
+    }
+    if (filter === 'Games') {
+      return prod.tag.startsWith('Game');
+    }
+    return true;
+  };
+
+  const visibleProducts = PRODUTOS.filter(filterMatches);
+
   return (
     <div className="xp-explorer-layout">
       <ExplorerSidebar onOpenWindow={onOpenWindow} onPrintCV={onPrintCV} currentId="produtos" />
       <div className="xp-explorer-main">
-        <div className="xp-section-head">
-          <div className="xp-fga-head">
-            <img src="/icone-fga.png" alt="FGA Holding" className="xp-fga-icon" />
-            <div>
-              <h2>FGA Holding — Nossos Produtos</h2>
-              <p>
-                Soluções inovadoras para transformar ideias em realidade
-                {syncedAt ? ' · Sincronizado ao vivo com GitHub.' : '.'}
-              </p>
-            </div>
-          </div>
-          <div className="xp-btn-row">
-            <a
-              href="https://github.com/FREDTECHSYSTEMS?tab=repositories"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="xp-btn xp-btn-primary"
+        {selectedProd ? (
+          <div className="fga-proj-detail">
+            <button
+              type="button"
+              className="xp-btn xp-btn-sm"
+              onClick={() => setSelectedProd(null)}
+              style={{ marginBottom: 12 }}
             >
-              GitHub (Mais Produtos) ↗
-            </a>
-            <button type="button" className="xp-btn" onClick={() => onOpenWindow('holding')}>
-              Ver FGA Holdings →
+              ← Voltar para todos os projetos
             </button>
-          </div>
-        </div>
 
-        <div className="xp-cards-grid">
-          {PRODUTOS.map((prod) => (
-            <div key={prod.id} className="xp-card">
-              <div className="xp-card-top">
-                <span className="xp-tag" style={{ backgroundColor: prod.color }}>
-                  {prod.tag}
-                </span>
-                <h3>{prod.title}</h3>
-                <p>{prod.desc}</p>
+            <div
+              className="fga-proj-hero"
+              style={{ background: selectedProd.gradient || selectedProd.color }}
+            >
+              <div className="fga-proj-hero-mockup" aria-hidden="true">
+                <div className="fga-mock-dots">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div className="fga-mock-emoji">{selectedProd.emoji || '🚀'}</div>
               </div>
-              {prod.url ? (
+              <div className="fga-proj-hero-copy">
+                <span className="fga-proj-hero-tag">{selectedProd.tag}</span>
+                <h2>{selectedProd.title}</h2>
+                <p>{selectedProd.desc}</p>
+              </div>
+            </div>
+
+            {selectedProd.tech && selectedProd.tech.length > 0 && (
+              <fieldset className="xp-fieldset">
+                <legend>Tecnologias Utilizadas</legend>
+                <div className="xp-pills-row" style={{ marginBottom: 0 }}>
+                  {selectedProd.tech.map((t) => (
+                    <span key={t} className="xp-pill">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+
+            {selectedProd.highlights && selectedProd.highlights.length > 0 && (
+              <fieldset className="xp-fieldset">
+                <legend>Destaques &amp; Funcionalidades</legend>
+                <ul className="xp-bullets">
+                  {selectedProd.highlights.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              </fieldset>
+            )}
+
+            <div className="xp-btn-row">
+              {selectedProd.url && (
                 <a
-                  href={prod.url}
+                  href={selectedProd.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="xp-btn xp-btn-primary xp-btn-sm"
+                  className="xp-btn xp-btn-primary"
                 >
-                  {prod.cta} ↗
+                  {selectedProd.cta || 'Abrir demonstração'} ↗
                 </a>
-              ) : (
-                <button
-                  type="button"
-                  className="xp-btn xp-btn-sm"
-                  onClick={() => onOpenWindow('holding')}
-                >
-                  {prod.cta} →
-                </button>
               )}
-            </div>
-          ))}
-          {extraRepos.map((repo) => (
-            <div key={repo.id} className="xp-card">
-              <div className="xp-card-top">
-                <span className="xp-tag" style={{ backgroundColor: '#007aff' }}>
-                  {repo.language || 'GitHub Ao Vivo'}
-                </span>
-                <h3>{repo.name}</h3>
-                <p>{repo.desc}</p>
-              </div>
-              <a
-                href={repo.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="xp-btn xp-btn-primary xp-btn-sm"
+              {selectedProd.repoUrl && (
+                <a
+                  href={selectedProd.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="xp-btn"
+                >
+                  Ver código no GitHub ↗
+                </a>
+              )}
+              <button
+                type="button"
+                className="xp-btn"
+                onClick={() => onOpenWindow('contato')}
               >
-                Abrir projeto ↗
-              </a>
+                Solicitar projeto semelhante
+              </button>
             </div>
-          ))}
-        </div>
-
-        <fieldset className="xp-fieldset">
-          <legend>Sistemas Online em Destaque</legend>
-          <div className="xp-pills-row">
-            {FEATURED_SYSTEMS.map((sys) => (
-              <a
-                key={sys.name}
-                href={sys.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="xp-sys-tag"
-                style={{ textDecoration: 'none' }}
-              >
-                🚀 {sys.name} ↗
-              </a>
-            ))}
           </div>
-        </fieldset>
+        ) : (
+          <>
+            <div className="xp-section-head">
+              <div className="xp-fga-head">
+                <img
+                  src="/icone-fga.png"
+                  alt="FGA Holding"
+                  className="xp-fga-icon"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <h2>FGA Holding — Projetos &amp; Sistemas</h2>
+                  <p>
+                    Apresentações, tecnologias e demonstrações ao vivo
+                    {syncedAt ? ' · Sincronizado com GitHub.' : '.'}
+                  </p>
+                </div>
+              </div>
+              <div className="xp-btn-row">
+                <a
+                  href="https://github.com/FREDTECHSYSTEMS?tab=repositories"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="xp-btn xp-btn-primary"
+                >
+                  GitHub ↗
+                </a>
+                <button type="button" className="xp-btn" onClick={() => onOpenWindow('holding')}>
+                  FGA Holdings →
+                </button>
+              </div>
+            </div>
+
+            {/* Filtros de categoria */}
+            <div className="fga-filter-bar" role="tablist" aria-label="Filtrar projetos">
+              {['Todos', 'Sistemas', 'IA & PDF', 'Games'].map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={filter === tab}
+                  className={`fga-filter-pill ${filter === tab ? 'is-active' : ''}`}
+                  onClick={() => setFilter(tab)}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+
+            <div className="xp-cards-grid">
+              {visibleProducts.map((prod) => (
+                <article key={prod.id} className="xp-card fga-proj-card">
+                  <div>
+                    <div
+                      className="fga-card-banner"
+                      style={{ background: prod.gradient || prod.color }}
+                      onClick={() => setSelectedProd(prod)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') setSelectedProd(prod);
+                      }}
+                      title={`Ver detalhes de ${prod.title}`}
+                    >
+                      <span className="fga-card-emoji" aria-hidden="true">
+                        {prod.emoji || '🚀'}
+                      </span>
+                      <span className="xp-tag" style={{ backgroundColor: 'rgba(0,0,0,0.34)' }}>
+                        {prod.tag}
+                      </span>
+                    </div>
+                    <h3>{prod.title}</h3>
+                    <p>{prod.desc}</p>
+                    {prod.tech && (
+                      <div className="fga-tech-row">
+                        {prod.tech.slice(0, 3).map((t) => (
+                          <span key={t} className="fga-tech-chip">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div className="fga-card-actions">
+                    <button
+                      type="button"
+                      className="xp-btn xp-btn-sm"
+                      onClick={() => setSelectedProd(prod)}
+                    >
+                      Detalhes
+                    </button>
+                    {prod.url && (
+                      <a
+                        href={prod.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="xp-btn xp-btn-primary xp-btn-sm"
+                      >
+                        Demo ↗
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+              {filter === 'Todos' &&
+                extraRepos.map((repo) => (
+                  <article key={repo.id} className="xp-card fga-proj-card">
+                    <div>
+                      <div
+                        className="fga-card-banner"
+                        style={{ background: 'linear-gradient(135deg, #1b2a4a 0%, #007aff 100%)' }}
+                      >
+                        <span className="fga-card-emoji" aria-hidden="true">
+                          💻
+                        </span>
+                        <span className="xp-tag" style={{ backgroundColor: 'rgba(0,0,0,0.34)' }}>
+                          {repo.language || 'GitHub Ao Vivo'}
+                        </span>
+                      </div>
+                      <h3>{repo.name}</h3>
+                      <p>{repo.desc}</p>
+                    </div>
+                    <div className="fga-card-actions">
+                      <a
+                        href={repo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="xp-btn xp-btn-primary xp-btn-sm"
+                      >
+                        Abrir projeto ↗
+                      </a>
+                    </div>
+                  </article>
+                ))}
+            </div>
+
+            <fieldset className="xp-fieldset">
+              <legend>Sistemas Online em Destaque</legend>
+              <div className="xp-pills-row" style={{ marginBottom: 0 }}>
+                {FEATURED_SYSTEMS.map((sys) => (
+                  <a
+                    key={sys.name}
+                    href={sys.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="xp-sys-tag"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    🚀 {sys.name} ↗
+                  </a>
+                ))}
+              </div>
+            </fieldset>
+          </>
+        )}
       </div>
     </div>
   );
@@ -392,7 +578,7 @@ export function HabilidadesContent({ onOpenWindow, onPrintCV }) {
         <div className="xp-section-head">
           <div>
             <h2>Competências &amp; Idiomas</h2>
-            <p>Barras de proficiência estilo FREDTECH OS.</p>
+            <p>Barras de proficiência estilo FGA OS.</p>
           </div>
         </div>
 
@@ -422,15 +608,28 @@ export function HabilidadesContent({ onOpenWindow, onPrintCV }) {
 }
 
 export function ContatoContent({ onOpenWindow, onPrintCV }) {
+  const [copied, setCopied] = useState(null);
+
+  const handleCopy = (label, value) => {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(value).then(() => {
+      setCopied(label);
+      setTimeout(() => setCopied((c) => (c === label ? null : c)), 1600);
+    });
+  };
+
   return (
     <div className="xp-explorer-layout">
       <ExplorerSidebar onOpenWindow={onOpenWindow} onPrintCV={onPrintCV} currentId="contato" />
       <div className="xp-explorer-main">
         <div className="xp-section-head">
           <div>
-            <h2>Suporte &amp; Contato</h2>
-            <p>Escolha o canal de sua preferência para falar com Frederico Goulart Abreu.</p>
+            <h2>Contato, Redes &amp; Currículo</h2>
+            <p>Fale diretamente com Frederico Goulart Abreu ou baixe o currículo atualizado em tempo real.</p>
           </div>
+          <button type="button" className="xp-btn xp-btn-primary" onClick={onPrintCV}>
+            Baixar Currículo (PDF) ↓
+          </button>
         </div>
 
         <div className="xp-cards-grid xp-cards-2col">
@@ -438,18 +637,29 @@ export function ContatoContent({ onOpenWindow, onPrintCV }) {
             <fieldset key={c.label} className="xp-fieldset xp-contact-box">
               <legend>{c.label}</legend>
               <div className="xp-contact-val">{c.value}</div>
-              {c.href ? (
-                <a
-                  className="xp-btn xp-btn-primary xp-btn-sm"
-                  href={c.href}
-                  target={c.external ? '_blank' : undefined}
-                  rel={c.external ? 'noopener noreferrer' : undefined}
-                >
-                  {c.action} →
-                </a>
-              ) : (
-                <div className="xp-meta">{c.action}</div>
-              )}
+              <div className="xp-btn-row">
+                {c.href ? (
+                  <a
+                    className="xp-btn xp-btn-primary xp-btn-sm"
+                    href={c.href}
+                    target={c.external ? '_blank' : undefined}
+                    rel={c.external ? 'noopener noreferrer' : undefined}
+                  >
+                    {c.action} ↗
+                  </a>
+                ) : (
+                  <div className="xp-meta">{c.action}</div>
+                )}
+                {(c.label === 'E-mail' || c.label === 'WhatsApp') && (
+                  <button
+                    type="button"
+                    className="xp-btn xp-btn-sm"
+                    onClick={() => handleCopy(c.label, c.value)}
+                  >
+                    {copied === c.label ? '✓ Copiado' : 'Copiar'}
+                  </button>
+                )}
+              </div>
             </fieldset>
           ))}
         </div>
@@ -459,8 +669,10 @@ export function ContatoContent({ onOpenWindow, onPrintCV }) {
             src="/logo-pessoal.png"
             alt="Frederico Goulart Abreu"
             className="xp-footer-logo"
+            loading="lazy"
+            decoding="async"
           />
-          <span>© 2026 Frederico Goulart Abreu · FGA Holding. Todos os direitos reservados.</span>
+          <span>© 2026 Frederico Goulart Abreu · FGA Holding · FGA OS. Todos os direitos reservados.</span>
         </div>
       </div>
     </div>

@@ -60,8 +60,8 @@ export default function XpTaskbar({
 
   return (
     <>
-      {/* Barra de Menus Superior do macOS */}
-      <header className="mac-menubar" role="navigation" aria-label="Barra de menus do FREDTECH OS">
+      {/* Barra de Menus Superior do FGA OS */}
+      <header className="mac-menubar" role="navigation" aria-label="Barra de menus do FGA OS">
         <div className="mac-menubar-left">
           <button
             type="button"
@@ -71,10 +71,10 @@ export default function XpTaskbar({
               onToggleStart();
             }}
             aria-expanded={isStartOpen}
-            aria-label="Menu FREDTECH OS"
-            title="Menu FREDTECH OS"
+            aria-label="Menu FGA OS (Ctrl+K)"
+            title="Menu FGA OS (Ctrl+K)"
           >
-            <img src="/icone-fga.png" alt="FREDTECH OS" className="mac-apple-logo" />
+            <img src="/icone-fga.png" alt="FGA OS" className="mac-apple-logo" />
           </button>
 
           <span className="mac-app-name">{activeAppName}</span>
@@ -134,20 +134,20 @@ export default function XpTaskbar({
             ×
           </button>
           <div className="mac-notif-icon">
-            <img src="/icone-fga.png" alt="FREDTECH OS" />
+            <img src="/icone-fga.png" alt="FGA OS" />
           </div>
           <div className="mac-notif-body">
-            <strong>Bem-vindo ao FREDTECH OS!</strong>
+            <strong>Bem-vindo ao FGA OS!</strong>
             <p>
-              Use o <strong>Dock</strong> abaixo ou os ícones da mesa para explorar o portfólio de
-              Frederico Goulart Abreu.
+              Use o <strong>Dock</strong> abaixo, pressione <strong>Ctrl+K</strong> ou clique nos ícones
+              para explorar o portfólio de Frederico Goulart Abreu.
             </p>
           </div>
         </div>
       )}
 
-      {/* Dock flutuante inferior do macOS */}
-      <footer className="mac-dock-wrap" role="navigation" aria-label="Dock do FREDTECH OS">
+      {/* Dock flutuante inferior do FGA OS */}
+      <footer className="mac-dock-wrap" role="navigation" aria-label="Dock do FGA OS">
         <div className="mac-dock" onClick={(e) => e.stopPropagation()}>
           {DOCK_APPS.map((app) => {
             const win = openWindows.find((w) => w.id === app.id);

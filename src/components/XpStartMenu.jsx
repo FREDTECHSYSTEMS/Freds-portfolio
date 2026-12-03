@@ -8,7 +8,7 @@ const MENU_ITEMS = [
   { id: 'experiencia', label: 'Experiência Profissional', sub: 'FIEMG · AeC Contact Center', icon: 'briefcase' },
   { id: 'formacao', label: 'Formação & Certificações', sub: 'Senac Minas · UNOPAR', icon: 'education' },
   { id: 'habilidades', label: 'Preferências (Habilidades)', sub: 'Competências e idiomas', icon: 'skills' },
-  { id: 'assistente', label: 'FRED-BOT IA', sub: 'Assistente do FREDTECH OS', icon: 'assistant' },
+  { id: 'assistente', label: 'FRED-BOT IA', sub: 'Assistente do FGA OS', icon: 'assistant' },
 ];
 
 export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff, onClose }) {
@@ -35,14 +35,14 @@ export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff,
     <div
       className="mac-apple-menu"
       role="menu"
-      aria-label="Menu do sistema FREDTECH OS"
+      aria-label="Menu do sistema FGA OS"
       onClick={(e) => e.stopPropagation()}
     >
       <div className="mac-menu-profile">
         <img src="/frederico-perfil.jpg" alt="Frederico Goulart Abreu" />
         <div>
           <strong>Frederico Goulart Abreu</strong>
-          <span>FREDTECH OS · FGA Holding</span>
+          <span>FGA OS · FGA Holding</span>
         </div>
       </div>
 

@@ -1,11 +1,42 @@
 /* =========================================================
-   FREDTECH OS (macOS EDITION) — PORTFÓLIO FREDERICO GOULART ABREU
+   FGA OS (macOS EDITION) — DESIGN TOKENS & SISTEMA VISUAL
    ========================================================= */
+
+:root {
+  --fga-accent: #007aff;
+  --fga-accent-hover: #0066d6;
+  --fga-cyan: #00d4c8;
+  --fga-cyan-bright: #00ffef;
+  --fga-ink: #1d1d1f;
+  --fga-muted: #6e6e73;
+  --fga-surface: #ffffff;
+  --fga-surface-soft: #f5f6f8;
+  --fga-border: #e5e5ea;
+  --fga-radius-window: 13px;
+  --fga-radius-card: 12px;
+  --fga-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif;
+}
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fga-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 html,
@@ -960,6 +991,181 @@ input {
 .xp-status-right {
   color: #86868b;
   font-weight: 500;
+}
+
+/* Alça de redimensionamento da janela */
+.fga-resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  z-index: 5;
+}
+
+.fga-resize-handle::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid rgba(0, 0, 0, 0.22);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.22);
+  border-radius: 0 0 2px 0;
+}
+
+/* =========================================================
+   FGA OS PROJECT SHOWCASE & DETAIL VIEW
+   ========================================================= */
+
+.fga-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.fga-filter-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #dcdfe6;
+  background: #f5f6f8;
+  color: #3a3a3c;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.fga-filter-pill:hover {
+  border-color: #007aff;
+  color: #007aff;
+}
+
+.fga-filter-pill.is-active {
+  background: #007aff;
+  border-color: #007aff;
+  color: #ffffff;
+}
+
+.fga-proj-card {
+  padding: 10px;
+}
+
+.fga-card-banner {
+  height: 74px;
+  border-radius: 9px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.fga-card-emoji {
+  font-size: 28px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+}
+
+.fga-tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.fga-tech-chip {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #eef2f8;
+  color: #2c4160;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.fga-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.fga-card-actions .xp-btn {
+  flex: 1;
+}
+
+.fga-proj-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 14px;
+  color: #ffffff;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 24px rgba(0, 20, 50, 0.2);
+}
+
+.fga-proj-hero-mockup {
+  width: 92px;
+  height: 76px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  padding: 6px 8px;
+  flex-shrink: 0;
+}
+
+.fga-mock-dots {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.fga-mock-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.fga-mock-emoji {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+}
+
+.fga-proj-hero-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 10.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.fga-proj-hero-copy h2 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  color: #ffffff;
+}
+
+.fga-proj-hero-copy p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 /* =========================================================

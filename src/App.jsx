@@ -159,6 +159,26 @@ export default function App() {
     );
   }, []);
 
+  const resizeWindow = useCallback((id, size) => {
+    setWindows((prev) =>
+      prev.map((w) => (w.id === id ? { ...w, size } : w))
+    );
+  }, []);
+
+  // Atalhos de teclado do FGA OS (Ctrl/Cmd+K para Spotlight, Esc para fechar menus)
+  useEffect(() => {
+    const handleGlobalKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsStartOpen((v) => !v);
+      } else if (e.key === 'Escape') {
+        setIsStartOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKey);
+    return () => window.removeEventListener('keydown', handleGlobalKey);
+  }, []);
+
   const handleTaskClick = useCallback(
     (id) => {
       const target = windows.find((w) => w.id === id);
@@ -225,15 +245,15 @@ export default function App() {
               <img src="/frederico-perfil.jpg" alt="Frederico Goulart Abreu" />
             </div>
             <strong>Frederico Goulart Abreu</strong>
-            <span className="mac-lock-pill">Entrar no FREDTECH OS</span>
+            <span className="mac-lock-pill">Entrar no FGA OS</span>
           </button>
         </div>
 
         <div className="xp-logon-bottom">
           <div className="vista-logon-brand">
-            <img src="/icone-fga.png" alt="FREDTECH OS" className="mac-lock-logo" />
+            <img src="/icone-fga.png" alt="FGA OS" className="mac-lock-logo" />
             <div className="xp-logon-xp">
-              FREDTECH <span>OS</span>
+              FGA <span>OS</span>
             </div>
             <span className="vista-logon-edition">Portfólio Interativo</span>
           </div>
@@ -307,6 +327,7 @@ export default function App() {
             onMinimize={minimizeWindow}
             onMaximize={maximizeWindow}
             onMove={moveWindow}
+            onResize={resizeWindow}
             onOpenWindow={openWindow}
             onPrintCV={handlePrintCV}
           >
@@ -352,7 +373,7 @@ export default function App() {
         <div
           className={`vista-intro-overlay ${isIntroFading ? 'is-fading' : ''}`}
           role="dialog"
-          aria-label="Abertura do FREDTECH OS"
+          aria-label="Abertura do FGA OS"
         >
           <video
             ref={introVideoRef}
@@ -361,6 +382,7 @@ export default function App() {
             autoPlay
             muted={isIntroMuted}
             playsInline
+            preload="metadata"
             onEnded={finishIntro}
             onError={finishIntro}
           />

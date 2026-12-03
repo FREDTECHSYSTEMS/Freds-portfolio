@@ -88,11 +88,11 @@ export default function VistaSidebar({
   return (
     <aside
       className="vista-sidebar"
-      aria-label="Widgets do FREDTECH OS"
+      aria-label="Widgets do FGA OS"
       onClick={(e) => e.stopPropagation()}
     >
-      {/* Gadget 1: Relógio Analógico do FREDTECH OS */}
-      <div className="vista-gadget vista-clock-gadget" title="Relógio FREDTECH OS">
+      {/* Gadget 1: Relógio Analógico do FGA OS */}
+      <div className="vista-gadget vista-clock-gadget" title="Relógio FGA OS">
         <div className="vista-analog-face">
           {[...Array(12)].map((_, idx) => (
             <span
