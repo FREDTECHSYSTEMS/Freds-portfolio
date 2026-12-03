@@ -21,11 +21,11 @@ export function getFiemgDuration(now = new Date()) {
 
 export function getTotalExperienceYears(now = new Date()) {
   const fiemgMonths = Math.max(
-    1,
+    60,
     (now.getFullYear() - 2021) * 12 + (now.getMonth() - 10)
   );
   const aecMonths = 29; // Jul 2019 — Nov 2021
-  return Math.floor((fiemgMonths + aecMonths) / 12);
+  return Math.max(7, Math.floor((fiemgMonths + aecMonths) / 12));
 }
 
 let cachedRepos = null;

@@ -564,7 +564,7 @@ export default function App() {
               >
                 <span className="fga-stat-ico">🎓</span>
                 <div>
-                  <strong>+{totalYears} anos</strong>
+                  <strong>{totalYears} anos</strong>
                   <span>de experiência profissional</span>
                 </div>
               </button>
