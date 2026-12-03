@@ -3648,6 +3648,42 @@ input {
   }
 }
 
+.hero-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.fga-portal-pill,
+.fga-see-all,
+.fga-eco-more,
+.vista-intro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.fga-eco-more {
+  justify-content: flex-end;
+}
+
+.fga-card-emoji {
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mac-dock-squircle {
+  color: #ffffff;
+}
+
+.xp-sys-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
 /* =========================================================
    PRINTABLE CV (PARA "BAIXAR CURRÍCULO")
    ========================================================= */

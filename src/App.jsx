@@ -1,6 +1,22 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { WINDOWS_CONFIG } from './data/portfolioData';
 import { XpIcon } from './components/XpIcons';
+import {
+  HomeIcon,
+  Squares2X2Icon,
+  UserIcon,
+  CpuChipIcon,
+  EnvelopeIcon,
+  SunIcon,
+  RocketLaunchIcon,
+  PlayIcon,
+  AcademicCapIcon,
+  ChevronRightIcon,
+  ArrowTopRightOnSquareIcon,
+  ChatBubbleLeftRightIcon,
+  SpeakerWaveIcon,
+  SpeakerXMarkIcon,
+} from './components/HeroIcons';
 import XpWindow from './components/XpWindow';
 import XpStartMenu from './components/XpStartMenu';
 import FredBotWidget from './components/FredBotWidget';
@@ -358,35 +374,35 @@ export default function App() {
                   setActiveId(null);
                 }}
               >
-                <span>🏠</span> Início
+                <HomeIcon size={16} /> Início
               </button>
               <button
                 type="button"
                 className={`fga-nav-btn ${activeId === 'produtos' ? 'is-active' : ''}`}
                 onClick={() => openWindow('produtos')}
               >
-                <span>⊞</span> Projetos
+                <Squares2X2Icon size={16} /> Projetos
               </button>
               <button
                 type="button"
                 className={`fga-nav-btn ${activeId === 'perfil' ? 'is-active' : ''}`}
                 onClick={() => openWindow('perfil')}
               >
-                <span>👤</span> Sobre
+                <UserIcon size={16} /> Sobre
               </button>
               <button
                 type="button"
                 className={`fga-nav-btn ${activeId === 'habilidades' ? 'is-active' : ''}`}
                 onClick={() => openWindow('habilidades')}
               >
-                <span>⚙</span> Tecnologias
+                <CpuChipIcon size={16} /> Tecnologias
               </button>
               <button
                 type="button"
                 className={`fga-nav-btn ${activeId === 'contato' ? 'is-active' : ''}`}
                 onClick={() => openWindow('contato')}
               >
-                <span>✉</span> Contato
+                <EnvelopeIcon size={16} /> Contato
               </button>
             </nav>
 
@@ -398,7 +414,7 @@ export default function App() {
                 aria-label="Alternar contraste do fundo"
                 title="Alternar intensidade de luz do fundo"
               >
-                <span className="fga-theme-sun">☀</span>
+                <SunIcon size={16} className="fga-theme-sun" />
                 <span className="fga-theme-track">
                   <span className="fga-theme-knob" />
                 </span>
@@ -410,7 +426,8 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="fga-portal-pill"
               >
-                FREDTECH ↗
+                <span>FREDTECH</span>
+                <ArrowTopRightOnSquareIcon size={13} />
               </a>
             </div>
           </header>
@@ -444,16 +461,16 @@ export default function App() {
                   className="fga-cta-primary"
                   onClick={() => openWindow('produtos')}
                 >
-                  <span>🚀</span>
+                  <RocketLaunchIcon size={18} />
                   <span>Conheça meu ecossistema</span>
-                  <span>›</span>
+                  <ChevronRightIcon size={15} />
                 </button>
                 <button
                   type="button"
                   className="fga-cta-glass"
                   onClick={replayIntro}
                 >
-                  <span>▶</span>
+                  <PlayIcon size={15} />
                   <span>Ver apresentação</span>
                 </button>
               </div>
@@ -487,7 +504,7 @@ export default function App() {
             {/* Direita: Card Glass Meu Ecossistema */}
             <aside className="fga-eco-card" aria-label="Meu Ecossistema">
               <div className="fga-card-head">
-                <span className="fga-grid-ico">⊞</span>
+                <Squares2X2Icon size={17} className="fga-grid-ico" />
                 <h2>Meu Ecossistema</h2>
               </div>
 
@@ -504,7 +521,7 @@ export default function App() {
                       {item.letter}
                     </span>
                     <span className="fga-eco-name">{item.title}</span>
-                    <span className="fga-eco-arrow">›</span>
+                    <ChevronRightIcon size={15} className="fga-eco-arrow" />
                   </a>
                 ))}
               </div>
@@ -514,7 +531,8 @@ export default function App() {
                 className="fga-eco-more"
                 onClick={() => openWindow('produtos')}
               >
-                e muito mais... ›
+                <span>e muito mais...</span>
+                <ChevronRightIcon size={13} />
               </button>
             </aside>
           </main>
@@ -524,7 +542,7 @@ export default function App() {
             <div className="fga-projects-panel">
               <div className="fga-projects-head">
                 <div className="fga-card-head">
-                  <span className="fga-grid-ico">⊞</span>
+                  <Squares2X2Icon size={17} className="fga-grid-ico" />
                   <h2>Meus Projetos</h2>
                 </div>
                 <button
@@ -532,7 +550,8 @@ export default function App() {
                   className="fga-see-all"
                   onClick={() => openWindow('produtos')}
                 >
-                  Ver todos ›
+                  <span>Ver todos</span>
+                  <ChevronRightIcon size={14} />
                 </button>
               </div>
 
@@ -562,7 +581,9 @@ export default function App() {
                 className="fga-stat-pill"
                 onClick={() => openWindow('experiencia')}
               >
-                <span className="fga-stat-ico">🎓</span>
+                <span className="fga-stat-ico">
+                  <AcademicCapIcon size={28} />
+                </span>
                 <div>
                   <strong>{totalYears} anos</strong>
                   <span>de experiência profissional</span>
@@ -574,7 +595,9 @@ export default function App() {
                 className="fga-stat-pill"
                 onClick={() => openWindow('holding')}
               >
-                <span className="fga-stat-ico">🚀</span>
+                <span className="fga-stat-ico">
+                  <RocketLaunchIcon size={26} />
+                </span>
                 <div>
                   <strong>Inovação</strong>
                   <span>como propósito</span>
@@ -620,7 +643,7 @@ export default function App() {
                 title="WhatsApp"
                 aria-label="WhatsApp"
               >
-                💬
+                <ChatBubbleLeftRightIcon size={17} />
               </a>
               <a
                 href="mailto:fgoulartabreu@outlook.com"
@@ -628,7 +651,7 @@ export default function App() {
                 title="Enviar E-mail"
                 aria-label="Enviar E-mail"
               >
-                ✉
+                <EnvelopeIcon size={17} />
               </a>
             </div>
 
@@ -676,9 +699,9 @@ export default function App() {
                 <span className="mac-dock-tooltip">Currículo.pdf</span>
                 <span
                   className="mac-dock-icon mac-dock-squircle"
-                  style={{ background: 'linear-gradient(180deg, #ffffff 0%, #e5eaf2 100%)' }}
+                  style={{ background: 'linear-gradient(180deg, #ef4444 0%, #b91c1c 100%)', color: '#ffffff' }}
                 >
-                  <XpIcon type="pdf" size={22} />
+                  <XpIcon type="pdf" size={21} />
                 </span>
               </button>
             </div>
@@ -771,7 +794,15 @@ export default function App() {
                 });
               }}
             >
-              {isIntroMuted ? '🔇 Ativar som' : '🔊 Silenciar'}
+              {isIntroMuted ? (
+                <>
+                  <SpeakerXMarkIcon size={15} /> Ativar som
+                </>
+              ) : (
+                <>
+                  <SpeakerWaveIcon size={15} /> Silenciar
+                </>
+              )}
             </button>
             <button
               type="button"

@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { XpIcon } from './XpIcons';
+import { MagnifyingGlassIcon } from './HeroIcons';
 
 export default function XpWindow({
   win,
@@ -163,8 +164,9 @@ export default function XpWindow({
             className="mac-pill-action"
             onClick={() => onOpenWindow('assistente')}
             title="Abrir FRED-BOT IA"
+            aria-label="Abrir FRED-BOT IA"
           >
-            🔍
+            <MagnifyingGlassIcon size={14} />
           </button>
         </div>
       </div>

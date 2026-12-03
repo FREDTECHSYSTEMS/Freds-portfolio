@@ -12,7 +12,28 @@ import {
   CONTACTS,
 } from '../data/portfolioData';
 import { XpIcon } from './XpIcons';
+import {
+  AcademicCapIcon,
+  SparklesIcon,
+  DocumentTextIcon,
+  BriefcaseIcon,
+  GlobeAltIcon,
+  CodeBracketIcon,
+  RocketLaunchIcon,
+  CommandLineIcon,
+} from './HeroIcons';
 import { getFiemgDuration, getTotalExperienceYears, useLiveGitHubRepos } from '../utils/liveResume';
+
+function ProjectHeroIcon({ tag, size = 28 }) {
+  if (tag === 'Educação') return <AcademicCapIcon size={size} />;
+  if (tag === 'Inteligência Artificial') return <SparklesIcon size={size} />;
+  if (tag === 'Utilitários PDF') return <DocumentTextIcon size={size} />;
+  if (tag === 'CRM & Gestão') return <BriefcaseIcon size={size} />;
+  if (tag === 'Web App' || tag === 'Web · Food') return <GlobeAltIcon size={size} />;
+  if (tag === 'Python · MVC') return <CommandLineIcon size={size} />;
+  if (tag && tag.startsWith('Game')) return <RocketLaunchIcon size={size} />;
+  return <CodeBracketIcon size={size} />;
+}
 
 function ExplorerSidebar({ onOpenWindow, onPrintCV, currentId }) {
   return (
@@ -238,7 +259,9 @@ export function ProdutosContent({ onOpenWindow, onPrintCV }) {
                   <span />
                   <span />
                 </div>
-                <div className="fga-mock-emoji">{selectedProd.emoji || '🚀'}</div>
+                <div className="fga-mock-emoji">
+                  <ProjectHeroIcon tag={selectedProd.tag} size={32} />
+                </div>
               </div>
               <div className="fga-proj-hero-copy">
                 <span className="fga-proj-hero-tag">{selectedProd.tag}</span>
@@ -367,7 +390,7 @@ export function ProdutosContent({ onOpenWindow, onPrintCV }) {
                       title={`Ver detalhes de ${prod.title}`}
                     >
                       <span className="fga-card-emoji" aria-hidden="true">
-                        {prod.emoji || '🚀'}
+                        <ProjectHeroIcon tag={prod.tag} size={26} />
                       </span>
                       <span className="xp-tag" style={{ backgroundColor: 'rgba(0,0,0,0.34)' }}>
                         {prod.tag}
@@ -415,7 +438,7 @@ export function ProdutosContent({ onOpenWindow, onPrintCV }) {
                         style={{ background: 'linear-gradient(135deg, #1b2a4a 0%, #007aff 100%)' }}
                       >
                         <span className="fga-card-emoji" aria-hidden="true">
-                          💻
+                          <CodeBracketIcon size={26} />
                         </span>
                         <span className="xp-tag" style={{ backgroundColor: 'rgba(0,0,0,0.34)' }}>
                           {repo.language || 'GitHub Ao Vivo'}
@@ -450,7 +473,7 @@ export function ProdutosContent({ onOpenWindow, onPrintCV }) {
                     className="xp-sys-tag"
                     style={{ textDecoration: 'none' }}
                   >
-                    🚀 {sys.name} ↗
+                    <RocketLaunchIcon size={13} /> {sys.name} ↗
                   </a>
                 ))}
               </div>

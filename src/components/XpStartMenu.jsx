@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { XpIcon } from './XpIcons';
+import { LockClosedIcon } from './HeroIcons';
 
 const MENU_ITEMS = [
   { id: 'perfil', label: 'Sobre Este Portfólio', sub: 'Meu Perfil · Frederico', icon: 'computer' },
@@ -133,7 +134,7 @@ export default function XpStartMenu({ isOpen, onOpenWindow, onPrintCV, onLogoff,
           onLogoff();
         }}
       >
-        <span>🔒</span>
+        <LockClosedIcon size={17} />
         <span>Bloquear Tela...</span>
       </button>
     </div>
