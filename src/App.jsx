@@ -1,6 +1,16 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
-import { WINDOWS_CONFIG, PROJECT_CATEGORIES, GAMES_SHOWCASE } from './data/portfolioData';
-import { XpIcon } from './components/XpIcons';
+import {
+  PROFILE,
+  PRODUTOS,
+  HOLDINGS,
+  SKILL_CATEGORIES,
+  EXPERIENCES,
+  EDUCATION,
+  CERTIFICATIONS,
+  CONTACTS,
+  PROJECT_CATEGORIES,
+  GAMES_SHOWCASE,
+} from './data/portfolioData';
 import {
   HomeIcon,
   UserIcon,
@@ -26,37 +36,13 @@ import {
   SwordsIcon,
   PizzaIcon,
   StorefrontIcon,
-  ChatBubbleLeftRightIcon,
-  PlayIcon,
+  ArrowTopRightOnSquareIcon,
+  DocumentTextIcon,
   SpeakerWaveIcon,
   SpeakerXMarkIcon,
 } from './components/HeroIcons';
-import XpWindow from './components/XpWindow';
-import XpStartMenu from './components/XpStartMenu';
-import FredBotWidget from './components/FredBotWidget';
-import FredBotSvg from './components/FredBotSvg';
 import PrintableCV from './components/PrintableCV';
-import { getTotalExperienceYears, useLiveGitHubRepos } from './utils/liveResume';
-import {
-  PerfilContent,
-  ProdutosContent,
-  HoldingContent,
-  ExperienciaContent,
-  FormacaoContent,
-  HabilidadesContent,
-  ContatoContent,
-  AssistenteContent,
-} from './components/WindowContents';
-
-const DOCK_APPS = [
-  { id: 'perfil', label: 'Meu Perfil', icon: 'computer', bg: 'linear-gradient(180deg, #60c5ff 0%, #007aff 100%)' },
-  { id: 'produtos', label: 'Projetos', icon: 'folder', bg: 'linear-gradient(180deg, #38bdf8 0%, #0284c7 100%)' },
-  { id: 'holding', label: 'FGA Holdings', icon: 'network', bg: 'linear-gradient(180deg, #14b8a6 0%, #0f766e 100%)' },
-  { id: 'experiencia', label: 'Experiência', icon: 'briefcase', bg: 'linear-gradient(180deg, #fb923c 0%, #ea580c 100%)' },
-  { id: 'formacao', label: 'Formação', icon: 'education', bg: 'linear-gradient(180deg, #818cf8 0%, #4f46e5 100%)' },
-  { id: 'habilidades', label: 'Competências', icon: 'skills', bg: 'linear-gradient(180deg, #a78bfa 0%, #6d28d9 100%)' },
-  { id: 'contato', label: 'Contato', icon: 'mail', bg: 'linear-gradient(180deg, #4ade80 0%, #16a34a 100%)' },
-];
+import { getFiemgDuration, getTotalExperienceYears, useLiveGitHubRepos } from './utils/liveResume';
 
 const COPY = {
   PT: {
@@ -82,8 +68,8 @@ const COPY = {
     featuredSub: 'Meus principais projetos organizados por área de atuação.',
     gamesTitle: 'Games & Entretenimento',
     gamesSub: 'Projetos de jogos, cultura geek e experiências interativas.',
-    watchIntro: 'Ver apresentação',
-    tagline: 'FREDTECH SOLUTIONS · TECNOLOGIA · EDUCAÇÃO · INOVAÇÃO · FUTURO',
+    close: 'Fechar',
+    downloadCv: 'Baixar Currículo (PDF)',
   },
   EN: {
     navHome: 'Home',
@@ -108,8 +94,8 @@ const COPY = {
     featuredSub: 'My main projects organized by area of expertise.',
     gamesTitle: 'Games & Entertainment',
     gamesSub: 'Game projects, geek culture, and interactive experiences.',
-    watchIntro: 'Watch intro',
-    tagline: 'FREDTECH SOLUTIONS · TECHNOLOGY · EDUCATION · INNOVATION · FUTURE',
+    close: 'Close',
+    downloadCv: 'Download Resume (PDF)',
   },
 };
 
@@ -157,25 +143,8 @@ function renderProjectIcon(iconName, size = 20) {
   }
 }
 
-function createWindowState(id, zIndex) {
-  const cfg = WINDOWS_CONFIG[id];
-  return {
-    ...cfg,
-    pos: { ...cfg.defaultPos },
-    size: { ...cfg.defaultSize },
-    minimized: false,
-    maximized: false,
-    zIndex,
-  };
-}
-
 export default function App() {
-  const [windows, setWindows] = useState([]);
-  const [activeId, setActiveId] = useState(null);
-  const [topZ, setTopZ] = useState(20);
-  const [isStartOpen, setIsStartOpen] = useState(false);
-  const [isLoggedOff, setIsLoggedOff] = useState(false);
-  const [isFredBotOpen, setIsFredBotOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState(null);
   const [lightMode, setLightMode] = useState(false);
   const [lang, setLang] = useState('PT');
   const [showIntro, setShowIntro] = useState(true);
@@ -185,6 +154,7 @@ export default function App() {
 
   const { repos } = useLiveGitHubRepos();
   const totalYears = Math.max(8, getTotalExperienceYears());
+  const fiemgDuration = getFiemgDuration();
   const publicProjectCount = repos.length > 0 ? repos.length : 16;
   const t = COPY[lang];
 
@@ -194,212 +164,207 @@ export default function App() {
       setTimeout(() => {
         setShowIntro(false);
         setIsIntroFading(false);
-      }, 650);
+      }, 600);
       return true;
     });
   }, []);
 
-  const replayIntro = useCallback(() => {
-    setIsIntroFading(false);
-    setShowIntro(true);
-  }, []);
-
   useEffect(() => {
-    if (!showIntro) return undefined;
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+      if (showIntro && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
         finishIntro();
+      } else if (e.key === 'Escape' && activeSection) {
+        setActiveSection(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [showIntro, finishIntro]);
-
-  useEffect(() => {
-    const handleGlobalKey = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setIsStartOpen((v) => !v);
-      } else if (e.key === 'Escape') {
-        setIsStartOpen(false);
-      }
-    };
-    window.addEventListener('keydown', handleGlobalKey);
-    return () => window.removeEventListener('keydown', handleGlobalKey);
-  }, []);
+  }, [showIntro, finishIntro, activeSection]);
 
   const handlePrintCV = useCallback(() => {
     window.print();
   }, []);
 
-  const openWindow = useCallback(
-    (id) => {
-      if (id === 'print-cv') {
-        handlePrintCV();
-        return;
-      }
-      if (id === 'assistente') {
-        setIsStartOpen(false);
-        setIsFredBotOpen(true);
-        return;
-      }
-      setIsStartOpen(false);
-      setTopZ((prevZ) => {
-        const nextZ = prevZ + 1;
-        setWindows((prev) => {
-          const exists = prev.find((w) => w.id === id);
-          if (exists) {
-            return prev.map((w) =>
-              w.id === id ? { ...w, minimized: false, zIndex: nextZ } : w
-            );
-          }
-          return [...prev, createWindowState(id, nextZ)];
-        });
-        return nextZ;
-      });
-      setActiveId(id);
-    },
-    [handlePrintCV]
-  );
+  const renderModalContent = () => {
+    switch (activeSection) {
+      case 'sobre':
+        return (
+          <div className="ft-modal-stack">
+            <div className="ft-modal-profile-head">
+              <img
+                src="/frederico-perfil.jpg"
+                alt={PROFILE.name}
+                className="ft-modal-avatar"
+              />
+              <div>
+                <h3>{PROFILE.name}</h3>
+                <p className="ft-modal-role">{PROFILE.headline}</p>
+                <div className="ft-modal-badges">
+                  {PROFILE.badges.map((b) => (
+                    <span key={b} className="ft-badge-pill">
+                      {b}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
 
-  const focusWindow = useCallback((id) => {
-    setIsStartOpen(false);
-    setTopZ((prevZ) => {
-      const nextZ = prevZ + 1;
-      setWindows((prev) =>
-        prev.map((w) => (w.id === id ? { ...w, zIndex: nextZ, minimized: false } : w))
-      );
-      return nextZ;
-    });
-    setActiveId(id);
-  }, []);
+            <p className="ft-modal-text">{PROFILE.about}</p>
 
-  const closeWindow = useCallback((id) => {
-    setWindows((prev) => {
-      const remaining = prev.filter((w) => w.id !== id);
-      if (remaining.length > 0) {
-        const top = remaining.reduce((a, b) => (a.zIndex > b.zIndex ? a : b));
-        setActiveId(top.minimized ? null : top.id);
-      } else {
-        setActiveId(null);
-      }
-      return remaining;
-    });
-  }, []);
+            <div className="ft-modal-subgrid">
+              {HOLDINGS.map((h) => (
+                <div key={h.title} className="ft-modal-card">
+                  <span className="ft-card-tag">{h.tag}</span>
+                  <h4>{h.title}</h4>
+                  <p>{h.desc}</p>
+                </div>
+              ))}
+            </div>
 
-  const minimizeWindow = useCallback((id) => {
-    setWindows((prev) =>
-      prev.map((w) => (w.id === id ? { ...w, minimized: true } : w))
-    );
-    setActiveId((curr) => (curr === id ? null : curr));
-  }, []);
+            <div className="ft-modal-footer-actions">
+              <button type="button" className="ft-btn-primary" onClick={handlePrintCV}>
+                <DocumentTextIcon size={17} />
+                <span>{t.downloadCv}</span>
+              </button>
+            </div>
+          </div>
+        );
 
-  const maximizeWindow = useCallback((id) => {
-    setWindows((prev) =>
-      prev.map((w) => (w.id === id ? { ...w, maximized: !w.maximized } : w))
-    );
-  }, []);
+      case 'projetos':
+        return (
+          <div className="ft-modal-projects-grid">
+            {PRODUTOS.map((prod) => (
+              <div key={prod.id} className="ft-modal-card">
+                <div className="ft-card-top">
+                  <span className="ft-card-tag">{prod.tag}</span>
+                </div>
+                <h4>{prod.title}</h4>
+                <p>{prod.desc}</p>
+                <div className="ft-tech-row">
+                  {prod.tech.map((tech) => (
+                    <span key={tech} className="ft-tech-chip">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <a
+                  href={prod.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ft-card-link"
+                >
+                  <span>{prod.cta}</span>
+                  <ArrowTopRightOnSquareIcon size={14} />
+                </a>
+              </div>
+            ))}
+          </div>
+        );
 
-  const moveWindow = useCallback((id, pos) => {
-    setWindows((prev) => prev.map((w) => (w.id === id ? { ...w, pos } : w)));
-  }, []);
-
-  const resizeWindow = useCallback((id, size) => {
-    setWindows((prev) => prev.map((w) => (w.id === id ? { ...w, size } : w)));
-  }, []);
-
-  const handleDockClick = useCallback(
-    (id) => {
-      const target = windows.find((w) => w.id === id);
-      if (!target) {
-        openWindow(id);
-        return;
-      }
-      if (target.id === activeId && !target.minimized) {
-        minimizeWindow(id);
-      } else {
-        focusWindow(id);
-      }
-    },
-    [windows, activeId, openWindow, minimizeWindow, focusWindow]
-  );
-
-  const renderWindowContent = (id) => {
-    const props = { onOpenWindow: openWindow, onPrintCV: handlePrintCV };
-    switch (id) {
-      case 'perfil':
-        return <PerfilContent {...props} />;
-      case 'produtos':
-        return <ProdutosContent {...props} />;
-      case 'holding':
-        return <HoldingContent {...props} />;
       case 'experiencia':
-        return <ExperienciaContent {...props} />;
-      case 'formacao':
-        return <FormacaoContent {...props} />;
-      case 'habilidades':
-        return <HabilidadesContent {...props} />;
+        return (
+          <div className="ft-modal-stack">
+            <div className="ft-timeline">
+              {EXPERIENCES.map((exp, idx) => (
+                <div key={exp.role} className="ft-modal-card">
+                  <div className="ft-exp-head">
+                    <div>
+                      <h4>{exp.role}</h4>
+                      <span className="ft-exp-org">{exp.org}</span>
+                    </div>
+                    <span className="ft-card-tag">
+                      {exp.when} · {idx === 0 ? fiemgDuration : exp.duration}
+                    </span>
+                  </div>
+                  {exp.desc && <p>{exp.desc}</p>}
+                  <ul className="ft-exp-list">
+                    {exp.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <h3 className="ft-modal-subtitle">Formação Acadêmica & Certificações</h3>
+            <div className="ft-modal-subgrid">
+              {[...EDUCATION, ...CERTIFICATIONS].map((ed) => (
+                <div key={ed.title} className="ft-modal-card">
+                  <span className="ft-card-tag">{ed.tag}</span>
+                  <h4>{ed.title}</h4>
+                  <span className="ft-exp-org">{ed.meta}</span>
+                  {ed.desc && <p>{ed.desc}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+
+      case 'competencias':
+        return (
+          <div className="ft-modal-subgrid">
+            {SKILL_CATEGORIES.map((cat) => (
+              <div key={cat.title} className="ft-modal-card">
+                <h4>{cat.title}</h4>
+                <div className="ft-skill-list">
+                  {cat.items.map((sk) => (
+                    <div key={sk.name} className="ft-skill-row">
+                      <div className="ft-skill-meta">
+                        <span>{sk.name}</span>
+                        <strong>{sk.pct}%</strong>
+                      </div>
+                      <div className="ft-skill-bar">
+                        <div className="ft-skill-fill" style={{ width: `${sk.pct}%` }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        );
+
       case 'contato':
-        return <ContatoContent {...props} />;
-      case 'assistente':
-        return <AssistenteContent {...props} />;
+        return (
+          <div className="ft-modal-subgrid">
+            {CONTACTS.map((c) => (
+              <div key={c.label} className="ft-modal-card">
+                <span className="ft-card-tag">{c.label}</span>
+                <h4>{c.value}</h4>
+                {c.href ? (
+                  <a
+                    href={c.href}
+                    target={c.external ? '_blank' : undefined}
+                    rel={c.external ? 'noopener noreferrer' : undefined}
+                    className="ft-card-link"
+                  >
+                    <span>{c.action}</span>
+                    <ArrowTopRightOnSquareIcon size={14} />
+                  </a>
+                ) : (
+                  <p>{c.action}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        );
+
       default:
         return null;
     }
   };
 
-  if (isLoggedOff) {
-    const now = new Date();
-    const lockDate = now.toLocaleDateString('pt-BR', {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-    });
-    const lockTime = now.toLocaleTimeString('pt-BR', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-
-    return (
-      <div className="xp-logon-screen">
-        <div className="mac-lock-clock">
-          <div className="mac-lock-date">{lockDate}</div>
-          <div className="mac-lock-time">{lockTime}</div>
-        </div>
-
-        <div className="xp-logon-center">
-          <button
-            type="button"
-            className="xp-logon-user"
-            onClick={() => setIsLoggedOff(false)}
-          >
-            <div className="vista-logon-avatar-frame">
-              <img src="/frederico-perfil.jpg" alt="Frederico Goulart Abreu" />
-            </div>
-            <strong>Frederico Goulart Abreu</strong>
-            <span className="mac-lock-pill">Entrar no Portfólio</span>
-          </button>
-        </div>
-
-        <div className="xp-logon-bottom">
-          <div className="vista-logon-brand">
-            <img
-              src="/logo-fredtech-solutions.png"
-              alt="FREDTECH Solutions"
-              className="ft-lock-logo"
-            />
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const MODAL_TITLES = {
+    sobre: t.navAbout,
+    projetos: t.navProjects,
+    experiencia: t.navExperience,
+    competencias: t.navSkills,
+    contato: t.navContact,
+  };
 
   return (
     <>
-      <div
-        className={`xp-desktop ft-portfolio-root ${lightMode ? 'is-bright-mode' : ''}`}
-        onClick={() => setIsStartOpen(false)}
-      >
+      <div className={`ft-portfolio-root ${lightMode ? 'is-bright-mode' : ''}`}>
         {/* Fundo tech com brilhos sutis em azul e ciano */}
         <div className="ft-ambient-bg" aria-hidden="true">
           <div className="ft-glow-orb ft-glow-1" />
@@ -408,18 +373,15 @@ export default function App() {
           <div className="ft-grid-pattern" />
         </div>
 
-        {/* Container principal rolável */}
+        {/* Container principal */}
         <div className="ft-shell">
           {/* 1. Barra Superior de Navegação */}
           <header className="ft-navbar" role="navigation" aria-label="Navegação principal">
             <button
               type="button"
               className="ft-brand-logo-btn"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsStartOpen((v) => !v);
-              }}
-              title="Menu FREDTECH Solutions (Ctrl+K)"
+              onClick={() => setActiveSection(null)}
+              title="FREDTECH Solutions — Início"
             >
               <img
                 src="/logo-fredtech-solutions.png"
@@ -431,51 +393,48 @@ export default function App() {
             <nav className="ft-nav-links" aria-label="Seções do portfólio">
               <button
                 type="button"
-                className={`ft-nav-item ${!activeId ? 'is-active' : ''}`}
-                onClick={() => {
-                  setWindows([]);
-                  setActiveId(null);
-                }}
+                className={`ft-nav-item ${!activeSection ? 'is-active' : ''}`}
+                onClick={() => setActiveSection(null)}
               >
                 <HomeIcon size={16} />
                 <span>{t.navHome}</span>
               </button>
               <button
                 type="button"
-                className={`ft-nav-item ${activeId === 'perfil' ? 'is-active' : ''}`}
-                onClick={() => openWindow('perfil')}
+                className={`ft-nav-item ${activeSection === 'sobre' ? 'is-active' : ''}`}
+                onClick={() => setActiveSection('sobre')}
               >
                 <UserIcon size={16} />
                 <span>{t.navAbout}</span>
               </button>
               <button
                 type="button"
-                className={`ft-nav-item ${activeId === 'produtos' ? 'is-active' : ''}`}
-                onClick={() => openWindow('produtos')}
+                className={`ft-nav-item ${activeSection === 'projetos' ? 'is-active' : ''}`}
+                onClick={() => setActiveSection('projetos')}
               >
                 <LayersIcon size={16} />
                 <span>{t.navProjects}</span>
               </button>
               <button
                 type="button"
-                className={`ft-nav-item ${activeId === 'experiencia' ? 'is-active' : ''}`}
-                onClick={() => openWindow('experiencia')}
+                className={`ft-nav-item ${activeSection === 'experiencia' ? 'is-active' : ''}`}
+                onClick={() => setActiveSection('experiencia')}
               >
                 <BriefcaseIcon size={16} />
                 <span>{t.navExperience}</span>
               </button>
               <button
                 type="button"
-                className={`ft-nav-item ${activeId === 'habilidades' ? 'is-active' : ''}`}
-                onClick={() => openWindow('habilidades')}
+                className={`ft-nav-item ${activeSection === 'competencias' ? 'is-active' : ''}`}
+                onClick={() => setActiveSection('competencias')}
               >
                 <CodeBracketIcon size={16} />
                 <span>{t.navSkills}</span>
               </button>
               <button
                 type="button"
-                className={`ft-nav-item ${activeId === 'contato' ? 'is-active' : ''}`}
-                onClick={() => openWindow('contato')}
+                className={`ft-nav-item ${activeSection === 'contato' ? 'is-active' : ''}`}
+                onClick={() => setActiveSection('contato')}
               >
                 <EnvelopeIcon size={16} />
                 <span>{t.navContact}</span>
@@ -531,7 +490,7 @@ export default function App() {
                 <button
                   type="button"
                   className="ft-btn-primary"
-                  onClick={() => openWindow('produtos')}
+                  onClick={() => setActiveSection('projetos')}
                 >
                   <RocketLaunchIcon size={17} />
                   <span>{t.ctaProjects}</span>
@@ -539,7 +498,7 @@ export default function App() {
                 <button
                   type="button"
                   className="ft-btn-outline"
-                  onClick={() => openWindow('contato')}
+                  onClick={() => setActiveSection('contato')}
                 >
                   <EnvelopeIcon size={17} />
                   <span>{t.ctaContact}</span>
@@ -559,11 +518,11 @@ export default function App() {
 
               <div
                 className="ft-portrait-frame"
-                onClick={() => openWindow('perfil')}
+                onClick={() => setActiveSection('sobre')}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') openWindow('perfil');
+                  if (e.key === 'Enter' || e.key === ' ') setActiveSection('sobre');
                 }}
                 title="Clique para abrir Sobre mim"
               >
@@ -581,7 +540,7 @@ export default function App() {
               <button
                 type="button"
                 className="ft-stat-card"
-                onClick={() => openWindow('produtos')}
+                onClick={() => setActiveSection('projetos')}
               >
                 <span className="ft-stat-icon-circle">
                   <CodeBracketIcon size={18} />
@@ -595,7 +554,7 @@ export default function App() {
               <button
                 type="button"
                 className="ft-stat-card"
-                onClick={() => openWindow('holding')}
+                onClick={() => setActiveSection('sobre')}
               >
                 <span className="ft-stat-icon-circle">
                   <LayersIcon size={18} />
@@ -609,7 +568,7 @@ export default function App() {
               <button
                 type="button"
                 className="ft-stat-card"
-                onClick={() => openWindow('experiencia')}
+                onClick={() => setActiveSection('experiencia')}
               >
                 <span className="ft-stat-icon-circle">
                   <RocketLaunchIcon size={18} />
@@ -623,7 +582,7 @@ export default function App() {
               <button
                 type="button"
                 className="ft-stat-card"
-                onClick={() => openWindow('perfil')}
+                onClick={() => setActiveSection('competencias')}
               >
                 <span className="ft-stat-icon-circle">
                   <TargetIcon size={18} />
@@ -728,167 +687,34 @@ export default function App() {
           </section>
         </div>
 
-        {/* 5. Rodapé com Redes Sociais, Dock Interativo e Assinatura FREDTECH Solutions */}
-        <footer className="fga-bottom-bar ft-footer-bar" role="navigation" aria-label="Dock e links rápidos">
-          <div className="fga-tagline-strip">{t.tagline}</div>
-
-          <div className="fga-bottom-row">
-            <div className="fga-social-row">
-              <a
-                href="https://www.linkedin.com/in/fredericogoulartabreupcd/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="fga-social-btn"
-                title="LinkedIn"
-                aria-label="LinkedIn"
-              >
-                in
-              </a>
-              <a
-                href="https://github.com/FREDTECHSYSTEMS?tab=repositories"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="fga-social-btn"
-                title="GitHub"
-                aria-label="GitHub"
-              >
-                GH
-              </a>
-              <a
-                href="https://wa.me/5531997661377"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="fga-social-btn"
-                title="WhatsApp"
-                aria-label="WhatsApp"
-              >
-                <ChatBubbleLeftRightIcon size={17} />
-              </a>
-              <a
-                href="mailto:fgoulartabreu@outlook.com"
-                className="fga-social-btn"
-                title="Enviar E-mail"
-                aria-label="Enviar E-mail"
-              >
-                <EnvelopeIcon size={17} />
-              </a>
-              <button
-                type="button"
-                className="fga-social-btn"
-                onClick={replayIntro}
-                title={t.watchIntro}
-                aria-label={t.watchIntro}
-              >
-                <PlayIcon size={15} />
-              </button>
-            </div>
-
-            <div className="mac-dock fga-inline-dock" onClick={(e) => e.stopPropagation()}>
-              {DOCK_APPS.map((app) => {
-                const win = windows.find((w) => w.id === app.id);
-                const isOpen = !!win;
-                return (
-                  <button
-                    key={app.id}
-                    type="button"
-                    className="mac-dock-item"
-                    onClick={() => handleDockClick(app.id)}
-                    aria-label={app.label}
-                  >
-                    <span className="mac-dock-tooltip">{app.label}</span>
-                    <span className="mac-dock-icon mac-dock-squircle" style={{ background: app.bg }}>
-                      <XpIcon type={app.icon} size={22} />
-                    </span>
-                    {isOpen && <span className="mac-dock-dot" />}
-                  </button>
-                );
-              })}
-
-              <div className="mac-dock-sep" aria-hidden="true" />
-
-              <button
-                type="button"
-                className="mac-dock-item"
-                onClick={() => setIsFredBotOpen((v) => !v)}
-                aria-label="FRED-BOT IA"
-              >
-                <span className="mac-dock-tooltip">FRED-BOT IA</span>
-                <span className="mac-dock-icon mac-dock-bot">
-                  <FredBotSvg head state="idle" />
-                </span>
-              </button>
-
-              <button
-                type="button"
-                className="mac-dock-item"
-                onClick={handlePrintCV}
-                aria-label="Currículo PDF"
-              >
-                <span className="mac-dock-tooltip">Currículo.pdf</span>
-                <span
-                  className="mac-dock-icon mac-dock-squircle"
-                  style={{ background: 'linear-gradient(180deg, #ef4444 0%, #b91c1c 100%)', color: '#ffffff' }}
-                >
-                  <XpIcon type="pdf" size={21} />
-                </span>
-              </button>
-            </div>
-
-            <button
-              type="button"
-              className="ft-footer-logo-btn"
-              onClick={() => setIsFredBotOpen((v) => !v)}
-              title="Abrir FRED-BOT IA"
-            >
-              <img
-                src="/logo-fredtech-solutions.png"
-                alt="FREDTECH Solutions"
-                className="ft-footer-logo-img"
-              />
-            </button>
-          </div>
-        </footer>
-
-        {/* Janelas Interativas abertas sobre o Dashboard */}
-        {windows.map((win) => (
-          <XpWindow
-            key={win.id}
-            win={win}
-            isActive={win.id === activeId}
-            onFocus={focusWindow}
-            onClose={closeWindow}
-            onMinimize={minimizeWindow}
-            onMaximize={maximizeWindow}
-            onMove={moveWindow}
-            onResize={resizeWindow}
-            onOpenWindow={openWindow}
-            onPrintCV={handlePrintCV}
+        {/* Modal Moderno FREDTECH Solutions para Seções */}
+        {activeSection && (
+          <div
+            className="ft-modal-backdrop"
+            onClick={() => setActiveSection(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={MODAL_TITLES[activeSection]}
           >
-            {renderWindowContent(win.id)}
-          </XpWindow>
-        ))}
-
-        {/* Menu Spotlight FGA OS */}
-        <XpStartMenu
-          isOpen={isStartOpen}
-          onOpenWindow={openWindow}
-          onPrintCV={handlePrintCV}
-          onLogoff={() => setIsLoggedOff(true)}
-          onClose={() => setIsStartOpen(false)}
-        />
-
-        {/* Assistente FRED-BOT IA */}
-        {!showIntro && (
-          <FredBotWidget
-            isOpen={isFredBotOpen}
-            onToggle={setIsFredBotOpen}
-            onOpenWindow={openWindow}
-            onPrintCV={handlePrintCV}
-          />
+            <div className="ft-modal-panel" onClick={(e) => e.stopPropagation()}>
+              <div className="ft-modal-header">
+                <h2>{MODAL_TITLES[activeSection]}</h2>
+                <button
+                  type="button"
+                  className="ft-modal-close"
+                  onClick={() => setActiveSection(null)}
+                  aria-label={t.close}
+                >
+                  ✕
+                </button>
+              </div>
+              <div className="ft-modal-body">{renderModalContent()}</div>
+            </div>
+          </div>
         )}
       </div>
 
-      {/* Vídeo de Abertura em tela cheia (opcional sob demanda) */}
+      {/* Vídeo de Abertura em tela cheia */}
       {showIntro && (
         <div
           className={`vista-intro-overlay ${isIntroFading ? 'is-fading' : ''}`}
