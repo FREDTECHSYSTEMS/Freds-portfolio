@@ -442,3 +442,167 @@ export const WINDOWS_CONFIG = {
     defaultPos: { x: 320, y: 42 },
   },
 };
+
+export const PROJECT_CATEGORIES = [
+  {
+    id: 'software',
+    titlePt: 'Software & Soluções',
+    titleEn: 'Software & Solutions',
+    accent: 'cyan',
+    icon: 'laptop',
+    layout: 'stack',
+    items: [
+      {
+        id: 'fredtech-solutions',
+        title: 'FREDTECH',
+        subtitle: 'SOLUTIONS',
+        icon: 'brand-f',
+        url: 'https://site-fredtechsystems.vercel.app/',
+      },
+      {
+        id: 'fredtech-omnia',
+        title: 'FREDTECH',
+        subtitle: 'OMNIA',
+        icon: 'layers',
+        url: 'https://github.com/FREDTECHSYSTEMS?tab=repositories',
+      },
+    ],
+  },
+  {
+    id: 'educacao',
+    titlePt: 'Educação & Gestão',
+    titleEn: 'Education & Management',
+    accent: 'indigo',
+    icon: 'academic',
+    layout: 'stack',
+    items: [
+      {
+        id: 'fredtech-scholarium',
+        title: 'FREDTECH',
+        subtitle: 'SCHOLARIUM',
+        icon: 'book',
+        url: 'https://fredtechscholarium.vercel.app/',
+      },
+      {
+        id: 'nexus',
+        title: 'NEXUS',
+        subtitle: '',
+        icon: 'academic',
+        url: 'https://nexus-2-two.vercel.app',
+      },
+    ],
+  },
+  {
+    id: 'saude',
+    titlePt: 'Saúde & Bem-Estar',
+    titleEn: 'Health & Wellness',
+    accent: 'teal',
+    icon: 'heart',
+    layout: 'featured',
+    items: [
+      {
+        id: 'fredtech-medical',
+        title: 'FREDTECH',
+        subtitle: 'MEDICAL',
+        icon: 'heart',
+        url: 'https://github.com/FREDTECHSYSTEMS?tab=repositories',
+      },
+    ],
+  },
+  {
+    id: 'produtividade',
+    titlePt: 'Produtividade & IA',
+    titleEn: 'Productivity & AI',
+    accent: 'purple',
+    icon: 'layers',
+    layout: 'stack',
+    items: [
+      {
+        id: 'fredtech-conversio',
+        title: 'FREDTECH',
+        subtitle: 'CONVERSIO',
+        icon: 'refresh',
+        url: 'https://pdflexfredtech.vercel.app/',
+      },
+      {
+        id: 'oraculum-ai',
+        title: 'Oraculum AI',
+        subtitle: '',
+        icon: 'bot',
+        url: 'https://ia-chi-ten.vercel.app/',
+      },
+    ],
+  },
+  {
+    id: 'jogos-servicos',
+    titlePt: 'Jogos & Entretenimento',
+    titleEn: 'Games & Entertainment',
+    accent: 'amber',
+    icon: 'gamepad',
+    layout: 'grid2x2',
+    items: [
+      {
+        id: 'movimente-se',
+        title: 'Movimente-se',
+        icon: 'gamepad',
+        url: 'https://github.com/FREDTECHSYSTEMS?tab=repositories',
+      },
+      {
+        id: 'meu-corte',
+        title: 'Meu Corte',
+        icon: 'scissors',
+        url: 'https://github.com/FREDTECHSYSTEMS?tab=repositories',
+      },
+      {
+        id: 'hubtrack',
+        title: 'HubTrack',
+        icon: 'chart',
+        url: 'https://hubtrack-indol.vercel.app',
+      },
+      {
+        id: 'footsim',
+        title: 'Footsim',
+        icon: 'soccer',
+        url: 'https://github.com/FREDTECHSYSTEMS/Footsim',
+      },
+    ],
+  },
+];
+
+export const GAMES_SHOWCASE = [
+  {
+    id: 'brosverse',
+    title: 'BrosVerse',
+    icon: 'gamepad',
+    accent: '#38bdf8',
+    url: 'https://github.com/FREDTECHSYSTEMS?tab=repositories',
+  },
+  {
+    id: 'gibiteca',
+    title: 'Gibiteca',
+    icon: 'book',
+    accent: '#818cf8',
+    url: 'https://github.com/FREDTECHSYSTEMS?tab=repositories',
+  },
+  {
+    id: 'rpg',
+    title: 'RPG',
+    icon: 'swords',
+    accent: '#a78bfa',
+    url: 'https://github.com/FREDTECHSYSTEMS/rpg',
+  },
+  {
+    id: 'pizzaria-mvc',
+    title: 'Pizzaria MVC',
+    icon: 'pizza',
+    accent: '#fbbf24',
+    url: 'https://github.com/FREDTECHSYSTEMS/pizzaria-mvc',
+  },
+  {
+    id: 'pizzaria-bela-napoli',
+    title: 'Pizzaria Bela Napoli',
+    icon: 'storefront',
+    accent: '#fb923c',
+    url: 'https://pizzaria-bela-napoli.vercel.app',
+  },
+];

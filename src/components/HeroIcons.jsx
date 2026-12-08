@@ -196,3 +196,153 @@ export function CommandLineIcon({ size = 18, className = '' }) {
     </svg>
   );
 }
+
+export function LayersIcon({ size = 18, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M12 2.75L2.75 7.5 12 12.25 21.25 7.5 12 2.75z" />
+      <path d="M2.75 12.25L12 17l9.25-4.75" />
+      <path d="M2.75 16.5L12 21.25l9.25-4.75" />
+    </svg>
+  );
+}
+
+export function MoonIcon({ size = 16, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+    </svg>
+  );
+}
+
+export function ChevronDownIcon({ size = 14, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  );
+}
+
+export function LaptopIcon({ size = 18, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="3" y="4.5" width="18" height="12" rx="2" />
+      <path d="M2 19.5h20" />
+    </svg>
+  );
+}
+
+export function HeartPulseIcon({ size = 18, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M19.5 12.572l-7.5 7.428-7.5-7.428A5 5 0 1112 6.006a5 5 0 117.5 6.566z" />
+      <path d="M6.5 12h2.5l1.5-2.5 2 5 1.5-2.5h3.5" />
+    </svg>
+  );
+}
+
+export function GamepadIcon({ size = 18, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="2.5" y="6.5" width="19" height="11" rx="5.5" />
+      <path d="M7.5 10v4M5.5 12h4" />
+      <circle cx="15.5" cy="11" r="0.8" fill="currentColor" stroke="none" />
+      <circle cx="17.5" cy="13" r="0.8" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function TargetIcon({ size = 18, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function BookOpenIcon({ size = 18, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+    </svg>
+  );
+}
+
+export function RefreshArrowsIcon({ size = 18, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M4.5 12a7.5 7.5 0 0112.9-5.2L19.5 9M19.5 4.5V9H15" />
+      <path d="M19.5 12a7.5 7.5 0 01-12.9 5.2L4.5 15M4.5 19.5V15H9" />
+    </svg>
+  );
+}
+
+export function BotIcon({ size = 18, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect x="4" y="7" width="16" height="12" rx="3" />
+      <path d="M12 3v4M9 12.5h.01M15 12.5h.01M9.5 16h5" />
+      <path d="M2 12h2M20 12h2" />
+    </svg>
+  );
+}
+
+export function ScissorsIcon({ size = 18, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <circle cx="6" cy="6" r="2.5" />
+      <circle cx="6" cy="18" r="2.5" />
+      <path d="M8.12 8.12L19 19M8.12 15.88L19 5" />
+    </svg>
+  );
+}
+
+export function ChartBarIcon({ size = 18, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M4 20V14M9.5 20V9M15 20V12M20.5 20V5" strokeWidth="2.4" />
+    </svg>
+  );
+}
+
+export function SoccerBallIcon({ size = 18, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <circle cx="12" cy="12" r="9" />
+      <polygon points="12,8 15.5,10.5 14.2,14.5 9.8,14.5 8.5,10.5" />
+      <path d="M12 3v5M20.5 9.5l-5 1M17.5 19l-3.3-4.5M6.5 19l3.3-4.5M3.5 9.5l5 1" />
+    </svg>
+  );
+}
+
+export function SwordsIcon({ size = 18, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2" />
+      <path d="M9.5 17.5L21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2" />
+    </svg>
+  );
+}
+
+export function PizzaIcon({ size = 18, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M12 3L3 20c5.5 2 12.5 2 18 0L12 3z" />
+      <path d="M4.8 16.8c4.5 1.5 9.9 1.5 14.4 0" />
+      <circle cx="11.5" cy="11" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="14" cy="14" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="9.5" cy="14.5" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function StorefrontIcon({ size = 18, className = '' }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="M3 9l1.5-5h15L21 9M3 9v1.5a2.5 2.5 0 005 0V9m0 1.5a2.5 2.5 0 005 0V9m0 1.5a2.5 2.5 0 005 0V9m0 1.5a2.5 2.5 0 003-2.45" />
+      <path d="M4.5 13v7h15v-7M9.5 20v-4.5h5V20" />
+    </svg>
+  );
+}

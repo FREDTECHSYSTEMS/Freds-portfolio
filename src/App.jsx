@@ -1,19 +1,33 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
-import { WINDOWS_CONFIG } from './data/portfolioData';
+import { WINDOWS_CONFIG, PROJECT_CATEGORIES, GAMES_SHOWCASE } from './data/portfolioData';
 import { XpIcon } from './components/XpIcons';
 import {
   HomeIcon,
-  Squares2X2Icon,
   UserIcon,
-  CpuChipIcon,
+  LayersIcon,
+  BriefcaseIcon,
+  CodeBracketIcon,
   EnvelopeIcon,
+  MoonIcon,
   SunIcon,
+  ChevronDownIcon,
   RocketLaunchIcon,
-  PlayIcon,
+  TargetIcon,
+  LaptopIcon,
   AcademicCapIcon,
-  ChevronRightIcon,
-  ArrowTopRightOnSquareIcon,
+  HeartPulseIcon,
+  GamepadIcon,
+  BookOpenIcon,
+  RefreshArrowsIcon,
+  BotIcon,
+  ScissorsIcon,
+  ChartBarIcon,
+  SoccerBallIcon,
+  SwordsIcon,
+  PizzaIcon,
+  StorefrontIcon,
   ChatBubbleLeftRightIcon,
+  PlayIcon,
   SpeakerWaveIcon,
   SpeakerXMarkIcon,
 } from './components/HeroIcons';
@@ -22,7 +36,7 @@ import XpStartMenu from './components/XpStartMenu';
 import FredBotWidget from './components/FredBotWidget';
 import FredBotSvg from './components/FredBotSvg';
 import PrintableCV from './components/PrintableCV';
-import { getTotalExperienceYears } from './utils/liveResume';
+import { getTotalExperienceYears, useLiveGitHubRepos } from './utils/liveResume';
 import {
   PerfilContent,
   ProdutosContent,
@@ -34,72 +48,114 @@ import {
   AssistenteContent,
 } from './components/WindowContents';
 
-const ECOSYSTEM_ITEMS = [
-  {
-    id: 'nexus',
-    letter: 'N',
-    title: 'Nexus 2',
-    sub: 'Plataforma Web',
-    badgeBg: 'linear-gradient(135deg, #2563eb, #1d4ed8)',
-    cardBg: 'linear-gradient(160deg, rgba(37,99,235,0.58), rgba(15,42,102,0.72))',
-    url: 'https://nexus-2-two.vercel.app',
-  },
-  {
-    id: 'scholarium',
-    letter: 'S',
-    title: 'Scholarium',
-    sub: 'Gestão Escolar',
-    badgeBg: 'linear-gradient(135deg, #7c3aed, #5b21b6)',
-    cardBg: 'linear-gradient(160deg, rgba(109,40,217,0.58), rgba(46,16,101,0.72))',
-    url: 'https://fredtechscholarium.vercel.app/',
-  },
-  {
-    id: 'oraculum',
-    letter: 'O',
-    title: 'Oraculum®',
-    sub: 'Inteligência Artificial',
-    badgeBg: 'linear-gradient(135deg, #f97316, #c2410c)',
-    cardBg: 'linear-gradient(160deg, rgba(18,32,62,0.82), rgba(10,18,38,0.88))',
-    url: 'https://ia-chi-ten.vercel.app/',
-  },
-  {
-    id: 'conversio',
-    letter: 'C',
-    title: 'Conversio®',
-    sub: 'PDF & Documentos',
-    badgeBg: 'linear-gradient(135deg, #06b6d4, #0e7490)',
-    cardBg: 'linear-gradient(160deg, rgba(8,145,178,0.6), rgba(12,74,110,0.76))',
-    url: 'https://pdflexfredtech.vercel.app/',
-  },
-  {
-    id: 'hubtrack',
-    letter: 'H',
-    title: 'HubTrack®',
-    sub: 'CRM & Clientes',
-    badgeBg: 'linear-gradient(135deg, #8b5cf6, #6d28d9)',
-    cardBg: 'linear-gradient(160deg, rgba(91,33,182,0.58), rgba(30,27,75,0.78))',
-    url: 'https://hubtrack-indol.vercel.app',
-  },
-  {
-    id: 'github',
-    letter: 'G',
-    title: 'GitHub®',
-    sub: 'Todos os Projetos',
-    badgeBg: 'linear-gradient(135deg, #16a34a, #15803d)',
-    cardBg: 'linear-gradient(160deg, rgba(21,128,61,0.58), rgba(6,78,59,0.78))',
-    url: 'https://github.com/FREDTECHSYSTEMS?tab=repositories',
-  },
-];
-
 const DOCK_APPS = [
   { id: 'perfil', label: 'Meu Perfil', icon: 'computer', bg: 'linear-gradient(180deg, #60c5ff 0%, #007aff 100%)' },
   { id: 'produtos', label: 'Projetos', icon: 'folder', bg: 'linear-gradient(180deg, #38bdf8 0%, #0284c7 100%)' },
   { id: 'holding', label: 'FGA Holdings', icon: 'network', bg: 'linear-gradient(180deg, #14b8a6 0%, #0f766e 100%)' },
   { id: 'experiencia', label: 'Experiência', icon: 'briefcase', bg: 'linear-gradient(180deg, #fb923c 0%, #ea580c 100%)' },
   { id: 'formacao', label: 'Formação', icon: 'education', bg: 'linear-gradient(180deg, #818cf8 0%, #4f46e5 100%)' },
-  { id: 'habilidades', label: 'Tecnologias', icon: 'skills', bg: 'linear-gradient(180deg, #a78bfa 0%, #6d28d9 100%)' },
+  { id: 'habilidades', label: 'Competências', icon: 'skills', bg: 'linear-gradient(180deg, #a78bfa 0%, #6d28d9 100%)' },
   { id: 'contato', label: 'Contato', icon: 'mail', bg: 'linear-gradient(180deg, #4ade80 0%, #16a34a 100%)' },
 ];
+
+const COPY = {
+  PT: {
+    navHome: 'Início',
+    navAbout: 'Sobre mim',
+    navProjects: 'Projetos',
+    navExperience: 'Experiência',
+    navSkills: 'Competências',
+    navContact: 'Contato',
+    heroTitleBefore: 'Transformando ideias em soluções, ',
+    heroTitleAccent1: 'tecnologia',
+    heroTitleMid: ' e ',
+    heroTitleAccent2: 'inovação.',
+    heroSubLine1: 'Empreendedor | Desenvolvedor | Gestor de Projetos |',
+    heroSubLine2: 'Tecnologia Educacional | Design e Identidade de Marca',
+    ctaProjects: 'Conheça meus projetos',
+    ctaContact: 'Entre em contato',
+    statProjectsLabel: 'Projetos Públicos',
+    statAreasLabel: 'Áreas de Atuação',
+    statExpLabel: 'Anos de Experiência',
+    statFocusLabel: 'Foco em Soluções Digitais',
+    featuredTitle: 'Projetos e soluções em destaque',
+    featuredSub: 'Meus principais projetos organizados por área de atuação.',
+    gamesTitle: 'Games & Entretenimento',
+    gamesSub: 'Projetos de jogos, cultura geek e experiências interativas.',
+    watchIntro: 'Ver apresentação',
+    tagline: 'FREDTECH SOLUTIONS · TECNOLOGIA · EDUCAÇÃO · INOVAÇÃO · FUTURO',
+  },
+  EN: {
+    navHome: 'Home',
+    navAbout: 'About me',
+    navProjects: 'Projects',
+    navExperience: 'Experience',
+    navSkills: 'Skills',
+    navContact: 'Contact',
+    heroTitleBefore: 'Turning ideas into solutions, ',
+    heroTitleAccent1: 'technology',
+    heroTitleMid: ' and ',
+    heroTitleAccent2: 'innovation.',
+    heroSubLine1: 'Entrepreneur | Developer | Project Manager |',
+    heroSubLine2: 'Educational Technology | Brand Design & Identity',
+    ctaProjects: 'Explore my projects',
+    ctaContact: 'Get in touch',
+    statProjectsLabel: 'Public Projects',
+    statAreasLabel: 'Focus Areas',
+    statExpLabel: 'Years of Experience',
+    statFocusLabel: 'Digital Solutions Focus',
+    featuredTitle: 'Featured projects & solutions',
+    featuredSub: 'My main projects organized by area of expertise.',
+    gamesTitle: 'Games & Entertainment',
+    gamesSub: 'Game projects, geek culture, and interactive experiences.',
+    watchIntro: 'Watch intro',
+    tagline: 'FREDTECH SOLUTIONS · TECHNOLOGY · EDUCATION · INNOVATION · FUTURE',
+  },
+};
+
+function renderProjectIcon(iconName, size = 20) {
+  switch (iconName) {
+    case 'brand-f':
+      return (
+        <img
+          src="/icone-fga.png"
+          alt=""
+          className="ft-mini-brand-ico"
+          style={{ width: size + 4, height: size + 4 }}
+        />
+      );
+    case 'laptop':
+      return <LaptopIcon size={size} />;
+    case 'layers':
+      return <LayersIcon size={size} />;
+    case 'academic':
+      return <AcademicCapIcon size={size} />;
+    case 'book':
+      return <BookOpenIcon size={size} />;
+    case 'heart':
+      return <HeartPulseIcon size={size} />;
+    case 'refresh':
+      return <RefreshArrowsIcon size={size} />;
+    case 'bot':
+      return <BotIcon size={size} />;
+    case 'gamepad':
+      return <GamepadIcon size={size} />;
+    case 'scissors':
+      return <ScissorsIcon size={size} />;
+    case 'chart':
+      return <ChartBarIcon size={size} />;
+    case 'soccer':
+      return <SoccerBallIcon size={size} />;
+    case 'swords':
+      return <SwordsIcon size={size} />;
+    case 'pizza':
+      return <PizzaIcon size={size} />;
+    case 'storefront':
+      return <StorefrontIcon size={size} />;
+    default:
+      return <LayersIcon size={size} />;
+  }
+}
 
 function createWindowState(id, zIndex) {
   const cfg = WINDOWS_CONFIG[id];
@@ -120,13 +176,17 @@ export default function App() {
   const [isStartOpen, setIsStartOpen] = useState(false);
   const [isLoggedOff, setIsLoggedOff] = useState(false);
   const [isFredBotOpen, setIsFredBotOpen] = useState(false);
-  const [darkMood, setDarkMood] = useState(false);
+  const [lightMode, setLightMode] = useState(false);
+  const [lang, setLang] = useState('PT');
   const [showIntro, setShowIntro] = useState(true);
   const [isIntroFading, setIsIntroFading] = useState(false);
   const [isIntroMuted, setIsIntroMuted] = useState(true);
   const introVideoRef = useRef(null);
 
-  const totalYears = getTotalExperienceYears();
+  const { repos } = useLiveGitHubRepos();
+  const totalYears = Math.max(8, getTotalExperienceYears());
+  const publicProjectCount = repos.length > 0 ? repos.length : 16;
+  const t = COPY[lang];
 
   const finishIntro = useCallback(() => {
     setIsIntroFading((already) => {
@@ -317,17 +377,17 @@ export default function App() {
               <img src="/frederico-perfil.jpg" alt="Frederico Goulart Abreu" />
             </div>
             <strong>Frederico Goulart Abreu</strong>
-            <span className="mac-lock-pill">Entrar no FGA OS</span>
+            <span className="mac-lock-pill">Entrar no Portfólio</span>
           </button>
         </div>
 
         <div className="xp-logon-bottom">
           <div className="vista-logon-brand">
-            <img src="/icone-fga.png" alt="FGA OS" className="mac-lock-logo" />
-            <div className="xp-logon-xp">
-              FGA <span>OS</span>
-            </div>
-            <span className="vista-logon-edition">Portfólio Interativo</span>
+            <img
+              src="/logo-fredtech-solutions.png"
+              alt="FREDTECH Solutions"
+              className="ft-lock-logo"
+            />
           </div>
         </div>
       </div>
@@ -337,281 +397,340 @@ export default function App() {
   return (
     <>
       <div
-        className={`xp-desktop fga-glass-desktop ${darkMood ? 'is-deep-dark' : ''}`}
+        className={`xp-desktop ft-portfolio-root ${lightMode ? 'is-bright-mode' : ''}`}
         onClick={() => setIsStartOpen(false)}
       >
-        {/* Fundo luminoso azul aurora FREDTECH */}
-        <div className="xp-wallpaper" aria-hidden="true">
-          <img src="/wallpaper-fredtech.jpg" alt="" className="xp-wallpaper-img" />
-          <div className="fga-aurora-overlay" />
+        {/* Fundo tech com brilhos sutis em azul e ciano */}
+        <div className="ft-ambient-bg" aria-hidden="true">
+          <div className="ft-glow-orb ft-glow-1" />
+          <div className="ft-glow-orb ft-glow-2" />
+          <div className="ft-glow-orb ft-glow-3" />
+          <div className="ft-grid-pattern" />
         </div>
 
-        {/* Shell Principal do Layout FREDTECH / FGA OS */}
-        <div className="fga-shell">
-          {/* 1. Barra Superior em Vidro Flutuante */}
-          <header className="fga-top-pill" role="navigation" aria-label="Navegação principal do FGA OS">
+        {/* Container principal rolável */}
+        <div className="ft-shell">
+          {/* 1. Barra Superior de Navegação */}
+          <header className="ft-navbar" role="navigation" aria-label="Navegação principal">
             <button
               type="button"
-              className="fga-brand-btn"
+              className="ft-brand-logo-btn"
               onClick={(e) => {
                 e.stopPropagation();
                 setIsStartOpen((v) => !v);
               }}
-              title="Menu FGA OS (Ctrl+K)"
+              title="Menu FREDTECH Solutions (Ctrl+K)"
             >
-              <img src="/icone-fga.png" alt="FREDTECH" className="fga-brand-icon" />
-              <span className="fga-brand-word">
-                FRED<span>TECH</span>
-              </span>
+              <img
+                src="/logo-fredtech-solutions.png"
+                alt="FREDTECH Solutions"
+                className="ft-brand-logo-img"
+              />
             </button>
 
-            <nav className="fga-pill-nav" aria-label="Seções do portfólio">
+            <nav className="ft-nav-links" aria-label="Seções do portfólio">
               <button
                 type="button"
-                className={`fga-nav-btn ${!activeId ? 'is-active' : ''}`}
+                className={`ft-nav-item ${!activeId ? 'is-active' : ''}`}
                 onClick={() => {
                   setWindows([]);
                   setActiveId(null);
                 }}
               >
-                <HomeIcon size={16} /> Início
+                <HomeIcon size={16} />
+                <span>{t.navHome}</span>
               </button>
               <button
                 type="button"
-                className={`fga-nav-btn ${activeId === 'produtos' ? 'is-active' : ''}`}
-                onClick={() => openWindow('produtos')}
-              >
-                <Squares2X2Icon size={16} /> Projetos
-              </button>
-              <button
-                type="button"
-                className={`fga-nav-btn ${activeId === 'perfil' ? 'is-active' : ''}`}
+                className={`ft-nav-item ${activeId === 'perfil' ? 'is-active' : ''}`}
                 onClick={() => openWindow('perfil')}
               >
-                <UserIcon size={16} /> Sobre
+                <UserIcon size={16} />
+                <span>{t.navAbout}</span>
               </button>
               <button
                 type="button"
-                className={`fga-nav-btn ${activeId === 'habilidades' ? 'is-active' : ''}`}
+                className={`ft-nav-item ${activeId === 'produtos' ? 'is-active' : ''}`}
+                onClick={() => openWindow('produtos')}
+              >
+                <LayersIcon size={16} />
+                <span>{t.navProjects}</span>
+              </button>
+              <button
+                type="button"
+                className={`ft-nav-item ${activeId === 'experiencia' ? 'is-active' : ''}`}
+                onClick={() => openWindow('experiencia')}
+              >
+                <BriefcaseIcon size={16} />
+                <span>{t.navExperience}</span>
+              </button>
+              <button
+                type="button"
+                className={`ft-nav-item ${activeId === 'habilidades' ? 'is-active' : ''}`}
                 onClick={() => openWindow('habilidades')}
               >
-                <CpuChipIcon size={16} /> Tecnologias
+                <CodeBracketIcon size={16} />
+                <span>{t.navSkills}</span>
               </button>
               <button
                 type="button"
-                className={`fga-nav-btn ${activeId === 'contato' ? 'is-active' : ''}`}
+                className={`ft-nav-item ${activeId === 'contato' ? 'is-active' : ''}`}
                 onClick={() => openWindow('contato')}
               >
-                <EnvelopeIcon size={16} /> Contato
+                <EnvelopeIcon size={16} />
+                <span>{t.navContact}</span>
               </button>
             </nav>
 
-            <div className="fga-top-right">
+            <div className="ft-nav-controls">
               <button
                 type="button"
-                className={`fga-theme-switch ${darkMood ? 'is-on' : ''}`}
-                onClick={() => setDarkMood((v) => !v)}
-                aria-label="Alternar contraste do fundo"
-                title="Alternar intensidade de luz do fundo"
+                className="ft-circle-ctrl"
+                onClick={() => setLightMode((v) => !v)}
+                aria-label="Alternar tema de iluminação"
+                title={lightMode ? 'Modo Escuro Profundo' : 'Modo Azul Luminoso'}
               >
-                <SunIcon size={16} className="fga-theme-sun" />
-                <span className="fga-theme-track">
-                  <span className="fga-theme-knob" />
-                </span>
+                {lightMode ? <SunIcon size={16} /> : <MoonIcon size={16} />}
               </button>
 
-              <a
-                href="https://site-fredtechsystems.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="fga-portal-pill"
+              <button
+                type="button"
+                className="ft-lang-btn"
+                onClick={() => setLang((prev) => (prev === 'PT' ? 'EN' : 'PT'))}
+                aria-label="Alternar idioma"
+                title="Alternar idioma (PT / EN)"
               >
-                <span>FREDTECH</span>
-                <ArrowTopRightOnSquareIcon size={13} />
-              </a>
+                <span>{lang}</span>
+                <ChevronDownIcon size={13} />
+              </button>
             </div>
           </header>
 
-          {/* 2. Hero em 3 Colunas (Texto + Foto Central + Card Meu Ecossistema) */}
-          <main className="fga-hero-grid">
-            {/* Esquerda: Apresentação */}
-            <div className="fga-hero-left">
-              <div className="fga-online-chip">
-                <span className="fga-online-dot" />
-                <span>Online · Sempre em evolução</span>
-              </div>
+          {/* 2. Hero Banner Principal */}
+          <section className="ft-hero-banner" aria-label="Apresentação">
+            <div className="ft-hero-glow-arc" aria-hidden="true" />
 
-              <h1 className="fga-main-name">
-                <span className="fga-name-white">Frederico</span>
-                <span className="fga-name-cyan">Goulart Abreu</span>
+            {/* Esquerda: Nome, Headline, Subtítulo e CTAs */}
+            <div className="ft-hero-content">
+              <p className="ft-hero-eyebrow">FREDERICO GOULART ABREU</p>
+
+              <h1 className="ft-hero-headline">
+                {t.heroTitleBefore}
+                <span className="ft-accent-cyan">{t.heroTitleAccent1}</span>
+                {t.heroTitleMid}
+                <span className="ft-accent-cyan">{t.heroTitleAccent2}</span>
               </h1>
 
-              <p className="fga-role-line">
-                Desenvolvedor · Arquiteto de Soluções · Inovador
+              <p className="ft-hero-subtitle">
+                {t.heroSubLine1}
+                <br />
+                {t.heroSubLine2}
               </p>
 
-              <p className="fga-hero-desc">
-                Transformando ideias em soluções digitais, conectando pessoas, tecnologia e
-                oportunidades.
-              </p>
-
-              <div className="fga-hero-ctas">
+              <div className="ft-hero-actions">
                 <button
                   type="button"
-                  className="fga-cta-primary"
+                  className="ft-btn-primary"
                   onClick={() => openWindow('produtos')}
                 >
-                  <RocketLaunchIcon size={18} />
-                  <span>Conheça meu ecossistema</span>
-                  <ChevronRightIcon size={15} />
+                  <RocketLaunchIcon size={17} />
+                  <span>{t.ctaProjects}</span>
                 </button>
                 <button
                   type="button"
-                  className="fga-cta-glass"
-                  onClick={replayIntro}
+                  className="ft-btn-outline"
+                  onClick={() => openWindow('contato')}
                 >
-                  <PlayIcon size={15} />
-                  <span>Ver apresentação</span>
+                  <EnvelopeIcon size={17} />
+                  <span>{t.ctaContact}</span>
                 </button>
               </div>
             </div>
 
-            {/* Centro: Foto de Perfil em destaque */}
-            <div className="fga-hero-center">
+            {/* Centro-Direita: Retrato com estúdio e marca FREDTECH Solutions */}
+            <div className="ft-hero-stage">
+              <div className="ft-stage-backdrop" aria-hidden="true">
+                <img
+                  src="/logo-fredtech-solutions.png"
+                  alt=""
+                  className="ft-stage-watermark"
+                />
+              </div>
+
               <div
-                className="fga-portrait-wrap"
+                className="ft-portrait-frame"
                 onClick={() => openWindow('perfil')}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') openWindow('perfil');
                 }}
-                title="Clique para abrir Meu Perfil"
+                title="Clique para abrir Sobre mim"
               >
                 <img
                   src="/frederico-perfil.jpg"
                   alt="Frederico Goulart Abreu"
-                  className="fga-portrait-img"
+                  className="ft-portrait-photo"
                   decoding="async"
                 />
-                <div className="fga-portrait-badge">
-                  <img src="/icone-fga.png" alt="" />
-                  <span>FREDTECH · FGA OS</span>
-                </div>
               </div>
             </div>
 
-            {/* Direita: Card Glass Meu Ecossistema */}
-            <aside className="fga-eco-card" aria-label="Meu Ecossistema">
-              <div className="fga-card-head">
-                <Squares2X2Icon size={17} className="fga-grid-ico" />
-                <h2>Meu Ecossistema</h2>
-              </div>
-
-              <div className="fga-eco-list">
-                {ECOSYSTEM_ITEMS.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="fga-eco-row"
-                  >
-                    <span className="fga-letter-sq" style={{ background: item.badgeBg }}>
-                      {item.letter}
-                    </span>
-                    <span className="fga-eco-name">{item.title}</span>
-                    <ChevronRightIcon size={15} className="fga-eco-arrow" />
-                  </a>
-                ))}
-              </div>
-
+            {/* Direita: 4 Cards Verticais de Métricas */}
+            <aside className="ft-hero-stats" aria-label="Indicadores principais">
               <button
                 type="button"
-                className="fga-eco-more"
+                className="ft-stat-card"
                 onClick={() => openWindow('produtos')}
               >
-                <span>e muito mais...</span>
-                <ChevronRightIcon size={13} />
+                <span className="ft-stat-icon-circle">
+                  <CodeBracketIcon size={18} />
+                </span>
+                <div className="ft-stat-text">
+                  <strong>{publicProjectCount}</strong>
+                  <span>{t.statProjectsLabel}</span>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                className="ft-stat-card"
+                onClick={() => openWindow('holding')}
+              >
+                <span className="ft-stat-icon-circle">
+                  <LayersIcon size={18} />
+                </span>
+                <div className="ft-stat-text">
+                  <strong>5</strong>
+                  <span>{t.statAreasLabel}</span>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                className="ft-stat-card"
+                onClick={() => openWindow('experiencia')}
+              >
+                <span className="ft-stat-icon-circle">
+                  <RocketLaunchIcon size={18} />
+                </span>
+                <div className="ft-stat-text">
+                  <strong>+{totalYears}</strong>
+                  <span>{t.statExpLabel}</span>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                className="ft-stat-card"
+                onClick={() => openWindow('perfil')}
+              >
+                <span className="ft-stat-icon-circle">
+                  <TargetIcon size={18} />
+                </span>
+                <div className="ft-stat-text">
+                  <strong>100%</strong>
+                  <span>{t.statFocusLabel}</span>
+                </div>
               </button>
             </aside>
-          </main>
+          </section>
 
-          {/* 3. Faixa Inferior: Meus Projetos + Cards de Experiência & Inovação */}
-          <section className="fga-lower-grid" aria-label="Meus Projetos e Destaques">
-            <div className="fga-projects-panel">
-              <div className="fga-projects-head">
-                <div className="fga-card-head">
-                  <Squares2X2Icon size={17} className="fga-grid-ico" />
-                  <h2>Meus Projetos</h2>
-                </div>
-                <button
-                  type="button"
-                  className="fga-see-all"
-                  onClick={() => openWindow('produtos')}
-                >
-                  <span>Ver todos</span>
-                  <ChevronRightIcon size={14} />
-                </button>
-              </div>
-
-              <div className="fga-projects-row">
-                {ECOSYSTEM_ITEMS.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="fga-proj-tile"
-                    style={{ background: item.cardBg }}
-                  >
-                    <span className="fga-tile-badge" style={{ background: item.badgeBg }}>
-                      {item.letter}
-                    </span>
-                    <strong>{item.title}</strong>
-                    <span>{item.sub}</span>
-                  </a>
-                ))}
+          {/* 3. Seção: Projetos e soluções em destaque */}
+          <section className="ft-projects-section" aria-label={t.featuredTitle}>
+            <div className="ft-section-header">
+              <span className="ft-section-icon">
+                <LayersIcon size={28} />
+              </span>
+              <div>
+                <h2>{t.featuredTitle}</h2>
+                <p>{t.featuredSub}</p>
               </div>
             </div>
 
-            <div className="fga-stats-col">
-              <button
-                type="button"
-                className="fga-stat-pill"
-                onClick={() => openWindow('experiencia')}
-              >
-                <span className="fga-stat-ico">
-                  <AcademicCapIcon size={28} />
-                </span>
-                <div>
-                  <strong>{totalYears} anos</strong>
-                  <span>de experiência profissional</span>
-                </div>
-              </button>
+            <div className="ft-categories-grid">
+              {PROJECT_CATEGORIES.map((category) => (
+                <div
+                  key={category.id}
+                  className={`ft-cat-card ft-accent-${category.accent}`}
+                >
+                  <div className="ft-cat-header">
+                    <span className="ft-cat-icon">
+                      {renderProjectIcon(category.icon, 20)}
+                    </span>
+                    <h3>{lang === 'PT' ? category.titlePt : category.titleEn}</h3>
+                  </div>
 
-              <button
-                type="button"
-                className="fga-stat-pill"
-                onClick={() => openWindow('holding')}
-              >
-                <span className="fga-stat-ico">
-                  <RocketLaunchIcon size={26} />
-                </span>
-                <div>
-                  <strong>Inovação</strong>
-                  <span>como propósito</span>
+                  <div className={`ft-cat-items ft-layout-${category.layout}`}>
+                    {category.items.map((item) => (
+                      <a
+                        key={item.id}
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`ft-proj-btn ${
+                          category.layout === 'featured' ? 'is-featured' : ''
+                        } ${category.layout === 'grid2x2' ? 'is-compact' : ''}`}
+                      >
+                        <span className="ft-proj-ico">
+                          {renderProjectIcon(
+                            item.icon,
+                            category.layout === 'featured'
+                              ? 26
+                              : category.layout === 'grid2x2'
+                                ? 18
+                                : 21
+                          )}
+                        </span>
+                        <span className="ft-proj-label">
+                          <strong>{item.title}</strong>
+                          {item.subtitle && <small>{item.subtitle}</small>}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
                 </div>
-              </button>
+              ))}
+            </div>
+          </section>
+
+          {/* 4. Faixa Horizontal: Games & Entretenimento */}
+          <section className="ft-games-strip" aria-label={t.gamesTitle}>
+            <div className="ft-games-intro">
+              <span className="ft-games-badge-ico">
+                <GamepadIcon size={26} />
+              </span>
+              <div>
+                <h3>{t.gamesTitle}</h3>
+                <p>{t.gamesSub}</p>
+              </div>
+            </div>
+
+            <div className="ft-games-divider" aria-hidden="true" />
+
+            <div className="ft-games-list">
+              {GAMES_SHOWCASE.map((game) => (
+                <a
+                  key={game.id}
+                  href={game.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ft-game-tile"
+                  style={{ '--tile-accent': game.accent }}
+                >
+                  <span className="ft-game-tile-ico">
+                    {renderProjectIcon(game.icon, 24)}
+                  </span>
+                  <span className="ft-game-tile-name">{game.title}</span>
+                </a>
+              ))}
             </div>
           </section>
         </div>
 
-        {/* 4. Rodapé Escuro com Tagline, Redes Sociais, Dock macOS e Marca FREDTECH */}
-        <footer className="fga-bottom-bar" role="navigation" aria-label="Dock e links rápidos">
-          <div className="fga-tagline-strip">
-            FREDTECH · TECNOLOGIA · EDUCAÇÃO · INOVAÇÃO · FUTURO
-          </div>
+        {/* 5. Rodapé com Redes Sociais, Dock Interativo e Assinatura FREDTECH Solutions */}
+        <footer className="fga-bottom-bar ft-footer-bar" role="navigation" aria-label="Dock e links rápidos">
+          <div className="fga-tagline-strip">{t.tagline}</div>
 
           <div className="fga-bottom-row">
             <div className="fga-social-row">
@@ -653,6 +772,15 @@ export default function App() {
               >
                 <EnvelopeIcon size={17} />
               </a>
+              <button
+                type="button"
+                className="fga-social-btn"
+                onClick={replayIntro}
+                title={t.watchIntro}
+                aria-label={t.watchIntro}
+              >
+                <PlayIcon size={15} />
+              </button>
             </div>
 
             <div className="mac-dock fga-inline-dock" onClick={(e) => e.stopPropagation()}>
@@ -708,22 +836,20 @@ export default function App() {
 
             <button
               type="button"
-              className="fga-footer-signature"
+              className="ft-footer-logo-btn"
               onClick={() => setIsFredBotOpen((v) => !v)}
               title="Abrir FRED-BOT IA"
             >
-              <img src="/icone-fga.png" alt="FREDTECH" />
-              <div>
-                <strong>
-                  FRED<span>TECH</span>
-                </strong>
-                <span>by Frederico Goulart Abreu</span>
-              </div>
+              <img
+                src="/logo-fredtech-solutions.png"
+                alt="FREDTECH Solutions"
+                className="ft-footer-logo-img"
+              />
             </button>
           </div>
         </footer>
 
-        {/* Janelas Interativas macOS abertas sobre o Dashboard */}
+        {/* Janelas Interativas abertas sobre o Dashboard */}
         {windows.map((win) => (
           <XpWindow
             key={win.id}
@@ -762,17 +888,17 @@ export default function App() {
         )}
       </div>
 
-      {/* Vídeo de Abertura em tela cheia */}
+      {/* Vídeo de Abertura em tela cheia (opcional sob demanda) */}
       {showIntro && (
         <div
           className={`vista-intro-overlay ${isIntroFading ? 'is-fading' : ''}`}
           role="dialog"
-          aria-label="Abertura do FGA OS"
+          aria-label="Abertura FREDTECH Solutions"
         >
           <video
             ref={introVideoRef}
             className="vista-intro-video"
-            src="/abertura-vista.mp4?v=2"
+            src="/abertura-vista.mp4?v=3"
             autoPlay
             muted={isIntroMuted}
             playsInline
@@ -800,7 +926,7 @@ export default function App() {
                 </>
               ) : (
                 <>
-                  <SpeakerWaveIcon size={15} /> Silenciar
+                  <SpeakerWaveIcon size={15} /> Som ativo
                 </>
               )}
             </button>
@@ -815,7 +941,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Currículo limpo apenas para impressão / PDF */}
       <PrintableCV />
     </>
   );
