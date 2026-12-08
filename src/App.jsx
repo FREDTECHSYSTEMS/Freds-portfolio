@@ -43,61 +43,7 @@ import {
 } from './components/HeroIcons';
 import PrintableCV from './components/PrintableCV';
 import { getFiemgDuration, getTotalExperienceYears, useLiveGitHubRepos } from './utils/liveResume';
-
-const COPY = {
-  PT: {
-    navHome: 'Início',
-    navAbout: 'Sobre mim',
-    navProjects: 'Projetos',
-    navExperience: 'Experiência',
-    navSkills: 'Competências',
-    navContact: 'Contato',
-    heroTitleBefore: 'Transformando ideias em soluções, ',
-    heroTitleAccent1: 'tecnologia',
-    heroTitleMid: ' e ',
-    heroTitleAccent2: 'inovação.',
-    heroSubLine1: 'Empreendedor | Desenvolvedor | Gestor de Projetos |',
-    heroSubLine2: 'Tecnologia Educacional | Design e Identidade de Marca',
-    ctaProjects: 'Conheça meus projetos',
-    ctaContact: 'Entre em contato',
-    statProjectsLabel: 'Projetos Públicos',
-    statAreasLabel: 'Áreas de Atuação',
-    statExpLabel: 'Anos de Experiência',
-    statFocusLabel: 'Foco em Soluções Digitais',
-    featuredTitle: 'Projetos e soluções em destaque',
-    featuredSub: 'Meus principais projetos organizados por área de atuação.',
-    gamesTitle: 'Games & Entretenimento',
-    gamesSub: 'Projetos de jogos, cultura geek e experiências interativas.',
-    close: 'Fechar',
-    downloadCv: 'Baixar Currículo (PDF)',
-  },
-  EN: {
-    navHome: 'Home',
-    navAbout: 'About me',
-    navProjects: 'Projects',
-    navExperience: 'Experience',
-    navSkills: 'Skills',
-    navContact: 'Contact',
-    heroTitleBefore: 'Turning ideas into solutions, ',
-    heroTitleAccent1: 'technology',
-    heroTitleMid: ' and ',
-    heroTitleAccent2: 'innovation.',
-    heroSubLine1: 'Entrepreneur | Developer | Project Manager |',
-    heroSubLine2: 'Educational Technology | Brand Design & Identity',
-    ctaProjects: 'Explore my projects',
-    ctaContact: 'Get in touch',
-    statProjectsLabel: 'Public Projects',
-    statAreasLabel: 'Focus Areas',
-    statExpLabel: 'Years of Experience',
-    statFocusLabel: 'Digital Solutions Focus',
-    featuredTitle: 'Featured projects & solutions',
-    featuredSub: 'My main projects organized by area of expertise.',
-    gamesTitle: 'Games & Entertainment',
-    gamesSub: 'Game projects, geek culture, and interactive experiences.',
-    close: 'Close',
-    downloadCv: 'Download Resume (PDF)',
-  },
-};
+import { LANGUAGES, TRANSLATIONS } from './data/translations';
 
 function renderProjectIcon(iconName, size = 20) {
   switch (iconName) {
@@ -145,18 +91,64 @@ function renderProjectIcon(iconName, size = 20) {
 
 export default function App() {
   const [activeSection, setActiveSection] = useState(null);
-  const [lightMode, setLightMode] = useState(false);
-  const [lang, setLang] = useState('PT');
+  const [lightMode, setLightMode] = useState(() => {
+    try {
+      return localStorage.getItem('ft-theme') === 'light';
+    } catch {
+      return false;
+    }
+  });
+  const [lang, setLang] = useState(() => {
+    try {
+      const saved = localStorage.getItem('ft-lang');
+      return saved && TRANSLATIONS[saved] ? saved : 'PT';
+    } catch {
+      return 'PT';
+    }
+  });
+  const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const [showIntro, setShowIntro] = useState(true);
   const [isIntroFading, setIsIntroFading] = useState(false);
   const [isIntroMuted, setIsIntroMuted] = useState(true);
   const introVideoRef = useRef(null);
+  const langMenuRef = useRef(null);
 
   const { repos } = useLiveGitHubRepos();
   const totalYears = Math.max(8, getTotalExperienceYears());
   const fiemgDuration = getFiemgDuration();
   const publicProjectCount = repos.length > 0 ? repos.length : 16;
-  const t = COPY[lang];
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.PT;
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('ft-theme', lightMode ? 'light' : 'dark');
+    } catch {
+      // ignore storage errors
+    }
+  }, [lightMode]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('ft-lang', lang);
+    } catch {
+      // ignore storage errors
+    }
+    const found = LANGUAGES.find((l) => l.code === lang);
+    if (found) {
+      document.documentElement.lang = found.htmlLang;
+    }
+  }, [lang]);
+
+  useEffect(() => {
+    if (!isLangMenuOpen) return undefined;
+    const handleOutside = (e) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(e.target)) {
+        setIsLangMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, [isLangMenuOpen]);
 
   const finishIntro = useCallback(() => {
     setIsIntroFading((already) => {
@@ -173,13 +165,14 @@ export default function App() {
     const handleKeyDown = (e) => {
       if (showIntro && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
         finishIntro();
-      } else if (e.key === 'Escape' && activeSection) {
-        setActiveSection(null);
+      } else if (e.key === 'Escape') {
+        if (isLangMenuOpen) setIsLangMenuOpen(false);
+        else if (activeSection) setActiveSection(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [showIntro, finishIntro, activeSection]);
+  }, [showIntro, finishIntro, activeSection, isLangMenuOpen]);
 
   const handlePrintCV = useCallback(() => {
     window.print();
@@ -286,7 +279,7 @@ export default function App() {
               ))}
             </div>
 
-            <h3 className="ft-modal-subtitle">Formação Acadêmica & Certificações</h3>
+            <h3 className="ft-modal-subtitle">{t.educationTitle}</h3>
             <div className="ft-modal-subgrid">
               {[...EDUCATION, ...CERTIFICATIONS].map((ed) => (
                 <div key={ed.title} className="ft-modal-card">
@@ -364,7 +357,7 @@ export default function App() {
 
   return (
     <>
-      <div className={`ft-portfolio-root ${lightMode ? 'is-bright-mode' : ''}`}>
+      <div className={`ft-portfolio-root ${lightMode ? 'is-light-mode' : ''}`}>
         {/* Fundo tech com brilhos sutis em azul e ciano */}
         <div className="ft-ambient-bg" aria-hidden="true">
           <div className="ft-glow-orb ft-glow-1" />
@@ -446,22 +439,47 @@ export default function App() {
                 type="button"
                 className="ft-circle-ctrl"
                 onClick={() => setLightMode((v) => !v)}
-                aria-label="Alternar tema de iluminação"
-                title={lightMode ? 'Modo Escuro Profundo' : 'Modo Azul Luminoso'}
+                aria-label={lightMode ? t.themeToDark : t.themeToLight}
+                title={lightMode ? t.themeToDark : t.themeToLight}
               >
-                {lightMode ? <SunIcon size={16} /> : <MoonIcon size={16} />}
+                {lightMode ? <MoonIcon size={16} /> : <SunIcon size={16} />}
               </button>
 
-              <button
-                type="button"
-                className="ft-lang-btn"
-                onClick={() => setLang((prev) => (prev === 'PT' ? 'EN' : 'PT'))}
-                aria-label="Alternar idioma"
-                title="Alternar idioma (PT / EN)"
-              >
-                <span>{lang}</span>
-                <ChevronDownIcon size={13} />
-              </button>
+              <div className="ft-lang-wrap" ref={langMenuRef}>
+                <button
+                  type="button"
+                  className={`ft-lang-btn ${isLangMenuOpen ? 'is-open' : ''}`}
+                  onClick={() => setIsLangMenuOpen((v) => !v)}
+                  aria-label={t.langMenuLabel}
+                  aria-expanded={isLangMenuOpen}
+                  aria-haspopup="listbox"
+                  title={t.langMenuLabel}
+                >
+                  <span>{lang}</span>
+                  <ChevronDownIcon size={13} />
+                </button>
+
+                {isLangMenuOpen && (
+                  <div className="ft-lang-dropdown" role="listbox" aria-label={t.langMenuLabel}>
+                    {LANGUAGES.map((item) => (
+                      <button
+                        key={item.code}
+                        type="button"
+                        role="option"
+                        aria-selected={lang === item.code}
+                        className={`ft-lang-option ${lang === item.code ? 'is-selected' : ''}`}
+                        onClick={() => {
+                          setLang(item.code);
+                          setIsLangMenuOpen(false);
+                        }}
+                      >
+                        <strong>{item.code}</strong>
+                        <span>{item.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </header>
 
@@ -617,7 +635,7 @@ export default function App() {
                     <span className="ft-cat-icon">
                       {renderProjectIcon(category.icon, 20)}
                     </span>
-                    <h3>{lang === 'PT' ? category.titlePt : category.titleEn}</h3>
+                    <h3>{t.categories[category.id] || category.titlePt}</h3>
                   </div>
 
                   <div className={`ft-cat-items ft-layout-${category.layout}`}>
@@ -748,11 +766,11 @@ export default function App() {
             >
               {isIntroMuted ? (
                 <>
-                  <SpeakerXMarkIcon size={15} /> Ativar som
+                  <SpeakerXMarkIcon size={15} /> {t.introUnmute}
                 </>
               ) : (
                 <>
-                  <SpeakerWaveIcon size={15} /> Som ativo
+                  <SpeakerWaveIcon size={15} /> {t.introMuted}
                 </>
               )}
             </button>
@@ -761,7 +779,7 @@ export default function App() {
               className="vista-intro-btn vista-intro-skip"
               onClick={finishIntro}
             >
-              Pular abertura →
+              {t.introSkip}
             </button>
           </div>
         </div>

@@ -44,8 +44,9 @@ textarea {
   transition: background 0.35s ease;
 }
 
-.ft-portfolio-root.is-bright-mode {
-  background: radial-gradient(circle at 22% 14%, #10356b 0%, #091c3a 50%, #061228 100%);
+.ft-portfolio-root.is-light-mode {
+  background: radial-gradient(circle at 18% 10%, #ffffff 0%, #eef5fc 46%, #e1edf9 100%);
+  color: #0f172a;
 }
 
 /* Ambient Background Glows */
@@ -204,6 +205,10 @@ textarea {
   box-shadow: 0 0 14px rgba(0, 212, 255, 0.28);
 }
 
+.ft-lang-wrap {
+  position: relative;
+}
+
 .ft-lang-btn {
   display: inline-flex;
   align-items: center;
@@ -220,9 +225,61 @@ textarea {
   transition: all 0.18s ease;
 }
 
-.ft-lang-btn:hover {
+.ft-lang-btn:hover,
+.ft-lang-btn.is-open {
   border-color: rgba(0, 212, 255, 0.65);
   color: #00e5ff;
+}
+
+.ft-lang-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 158px;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(8, 20, 42, 0.96);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  box-shadow: 0 16px 38px rgba(0, 6, 18, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ft-lang-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.ft-lang-option strong {
+  width: 24px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #38bdf8;
+}
+
+.ft-lang-option:hover {
+  background: rgba(56, 189, 248, 0.14);
+  color: #ffffff;
+}
+
+.ft-lang-option.is-selected {
+  background: linear-gradient(135deg, rgba(43, 134, 255, 0.32), rgba(0, 212, 255, 0.2));
+  color: #ffffff;
+  font-weight: 600;
 }
 
 /* 2. Hero Banner Card */
@@ -1176,6 +1233,303 @@ textarea {
   .ft-games-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* =========================================================
+   MODO CLARO (LIGHT MODE) — FREDTECH SOLUTIONS
+   ========================================================= */
+
+.ft-portfolio-root.is-light-mode .ft-glow-orb {
+  opacity: 0.28;
+}
+
+.ft-portfolio-root.is-light-mode .ft-grid-pattern {
+  background-image:
+    linear-gradient(rgba(14, 116, 144, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 116, 144, 0.06) 1px, transparent 1px);
+}
+
+.ft-portfolio-root.is-light-mode .ft-brand-logo-btn {
+  padding: 6px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #071730 0%, #0d274d 100%);
+  border: 1px solid rgba(2, 132, 199, 0.28);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+}
+
+.ft-portfolio-root.is-light-mode .ft-brand-logo-img {
+  height: 36px;
+}
+
+.ft-portfolio-root.is-light-mode .ft-nav-item {
+  color: #334155;
+}
+
+.ft-portfolio-root.is-light-mode .ft-nav-item:hover {
+  color: #0f172a;
+  background: rgba(14, 165, 233, 0.1);
+  border-color: rgba(14, 165, 233, 0.25);
+}
+
+.ft-portfolio-root.is-light-mode .ft-nav-item.is-active {
+  color: #ffffff;
+}
+
+.ft-portfolio-root.is-light-mode .ft-circle-ctrl,
+.ft-portfolio-root.is-light-mode .ft-lang-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 58, 122, 0.16);
+  color: #0f172a;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.ft-portfolio-root.is-light-mode .ft-circle-ctrl:hover,
+.ft-portfolio-root.is-light-mode .ft-lang-btn:hover,
+.ft-portfolio-root.is-light-mode .ft-lang-btn.is-open {
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+.ft-portfolio-root.is-light-mode .ft-lang-dropdown {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(15, 58, 122, 0.16);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+}
+
+.ft-portfolio-root.is-light-mode .ft-lang-option {
+  color: #1e293b;
+}
+
+.ft-portfolio-root.is-light-mode .ft-lang-option strong {
+  color: #0284c7;
+}
+
+.ft-portfolio-root.is-light-mode .ft-lang-option:hover {
+  background: rgba(14, 165, 233, 0.1);
+  color: #0f172a;
+}
+
+.ft-portfolio-root.is-light-mode .ft-lang-option.is-selected {
+  background: rgba(14, 165, 233, 0.16);
+  color: #0369a1;
+}
+
+.ft-portfolio-root.is-light-mode .ft-hero-banner {
+  background:
+    radial-gradient(ellipse at 58% 42%, rgba(14, 165, 233, 0.14) 0%, transparent 56%),
+    radial-gradient(ellipse at 8% 85%, rgba(0, 180, 216, 0.1) 0%, transparent 48%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 247, 255, 0.96) 100%);
+  border-color: rgba(2, 132, 199, 0.22);
+  box-shadow: 0 18px 46px rgba(15, 42, 86, 0.1);
+}
+
+.ft-portfolio-root.is-light-mode .ft-hero-glow-arc {
+  border-color: rgba(2, 132, 199, 0.22);
+  box-shadow: 0 0 32px rgba(14, 165, 233, 0.14);
+}
+
+.ft-portfolio-root.is-light-mode .ft-hero-eyebrow {
+  color: #475569;
+}
+
+.ft-portfolio-root.is-light-mode .ft-hero-headline {
+  color: #0b172a;
+}
+
+.ft-portfolio-root.is-light-mode .ft-accent-cyan {
+  color: #0284c7;
+  text-shadow: none;
+}
+
+.ft-portfolio-root.is-light-mode .ft-hero-subtitle {
+  color: #334155;
+}
+
+.ft-portfolio-root.is-light-mode .ft-btn-outline {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 58, 122, 0.2);
+  color: #0f172a;
+}
+
+.ft-portfolio-root.is-light-mode .ft-btn-outline:hover {
+  border-color: #0284c7;
+  background: #f0f9ff;
+  color: #0369a1;
+}
+
+.ft-portfolio-root.is-light-mode .ft-stage-backdrop {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(14, 165, 233, 0.18) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(15, 38, 74, 0.08) 0%, rgba(15, 38, 74, 0.16) 100%);
+  border-color: rgba(2, 132, 199, 0.18);
+}
+
+.ft-portfolio-root.is-light-mode .ft-stage-watermark {
+  filter: drop-shadow(0 2px 8px rgba(7, 23, 48, 0.45));
+  opacity: 0.32;
+}
+
+.ft-portfolio-root.is-light-mode .ft-stat-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 58, 122, 0.14);
+  color: #0f172a;
+  box-shadow: 0 6px 18px rgba(15, 42, 86, 0.06);
+}
+
+.ft-portfolio-root.is-light-mode .ft-stat-card:hover {
+  border-color: #0284c7;
+  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.15);
+}
+
+.ft-portfolio-root.is-light-mode .ft-stat-icon-circle {
+  background: rgba(14, 165, 233, 0.12);
+  border-color: rgba(2, 132, 199, 0.25);
+  color: #0284c7;
+}
+
+.ft-portfolio-root.is-light-mode .ft-stat-text strong {
+  color: #0b172a;
+}
+
+.ft-portfolio-root.is-light-mode .ft-stat-text span {
+  color: #475569;
+}
+
+.ft-portfolio-root.is-light-mode .ft-section-icon {
+  color: #0284c7;
+  filter: none;
+}
+
+.ft-portfolio-root.is-light-mode .ft-section-header h2 {
+  color: #0b172a;
+}
+
+.ft-portfolio-root.is-light-mode .ft-section-header p {
+  color: #475569;
+}
+
+.ft-portfolio-root.is-light-mode .ft-cat-card {
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--cat-bg) 0%, transparent 62%),
+    rgba(255, 255, 255, 0.94);
+  border-color: color-mix(in srgb, var(--cat-color) 42%, rgba(15, 23, 42, 0.1));
+  box-shadow: 0 10px 26px rgba(15, 42, 86, 0.08);
+}
+
+.ft-portfolio-root.is-light-mode .ft-cat-header h3 {
+  color: #0f172a;
+}
+
+.ft-portfolio-root.is-light-mode .ft-proj-btn {
+  background: rgba(248, 250, 252, 0.95);
+  border-color: color-mix(in srgb, var(--cat-color) 30%, rgba(15, 23, 42, 0.1));
+  color: #0f172a;
+}
+
+.ft-portfolio-root.is-light-mode .ft-proj-btn:hover {
+  background: color-mix(in srgb, var(--cat-color) 10%, #ffffff);
+  border-color: var(--cat-color);
+}
+
+.ft-portfolio-root.is-light-mode .ft-proj-btn.is-featured {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.14) 0%, rgba(240, 253, 250, 0.96) 100%);
+}
+
+.ft-portfolio-root.is-light-mode .ft-proj-label strong {
+  color: #0f172a;
+}
+
+.ft-portfolio-root.is-light-mode .ft-proj-label small {
+  color: #475569;
+}
+
+.ft-portfolio-root.is-light-mode .ft-games-strip {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 58, 122, 0.14);
+  box-shadow: 0 10px 26px rgba(15, 42, 86, 0.08);
+}
+
+.ft-portfolio-root.is-light-mode .ft-games-intro h3 {
+  color: #0b172a;
+}
+
+.ft-portfolio-root.is-light-mode .ft-games-intro p {
+  color: #475569;
+}
+
+.ft-portfolio-root.is-light-mode .ft-games-divider {
+  background: linear-gradient(180deg, transparent, rgba(15, 58, 122, 0.16), transparent);
+}
+
+.ft-portfolio-root.is-light-mode .ft-game-tile {
+  background: #f8fafc;
+  border-color: rgba(15, 58, 122, 0.12);
+  color: #0f172a;
+}
+
+.ft-portfolio-root.is-light-mode .ft-game-tile:hover {
+  background: #ffffff;
+}
+
+.ft-portfolio-root.is-light-mode .ft-modal-backdrop {
+  background: rgba(15, 23, 42, 0.48);
+}
+
+.ft-portfolio-root.is-light-mode .ft-modal-panel {
+  background: #ffffff;
+  border-color: rgba(15, 58, 122, 0.18);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+}
+
+.ft-portfolio-root.is-light-mode .ft-modal-header {
+  border-bottom-color: rgba(15, 58, 122, 0.12);
+}
+
+.ft-portfolio-root.is-light-mode .ft-modal-header h2,
+.ft-portfolio-root.is-light-mode .ft-modal-profile-head h3,
+.ft-portfolio-root.is-light-mode .ft-modal-subtitle,
+.ft-portfolio-root.is-light-mode .ft-modal-card h4 {
+  color: #0b172a;
+}
+
+.ft-portfolio-root.is-light-mode .ft-modal-close {
+  background: #f1f5f9;
+  border-color: rgba(15, 58, 122, 0.14);
+  color: #334155;
+}
+
+.ft-portfolio-root.is-light-mode .ft-modal-text,
+.ft-portfolio-root.is-light-mode .ft-modal-card p,
+.ft-portfolio-root.is-light-mode .ft-exp-list,
+.ft-portfolio-root.is-light-mode .ft-skill-meta {
+  color: #334155;
+}
+
+.ft-portfolio-root.is-light-mode .ft-modal-card {
+  background: #f8fafc;
+  border-color: rgba(15, 58, 122, 0.12);
+}
+
+.ft-portfolio-root.is-light-mode .ft-card-tag,
+.ft-portfolio-root.is-light-mode .ft-badge-pill {
+  color: #0369a1;
+  background: rgba(14, 165, 233, 0.12);
+  border-color: rgba(2, 132, 199, 0.25);
+}
+
+.ft-portfolio-root.is-light-mode .ft-tech-chip {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.ft-portfolio-root.is-light-mode .ft-exp-org,
+.ft-portfolio-root.is-light-mode .ft-card-link,
+.ft-portfolio-root.is-light-mode .ft-modal-role {
+  color: #0284c7;
+}
+
+.ft-portfolio-root.is-light-mode .ft-skill-bar {
+  background: #e2e8f0;
 }
 
 /* =========================================================
